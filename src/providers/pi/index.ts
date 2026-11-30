@@ -58,7 +58,12 @@ import {
 import { threadIdentity } from '../../ports/thread-identity.ts';
 import { createPiUsageTracker, piUsageMetrics, usageId } from './usage.ts';
 import { agentModels } from '../../shared/model-defaults.ts';
-import { lighterEffort, modelPricingSignature, type ModelSelection } from '../../shared/models.ts';
+import {
+  lighterEffort,
+  modelPricingSignature,
+  writesCardsUnaided,
+  type ModelSelection,
+} from '../../shared/models.ts';
 import { createSandbox, workspaceOutputs } from './sandbox.ts';
 import { untrustedBlock } from '../../shared/untrusted.ts';
 import { draft2020Schema } from '../../shared/json-schema.ts';
@@ -794,7 +799,8 @@ export function createPiAgent(options: {
           name: tool.name === 'browser' ? 'nod_browser' : tool.name,
           label: tool.name.replaceAll('_', ' '),
           description: tool.description,
-          parameters: (tool.name === 'send_message' && budget.compact
+          parameters: (tool.name === 'send_message' &&
+          (budget.compact || writesCardsUnaided(model.id))
             ? {
                 ...tool.parameters,
                 properties: { ...(tool.parameters.properties as object), presentation: openSchema },

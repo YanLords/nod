@@ -889,14 +889,31 @@ test('an oversized result keeps an inline preview while the workspace is unavail
   assert.match(saved.message, /unavailable/);
 });
 
-test('send_message shows the card schema to larger models and leaves card checks to Nod', async (t) => {
+test('send_message shows the card schema only to models that need it and leaves card checks to Nod', async (t) => {
   const { workspace } = await hostSandbox(t);
   const { toolDefinitions } = await import('../src/runtime/tools.ts');
+  const { writesCardsUnaided } = await import('../src/shared/models.ts');
   const { validateToolArguments } = await import('@earendil-works/pi-ai');
+  assert.deepEqual(
+    [
+      'gpt-6.2-sol',
+      'openai/gpt-6-sol',
+      'us.anthropic.claude-sonnet-5-5-v1:0',
+      'claude-opus-5-5@20261101',
+      'google/gemini-4.1-argon',
+      'claude-fable-5-2',
+      'gpt-5.6-luna',
+      'gemini-4-flash',
+      'claude-sonnet-4-5',
+      'deepseek-flash',
+    ].map(writesCardsUnaided),
+    [true, true, true, true, true, true, false, false, false, false],
+  );
   const args = { text: 'Synthetic answer.', presentation: { type: 'list', rows: [1] } };
-  for (const [window, schema] of [
-    [131_072, true],
-    [8192, false],
+  for (const [window, id, schema] of [
+    [131_072, 'fixture-card-large', true],
+    [131_072, 'claude-opus-5-5', false],
+    [8192, 'fixture-card-small', false],
   ] as const) {
     const directory = await mkdtemp(join(tmpdir(), 'nod-card-schema-'));
     t.after(() => rm(directory, { recursive: true, force: true }));
@@ -904,7 +921,7 @@ test('send_message shows the card schema to larger models and leaves card checks
     const received: unknown[] = [];
     const agent = createPiAgent({
       provider: 'compatible',
-      resolve: async () => smallContextAccess('compatible', `fixture-card-${window}`, window),
+      resolve: async () => smallContextAccess('compatible', id, window),
       sessionRoot: directory,
       createSession: async (options) => {
         captured = options;
