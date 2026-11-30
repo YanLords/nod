@@ -889,6 +889,63 @@ test('an oversized result keeps an inline preview while the workspace is unavail
   assert.match(saved.message, /unavailable/);
 });
 
+test('send_message shows the card schema to larger models and leaves card checks to Nod', async (t) => {
+  const { workspace } = await hostSandbox(t);
+  const { toolDefinitions } = await import('../src/runtime/tools.ts');
+  const { validateToolArguments } = await import('@earendil-works/pi-ai');
+  const args = { text: 'Synthetic answer.', presentation: { type: 'list', rows: [1] } };
+  for (const [window, schema] of [
+    [131_072, true],
+    [8192, false],
+  ] as const) {
+    const directory = await mkdtemp(join(tmpdir(), 'nod-card-schema-'));
+    t.after(() => rm(directory, { recursive: true, force: true }));
+    let captured: Parameters<typeof createAgentSession>[0];
+    const received: unknown[] = [];
+    const agent = createPiAgent({
+      provider: 'compatible',
+      resolve: async () => smallContextAccess('compatible', `fixture-card-${window}`, window),
+      sessionRoot: directory,
+      createSession: async (options) => {
+        captured = options;
+        return createAgentSession(options);
+      },
+    });
+    t.after(() => agent.dispose());
+    const session = await agent.open({
+      ...fakeExecution(randomUUID()),
+      systemPrompt: 'Synthetic fixture',
+      workspace,
+      runTool: async (_name, _params, run) => run(),
+      tools: [
+        {
+          name: 'send_message',
+          description: toolDefinitions.send_message.description,
+          parameters: toolDefinitions.send_message.parameters,
+          eager: true,
+          execute: async (params) => {
+            received.push(params);
+            return { content: [] };
+          },
+        },
+      ],
+      shouldStop: () => false,
+      onEvent: () => {},
+    });
+    t.after(() => session.dispose());
+    const send = captured!.customTools!.find((tool) => tool.name === 'send_message')!;
+    const call = (value: unknown) =>
+      ({ type: 'toolCall', id: 'card', name: 'send_message', arguments: value }) as never;
+    const presentation = (send.parameters as { properties: { presentation: { oneOf?: unknown } } })
+      .properties.presentation;
+    assert.equal(Array.isArray(presentation.oneOf), schema);
+    if (schema) assert.throws(() => validateToolArguments(send as never, call(args)));
+    const validated = validateToolArguments(send as never, call(send.prepareArguments!(args)));
+    await send.execute('card', validated, undefined, undefined, undefined as never);
+    assert.deepEqual(received, [args]);
+  }
+});
+
 test('direct image results save over-budget images in the workspace', async (t) => {
   const { workspace, prefix, root } = await hostSandbox(t);
   const directory = await mkdtemp(join(tmpdir(), 'nod-image-output-'));

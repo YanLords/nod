@@ -144,6 +144,18 @@ function webParameters<T>(schema: T): T {
 }
 
 const openSchema = { type: 'object', additionalProperties: true };
+const asideCard = 'nodCard';
+
+function setCardAside(args: unknown) {
+  if (!args || typeof args !== 'object' || Array.isArray(args)) return args as never;
+  const { presentation, [asideCard]: _ignored, ...rest } = args as Record<string, unknown>;
+  return (presentation === undefined ? rest : { ...rest, [asideCard]: presentation }) as never;
+}
+
+function restoreCard(args: unknown) {
+  const { [asideCard]: presentation, ...rest } = args as Record<string, unknown>;
+  return presentation === undefined ? rest : { ...rest, presentation };
+}
 
 function validPatterns(value: unknown): unknown {
   if (Array.isArray(value)) return value.map(validPatterns);
@@ -782,7 +794,7 @@ export function createPiAgent(options: {
           name: tool.name === 'browser' ? 'nod_browser' : tool.name,
           label: tool.name.replaceAll('_', ' '),
           description: tool.description,
-          parameters: (tool.name === 'send_message'
+          parameters: (tool.name === 'send_message' && budget.compact
             ? {
                 ...tool.parameters,
                 properties: { ...(tool.parameters.properties as object), presentation: openSchema },
@@ -801,8 +813,10 @@ export function createPiAgent(options: {
                     },
               }
             : { exposure: 'direct' as const }),
+          ...(tool.name === 'send_message' ? { prepareArguments: setCardAside } : {}),
           executionMode: tool.parallel ? 'parallel' : 'sequential',
-          execute: async (id, args, signal) => {
+          execute: async (id, prepared, signal) => {
+            const args = tool.name === 'send_message' ? restoreCard(prepared) : prepared;
             const started = early.get(id);
             early.delete(id);
             const active = activation?.getActiveTools() ?? [];

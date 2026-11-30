@@ -252,7 +252,7 @@ The prompt has three layers, built in [`src/runtime/prompt.ts`](https://github.c
 
 One prompt serves every model, with a chat, task or background section for the work at hand; small context windows get a shorter variant without the browser procedure. Guides load only when their procedures are needed. The turn message carries data only; how to read it is in the static prompt, so it isn't repeated every turn. Pi's tool guidelines are appended to the shared prompt.
 
-The model receives a small presentation object schema for `send_message`. The server still validates the complete visual before delivery.
+For `send_message`, the model receives each card type's fields, required fields, choices and length limits, built from the server's card schema without its descriptions. Models with context windows below 65,536 tokens receive an open object instead. Pi doesn't check the card against this schema. The server corrects what it can, validates the complete visual and, after a repeated rejection, can send the text without the card. The `visual-replies` guide returns the full schema with descriptions.
 
 Each model request includes the active system prompt, tools and session history. The provider can reuse a matching prefix from its prompt cache. Building a prompt once does not remove it from later requests.
 
