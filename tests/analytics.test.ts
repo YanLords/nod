@@ -1204,6 +1204,13 @@ test('send_message failures carry a fixed reason and never the error text', () =
     }).success,
     false,
   );
+  assert.equal(
+    analyticsEvent.safeParse({
+      event: 'tool_used',
+      properties: { ...properties, tool: 'browser' },
+    }).success,
+    false,
+  );
 });
 
 test('analytics reject the old provider field instead of accepting two contracts', () => {

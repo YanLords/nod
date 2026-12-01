@@ -800,7 +800,7 @@ export function createPiAgent(options: {
           label: tool.name.replaceAll('_', ' '),
           description: tool.description,
           parameters: (tool.name === 'send_message' &&
-          (budget.compact || writesCardsUnaided(model.id))
+          (budget.compact || writesCardsUnaided(model.provider, model.id))
             ? {
                 ...tool.parameters,
                 properties: { ...(tool.parameters.properties as object), presentation: openSchema },

@@ -173,7 +173,8 @@ export function routeModel(
   return models.selection ? { selection: models.selection, follows: 'chat' } : null;
 }
 
-export function writesCardsUnaided(model: string) {
+export function writesCardsUnaided(provider: string, model: string) {
+  if (provider === 'compatible') return false;
   const id = model.toLowerCase();
   const from = (pattern: RegExp, major: number) => Number(pattern.exec(id)?.[1] ?? 0) >= major;
   return (

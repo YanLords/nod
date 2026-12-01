@@ -906,22 +906,24 @@ test('send_message shows the card schema only to models that need it and leaves 
       'gemini-4-flash',
       'claude-sonnet-4-5',
       'deepseek-flash',
-    ].map(writesCardsUnaided),
+    ].map((id) => writesCardsUnaided('openrouter', id)),
     [true, true, true, true, true, true, false, false, false, false],
   );
+  assert.equal(writesCardsUnaided('compatible', 'gpt-6.2-sol'), false);
   const args = { text: 'Synthetic answer.', presentation: { type: 'list', rows: [1] } };
-  for (const [window, id, schema] of [
-    [131_072, 'fixture-card-large', true],
-    [131_072, 'claude-opus-5-5', false],
-    [8192, 'fixture-card-small', false],
+  for (const [provider, window, id, schema] of [
+    ['compatible', 131_072, 'fixture-card-large', true],
+    ['compatible', 131_072, 'claude-opus-5-5', true],
+    ['openrouter', 131_072, 'anthropic/claude-opus-5-5', false],
+    ['compatible', 8192, 'fixture-card-small', false],
   ] as const) {
     const directory = await mkdtemp(join(tmpdir(), 'nod-card-schema-'));
     t.after(() => rm(directory, { recursive: true, force: true }));
     let captured: Parameters<typeof createAgentSession>[0];
     const received: unknown[] = [];
     const agent = createPiAgent({
-      provider: 'compatible',
-      resolve: async () => smallContextAccess('compatible', id, window),
+      provider,
+      resolve: async () => smallContextAccess(provider, id, window),
       sessionRoot: directory,
       createSession: async (options) => {
         captured = options;

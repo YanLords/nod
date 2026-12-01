@@ -481,7 +481,15 @@ export const analyticsEvent = z.discriminatedUnion('event', [
           duration_ms: duration,
           subagent: z.boolean(),
         })
-        .strict(),
+        .strict()
+        .refine(
+          ({ tool, outcome, failure_reason }) =>
+            failure_reason === undefined || (tool === 'send_message' && outcome === 'failed'),
+          {
+            message: 'Only a failed send_message has a failure reason.',
+            path: ['failure_reason'],
+          },
+        ),
     })
     .strict(),
   z
