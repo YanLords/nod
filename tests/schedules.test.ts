@@ -3620,3 +3620,21 @@ test(
     assert.deepEqual(await shown(), expected.slice(1));
   },
 );
+
+test('a pause in the engine resets how long it has been awake', async (t) => {
+  t.mock.timers.enable({ apis: ['setInterval', 'Date'], now: Date.parse('2035-10-26T12:00:00Z') });
+  const { awakeMs } = (await import(
+    `../src/server/awake.ts?${randomUUID()}`
+  )) as typeof import('../src/server/awake.ts');
+  const pass = (ticks: number) => {
+    for (let tick = 0; tick < ticks; tick++) t.mock.timers.tick(5_000);
+  };
+  pass(4);
+  assert.equal(awakeMs(), Number.POSITIVE_INFINITY);
+  t.mock.timers.setTime(Date.now() + 60_000);
+  assert.equal(awakeMs(), 0);
+  pass(1);
+  assert.equal(awakeMs(), 0);
+  pass(6);
+  assert.equal(awakeMs(), 30_000);
+});
