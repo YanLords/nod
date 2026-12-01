@@ -6,7 +6,7 @@
   height: auto;
   gap: 12px;
   padding: 10px 12px;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius);
   color: var(--foreground);
   font-size: var(--text-control);
   text-decoration: none;
@@ -23,6 +23,6 @@
 }
 .telegram-chat-open {
   padding: 5px 14px;
-  border-radius: var(--radius-full);
+  border-radius: var(--radius);
   background: var(--control);
 }

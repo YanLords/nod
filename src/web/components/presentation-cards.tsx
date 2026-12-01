@@ -34,7 +34,7 @@ export function pickLinks(visual: Presentation) {
 }
 
 export function CardPickSend({
-  placeholder = 'Something else',
+  placeholder = 'Autre chose',
   action,
   links,
   children,
@@ -75,7 +75,9 @@ export function CardPickSend({
     <div className="card-band card-pick-send">
       {open && pick.multiple && (
         <p className="card-pick-hint" aria-live="polite">
-          {selectedCount ? `${selectedCount} selected` : 'Pick one or more'}
+          {selectedCount
+            ? `${selectedCount} sélectionné(s)`
+            : 'Choisissez une ou plusieurs options'}
         </p>
       )}
       <div className="card-pick-bar">
@@ -460,7 +462,7 @@ function List({ visual }: { visual: Visual<'items'> }) {
               type="button"
               className="card-toggle"
               aria-expanded={open === index}
-              aria-label={open === index ? 'Hide details' : 'Show details'}
+              aria-label={open === index ? 'Masquer les détails' : 'Afficher les détails'}
               onClick={() => setOpen(open === index ? null : index)}
             >
               <ChevronDown size={14} aria-hidden="true" />
@@ -795,7 +797,7 @@ function CopyValueButton({ value, label }: { value: string; label: string }) {
       data-copy-state={state === 'idle' ? undefined : state}
       aria-label={statusText}
       title={
-        state === 'copied' ? 'Copied' : state === 'failed' ? 'Could not copy' : `Copy ${label}`
+        state === 'copied' ? 'Copié' : state === 'failed' ? 'Copie impossible' : `Copier ${label}`
       }
       onClick={() => copy(value)}
     >
@@ -871,7 +873,7 @@ function FactReference({ reference }: { reference: NonNullable<Visual<'facts'>['
         ) : state === 'failed' ? (
           <>
             <Copy size={13} aria-hidden="true" />
-            Could not copy
+            Impossible de copier
           </>
         ) : (
           <>
@@ -1047,7 +1049,11 @@ export function Compare({ visual }: { visual: Visual<'compare'> }) {
   );
 }
 
-const draftStatus = { draft: 'Draft · not sent', sent: 'Sent', scheduled: 'Scheduled' } as const;
+const draftStatus = {
+  draft: 'Brouillon · non envoyé',
+  sent: 'Envoyé',
+  scheduled: 'Planifié',
+} as const;
 
 export function Draft({ visual }: { visual: Visual<'draft'> }) {
   const people = [
@@ -1078,7 +1084,7 @@ export function Draft({ visual }: { visual: Visual<'draft'> }) {
         </div>
       )}
       <CardPickSend
-        placeholder="Ask for a change"
+        placeholder="Demandez une modification"
         action={{ label: draftSendLabel, icon: <Send size={14} aria-hidden="true" /> }}
       >
         {visual.open && (

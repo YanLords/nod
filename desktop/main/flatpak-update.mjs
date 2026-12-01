@@ -88,7 +88,7 @@ export async function connectFlatpakPortal() {
     },
     close() {
       handlers = {};
-      pendingReject?.(new Error('Nod is closing.'));
+      pendingReject?.(new Error('Nod se ferme.'));
       pendingReject = undefined;
       call(path, monitorInterface, 'Close', '', [])
         .catch(() => {})
@@ -137,7 +137,7 @@ export function createFlatpakUpdater({
       return ready;
     },
     check() {
-      if (disposed) return Promise.reject(new Error('Nod is closing.'));
+      if (disposed) return Promise.reject(new Error('Nod se ferme.'));
       if (restarting) return Promise.reject(new Error('Nod is restarting.'));
       if (checking) return checking;
       checking = (async () => {
@@ -157,8 +157,8 @@ export function createFlatpakUpdater({
                 connectTimer.unref?.();
               }),
               new Promise((_, reject) => {
-                if (controller.signal.aborted) return reject(new Error('Nod is closing.'));
-                onAbort = () => reject(new Error('Nod is closing.'));
+                if (controller.signal.aborted) return reject(new Error('Nod se ferme.'));
+                onAbort = () => reject(new Error('Nod se ferme.'));
                 controller.signal.addEventListener('abort', onAbort, { once: true });
               }),
             ]);
@@ -213,7 +213,7 @@ export function createFlatpakUpdater({
     },
     restart() {
       if (checking) return Promise.reject(new Error('A desktop update check is still running.'));
-      if (!ready || disposed) return Promise.reject(new Error('No desktop update is ready.'));
+      if (!ready || disposed) return Promise.reject(new Error('Aucune mise à jour du bureau n’est prête.'));
       if (restarting) return restarting;
       restarting = restart(ready).finally(() => {
         restarting = undefined;

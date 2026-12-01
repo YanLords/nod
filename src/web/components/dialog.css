@@ -18,7 +18,7 @@
   background: var(--surface-overlay);
   border: 1px solid var(--border);
   box-shadow: var(--shadow-dialog);
-  border-radius: var(--dialog-radius);
+  border-radius: var(--radius);
   padding: 24px;
 }
 .dialog-content:focus-visible {

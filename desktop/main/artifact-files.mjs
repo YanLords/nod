@@ -14,7 +14,7 @@ export function createArtifactFiles({ temporary, downloads, fetchArtifact }) {
       typeof id !== 'string' ||
       !/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(id)
     )
-      throw new Error('This file is unavailable.');
+      throw new Error('Ce fichier n’est pas disponible.');
     let entry = prepared.get(id);
     if (entry) {
       if (hold) entry.heldUntil = Date.now() + 5 * 60 * 1000;
@@ -24,7 +24,7 @@ export function createArtifactFiles({ temporary, downloads, fetchArtifact }) {
       let evicted;
       if (prepared.size >= 8) {
         evicted = [...prepared].find(([, value]) => value.file && value.heldUntil <= Date.now());
-        if (!evicted) throw new Error('Some files are still in use. Try again in a few minutes.');
+        if (!evicted) throw new Error('Certains fichiers sont encore utilisés. Réessayez dans quelques minutes.');
         prepared.delete(evicted[0]);
       }
       entry = { heldUntil: hold ? Date.now() + 5 * 60 * 1000 : 0 };
@@ -42,7 +42,7 @@ export function createArtifactFiles({ temporary, downloads, fetchArtifact }) {
         const response = await fetchArtifact(id, shutdown.signal);
         if (!response.ok || !response.body) {
           await response.body?.cancel();
-          throw new Error('This file is no longer available.');
+          throw new Error('Ce fichier n’est plus disponible.');
         }
         let name = 'download';
         try {
@@ -72,7 +72,7 @@ export function createArtifactFiles({ temporary, downloads, fetchArtifact }) {
               let size = 0;
               for await (const chunk of source) {
                 size += chunk.byteLength;
-                if (size > 90 * 1024 * 1024) throw new Error('This file is too large.');
+                if (size > 90 * 1024 * 1024) throw new Error('Ce fichier est trop volumineux.');
                 yield chunk;
               }
             },

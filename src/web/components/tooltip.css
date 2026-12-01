@@ -5,7 +5,7 @@
   width: max-content;
   max-width: min(320px, calc(100vw - 16px));
   padding: 6px 9px;
-  border-radius: 7px;
+  border-radius: var(--radius);
   background: var(--black);
   color: var(--white);
   box-shadow: var(--shadow-menu);
@@ -66,5 +66,5 @@
 .tooltip-disabled-trigger:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
-  border-radius: var(--radius-full);
+  border-radius: var(--radius);
 }

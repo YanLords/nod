@@ -23,7 +23,7 @@ export function TelegramLink({
         <p>{children}</p>
         <Button asChild variant="outline" size="sm">
           <a data-telegram-primary href={url} target="_blank" rel="noopener noreferrer">
-            Open Telegram
+            Ouvrir Telegram
             <ExternalLink size={14} />
           </a>
         </Button>
@@ -78,18 +78,18 @@ export function TelegramSetup({
         pairingCommand = `/start ${code}`;
     } catch {}
   }
-  const steps = ['Create a bot', 'Add token', 'Link your account'];
+  const steps = ['Créer un bot', 'Ajouter le jeton', 'Lier votre compte'];
   const setupError =
     error ||
     (unavailable && !state.paired && !setup?.managed
-      ? 'Set up Nod’s secure key store to connect Telegram.'
+      ? 'Configurez le coffre de clés sécurisé de Nod pour connecter Telegram.'
       : '');
 
   function verify(event: React.FormEvent) {
     event.preventDefault();
     if (disabled) return;
     if (!fields.botToken?.trim()) {
-      setTokenError('Paste your bot token first.');
+      setTokenError('Collez d’abord le jeton de votre bot.');
       return;
     }
     setTokenError('');
@@ -101,7 +101,8 @@ export function TelegramSetup({
       {setupError && <Notice>{setupError}</Notice>}
       {setup?.managed && (
         <p>
-          Telegram is managed by the server environment. Change its settings there and restart Nod.
+          Telegram est géré par l’environnement du serveur. Modifiez ses réglages là-bas, puis
+          redémarrez Nod.
         </p>
       )}
       {state.paired || setup?.managed ? null : (
@@ -125,7 +126,7 @@ export function TelegramSetup({
                     <div className="telegram-setup-content">
                       <TelegramLink
                         url="https://t.me/BotFather"
-                        title="Scan to open BotFather in Telegram"
+                        title="Scannez pour ouvrir BotFather dans Telegram"
                       >
                         Open <strong>@BotFather</strong> or scan the code.
                       </TelegramLink>
@@ -146,7 +147,7 @@ export function TelegramSetup({
                   )}
                   {active && step === 2 && (
                     <form className="telegram-setup-content" onSubmit={verify}>
-                      <p>Paste the token or full reply from BotFather.</p>
+                      <p>Collez le jeton ou la réponse complète de BotFather.</p>
                       <Field label="Bot token">
                         <Input
                           type="password"
@@ -182,7 +183,7 @@ export function TelegramSetup({
                       {tokenError && <p role="alert">{tokenError}</p>}
                       <div className="telegram-setup-actions">
                         <Button type="submit" size="sm" disabled={disabled}>
-                          {busy ? 'Connecting…' : 'Connect bot'}
+                          {busy ? 'Connexion…' : 'Connecter le bot'}
                         </Button>
                         <Button
                           type="button"
@@ -203,14 +204,17 @@ export function TelegramSetup({
                     <div className="telegram-setup-content">
                       {state.needsDelivery ? (
                         <>
-                          <p>Your bot is saved, but Nod could not start receiving messages.</p>
+                          <p>
+                            Votre bot est enregistré, mais Nod n’a pas pu commencer à recevoir des
+                            messages.
+                          </p>
                           <Button
                             size="sm"
                             data-telegram-primary
                             disabled={disabled}
                             onClick={onNewLink}
                           >
-                            {busy ? 'Connecting…' : 'Retry connection'}
+                            {busy ? 'Connexion…' : 'Réessayer la connexion'}
                           </Button>
                         </>
                       ) : (
@@ -219,9 +223,10 @@ export function TelegramSetup({
                             <>
                               <TelegramLink
                                 url={liveUrl}
-                                title="Scan to open your bot and pair Telegram"
+                                title="Scannez pour ouvrir votre bot et associer Telegram"
                               >
-                                Open your bot or scan the code, then press <strong>Start</strong>.
+                                Ouvrez votre bot ou scannez le code, puis appuyez sur{' '}
+                                <strong>Démarrer</strong>.
                               </TelegramLink>
                               {pairingCommand && (
                                 <div data-analytics-private>
@@ -240,7 +245,7 @@ export function TelegramSetup({
                                   >
                                     {copyResult?.url === liveUrl && copyResult.ok
                                       ? 'Copied'
-                                      : 'Copy pairing command'}
+                                      : 'Copier la commande d’association'}
                                   </Button>
 
                                   {copyResult?.url === liveUrl && !copyResult.ok && (
@@ -254,7 +259,7 @@ export function TelegramSetup({
                               )}
                               <p className="telegram-setup-waiting" role="status">
                                 <LoaderCircle size={14} aria-hidden="true" />
-                                Waiting for Start…
+                                En attente de Démarrer…
                               </p>
                               <p>Link expires in 15 minutes.</p>
                             </>
@@ -262,8 +267,8 @@ export function TelegramSetup({
                             <>
                               <p>
                                 {state.expired
-                                  ? 'This code has expired. Get a new one, then press Start in Telegram.'
-                                  : 'Get a code to open your bot and link your Telegram account.'}
+                                  ? 'Ce code a expiré. Obtenez-en un nouveau, puis appuyez sur Démarrer dans Telegram.'
+                                  : 'Obtenez un code pour ouvrir votre bot et lier votre compte Telegram.'}
                               </p>
                               <Button
                                 size="sm"

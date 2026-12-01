@@ -232,7 +232,7 @@ export function apiStream(
 ) {
   return request(path, options, async (response, signal) => {
     await requireOk(response, signal);
-    if (!response.body) throw new Error('The browser view could not connect.');
+    if (!response.body) throw new Error('La vue du navigateur n’a pas pu se connecter.');
     await consume(response.body, signal);
   });
 }
@@ -248,7 +248,8 @@ export async function apiBytes(path: string, limit: number, options: RequestInit
         const { done, value } = await reader.read();
         if (done) break;
         length += value.byteLength;
-        if (length > limit) throw new Error('The file is too large to preview.');
+        if (length > limit)
+          throw new Error('Le fichier est trop volumineux pour être prévisualisé.');
         chunks.push(value);
       }
     } finally {
@@ -270,5 +271,5 @@ export function post<T>(path: string, body: unknown = {}) {
 }
 
 export function errorMessage(error: unknown) {
-  return error instanceof Error ? error.message : 'Something went wrong. Try again.';
+  return error instanceof Error ? error.message : 'Une erreur est survenue. Réessayez.';
 }

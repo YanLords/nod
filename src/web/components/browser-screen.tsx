@@ -21,7 +21,7 @@ export function BrowserScreen({
   const [screen, setScreen] = useState('');
   const [screenThread, setScreenThread] = useState<string>();
   const currentScreen = screenThread === browserId ? screen : '';
-  const [screenState, setScreenState] = useState('Waiting for a browser session.');
+  const [screenState, setScreenState] = useState('En attente d’une session de navigateur.');
   const [updated, setUpdated] = useState<Date | null>(null);
   const [enlarged, setEnlarged] = useState(false);
   const [captureAttempt, setCaptureAttempt] = useState(0);
@@ -41,7 +41,9 @@ export function BrowserScreen({
     if (imageUrl.current) URL.revokeObjectURL(imageUrl.current);
     imageUrl.current = '';
     setScreenState(
-      browserId ? 'Opening the browser view…' : 'The browser appears when Nod uses it.',
+      browserId
+        ? 'Ouverture de la vue du navigateur…'
+        : 'Le navigateur apparaît lorsque Nod l’utilise.',
     );
     async function frame() {
       if (
@@ -80,8 +82,8 @@ export function BrowserScreen({
               : response.status === 423
                 ? ''
                 : response.status === 404
-                  ? 'No browser view is available yet.'
-                  : 'The browser view is temporarily unavailable.',
+                  ? 'Aucune vue du navigateur n’est encore disponible.'
+                  : 'La vue du navigateur est temporairement indisponible.',
           );
         } else {
           const bytes = await response.blob();
@@ -101,7 +103,7 @@ export function BrowserScreen({
           setUpdated(null);
           if (imageUrl.current) URL.revokeObjectURL(imageUrl.current);
           imageUrl.current = '';
-          setScreenState('Reconnecting to the browser…');
+          setScreenState('Reconnexion au navigateur…');
         }
       } finally {
         if (!stopped) timer = setTimeout(() => void frame(), 1000);
@@ -126,8 +128,8 @@ export function BrowserScreen({
               <Button
                 variant="ghost"
                 size="icon"
-                aria-label="Enlarge browser screen"
-                title="Enlarge browser screen"
+                aria-label="Agrandir l’écran du navigateur"
+                title="Agrandir l’écran du navigateur"
                 onClick={() => setEnlarged(true)}
               >
                 <Maximize2 size={16} />
@@ -139,7 +141,7 @@ export function BrowserScreen({
                 size="sm"
                 onClick={() => setCaptureAttempt((value) => value + 1)}
               >
-                Retry view
+                Réessayer la vue
               </Button>
             )}
             {browserId &&
@@ -149,7 +151,7 @@ export function BrowserScreen({
                   variant="ghost"
                   size="sm"
                   disabled={stoppingBrowser === browserId}
-                  aria-label="Stop Nod"
+                  aria-label="Arrêter Nod"
                   onClick={() => {
                     const id = browserId;
                     setStoppingBrowser(id);
@@ -169,7 +171,7 @@ export function BrowserScreen({
           {currentScreen ? (
             <button
               className="screen-preview"
-              aria-label="Enlarge browser screen"
+              aria-label="Agrandir l’écran du navigateur"
               onClick={() => setEnlarged(true)}
             >
               <img src={currentScreen} alt="Browser screen" draggable={false} />

@@ -18,7 +18,8 @@ type Choice = {
 };
 
 const sequence: RevealStep[] = [{ typing: 450 }, { wait: 200 }];
-const sample = 'Your morning brief is ready: 3 calls today, the first at 9:30 with Maya.';
+const sample =
+  'Votre briefing du matin est prêt : 3 appels aujourd’hui, le premier à 9 h 30 avec Maya.';
 
 function SampleBanner() {
   if (/Win/.test(navigator.platform))
@@ -113,8 +114,8 @@ function NotificationsStep({
         typing={typing}
         items={[
           <Bubble>
-            I keep working when you step away, on longer tasks and the jobs you schedule. Can I let
-            you know when something’s ready?
+            Je continue de travailler quand vous vous éloignez, pour les tâches longues et les
+            travaux que vous planifiez. Puis-je vous prévenir lorsque quelque chose est prêt ?
           </Bubble>,
         ]}
       />
@@ -124,7 +125,7 @@ function NotificationsStep({
       <Rise show={done} className="ob-choices">
         {choice.on ? (
           <Button autoFocus onClick={onNext}>
-            Continue
+            Continuer
           </Button>
         ) : (
           <>
@@ -137,14 +138,14 @@ function NotificationsStep({
                 onNext();
               }}
             >
-              Not now
+              Pas maintenant
             </Button>
             <Button
               disabled={choice.busy}
               aria-busy={choice.busy}
               onClick={() => void choice.enable()}
             >
-              {choice.retry ? 'Try again' : 'Turn on notifications'}
+              {choice.retry ? 'Réessayer' : 'Activer les notifications'}
             </Button>
           </>
         )}
@@ -154,8 +155,9 @@ function NotificationsStep({
           </p>
         ) : (
           <p className="ob-notify-note">
-            {choice.on ? 'Notifications are on.' : 'No sound.'}
-            {choice.tab && ' Keep this tab open.'} Change it anytime in Settings.
+            {choice.on ? 'Les notifications sont activées.' : 'Sans son.'}
+            {choice.tab && ' Gardez cet onglet ouvert.'} Modifiez-le à tout moment dans les
+            réglages.
           </p>
         )}
       </Rise>

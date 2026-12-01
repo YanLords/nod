@@ -77,7 +77,7 @@ export function InlineName({
         onChange={(event) => setDraft(event.target.value)}
       />
       <Button size="sm" type="submit" disabled={busy || !draft.trim()}>
-        {busy ? 'Saving…' : 'Save'}
+        {busy ? 'Enregistrement…' : 'Save'}
       </Button>
       <Button
         size="sm"

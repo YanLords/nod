@@ -32,7 +32,7 @@ function JourneyStops({ journey }: { journey: Journey }) {
     ...(segment.technicalStops ?? []).map((stop) => ({
       airport: stop.airport,
       duration: stop.duration,
-      type: 'Technical stop',
+      type: 'Escale technique',
     })),
     ...(segment.connectionAfter
       ? [
@@ -84,7 +84,7 @@ export function Flights({ visual, action }: { visual: FlightsVisual; action?: Re
                       connection.airportChange === 'yes'
                         ? `Airport change: ${segment.arrival.airport} → ${journey.segments[index + 1]!.departure.airport}`
                         : undefined,
-                      connection.selfTransfer === 'yes' ? 'Self-transfer' : undefined,
+                      connection.selfTransfer === 'yes' ? 'Transfert soi-même' : undefined,
                     ].filter((value): value is string => Boolean(value))
                   : [];
               }),
@@ -132,7 +132,7 @@ export function Flights({ visual, action }: { visual: FlightsVisual; action?: Re
                   {booked || bookingUnknown ? (
                     <span className="flight-status">
                       {booked && <Check size={12} aria-hidden="true" />}
-                      {booked ? 'Booked' : 'Booking status unknown'}
+                      {booked ? 'Réservé' : 'Statut de réservation inconnu'}
                     </span>
                   ) : (
                     flight.recommended && <span className="presentation-tag">Recommended</span>
@@ -171,7 +171,7 @@ export function Flights({ visual, action }: { visual: FlightsVisual; action?: Re
                           <i />
                         </span>
                         {duration && <span>{duration}</span>}
-                        {nonstop && <span>Nonstop</span>}
+                        {nonstop && <span>Sans escale</span>}
                       </div>
                       <FlightAirport
                         point={arrival}
@@ -204,13 +204,13 @@ export function Flights({ visual, action }: { visual: FlightsVisual; action?: Re
                       <dl className="flight-facts">
                         {flight.bookingReference && (
                           <div>
-                            <dt>Booking reference</dt>
+                            <dt>Référence de réservation</dt>
                             <dd>{flight.bookingReference}</dd>
                           </div>
                         )}
                         {flight.baggage && (
                           <div>
-                            <dt>Baggage</dt>
+                            <dt>Bagages</dt>
                             <dd>{flight.baggage}</dd>
                           </div>
                         )}
@@ -270,7 +270,7 @@ export function Flights({ visual, action }: { visual: FlightsVisual; action?: Re
                                       if (!point.terminal && !point.timeZone) return null;
                                       return (
                                         <div key={end}>
-                                          <dt>{end === 'departure' ? 'Departure' : 'Arrival'}</dt>
+                                          <dt>{end === 'departure' ? 'Départ' : 'Arrivée'}</dt>
                                           <dd>
                                             {point.terminal && (
                                               <span>Terminal {point.terminal}</span>
@@ -308,14 +308,14 @@ export function Flights({ visual, action }: { visual: FlightsVisual; action?: Re
                                       <span>{segment.connectionAfter.duration}</span>
                                     )}
                                     {segment.connectionAfter.airportChange === 'yes' && (
-                                      <p>Airport change</p>
+                                      <p>Changement d’aéroport</p>
                                     )}
                                     {segment.connectionAfter.selfTransfer === 'yes' && (
-                                      <p>Self-transfer</p>
+                                      <p>Transfert soi-même</p>
                                     )}
                                     {(segment.connectionAfter.airportChange === 'unknown' ||
                                       segment.connectionAfter.selfTransfer === 'unknown') && (
-                                      <p>Transfer arrangements unconfirmed.</p>
+                                      <p>Modalités de transfert non confirmées.</p>
                                     )}
                                     {segment.connectionAfter.details && (
                                       <p>{segment.connectionAfter.details}</p>
@@ -335,7 +335,7 @@ export function Flights({ visual, action }: { visual: FlightsVisual; action?: Re
                         rel="noopener noreferrer"
                         referrerPolicy="no-referrer"
                       >
-                        {booked ? 'View booking' : 'View flight'}{' '}
+                        {booked ? 'Voir la réservation' : 'Voir le vol'}{' '}
                         <ExternalLink size={14} aria-hidden="true" />
                       </a>
                     )}
@@ -436,20 +436,20 @@ export function Seats({ visual }: { visual: SeatsVisual }) {
       <div className="seat-context">
         <div>
           <Plane size={18} aria-hidden="true" />
-          <strong>{visual.aircraft || 'Seat plan'}</strong>
+          <strong>{visual.aircraft || 'Plan des sièges'}</strong>
         </div>
         {visual.flight && <p>{visual.flight}</p>}
       </div>
       <p className="seat-coverage">
         {visual.coverage
-          ? `${{ 'full-aircraft': 'Full aircraft', cabin: 'One cabin', selection: 'Selected rows' }[visual.coverage.scope]} · ${visual.coverage.description}`
-          : 'Only the supplied rows are shown. Other rows or cabins may not be included.'}
+          ? `${{ 'full-aircraft': 'Avion complet', cabin: 'Une cabine', selection: 'Rangées sélectionnées' }[visual.coverage.scope]} · ${visual.coverage.description}`
+          : 'Seules les rangées fournies sont affichées. D’autres rangées ou cabines peuvent ne pas être incluses.'}
       </p>
       {visual.sections.length > 1 && (
         <div
           className="seat-section-controls"
           role="group"
-          aria-label="Cabin and deck"
+          aria-label="Cabine et pont"
           aria-controls={planId}
         >
           <button
@@ -458,7 +458,7 @@ export function Seats({ visual }: { visual: SeatsVisual }) {
             aria-controls={planId}
             onClick={() => showSection(null)}
           >
-            All sections
+            Toutes les sections
           </button>
           {visual.sections.map((section) => (
             <button
@@ -481,16 +481,16 @@ export function Seats({ visual }: { visual: SeatsVisual }) {
             <span key={status}>
               <i className={`is-${status}`} />
               {status === 'available'
-                ? 'Available'
+                ? 'Disponible'
                 : status === 'unavailable'
-                  ? 'Unavailable'
-                  : 'Unknown'}
+                  ? 'Indisponible'
+                  : 'Inconnu'}
             </span>
           ))}
         {noted.length > 0 && (
           <span>
             <i className="has-note" />
-            {sharedNote && sharedNote.length <= 60 ? sharedNote : 'Has a note'}
+            {sharedNote && sharedNote.length <= 60 ? sharedNote : 'Avec une note'}
           </span>
         )}
       </div>
@@ -501,7 +501,7 @@ export function Seats({ visual }: { visual: SeatsVisual }) {
           ref={planRef}
           tabIndex={0}
           role="region"
-          aria-label="Seat plan"
+          aria-label="Plan des sièges"
         >
           <div className="seat-plan">
             {shown.map((section, index) => (
@@ -582,15 +582,15 @@ export function Seats({ visual }: { visual: SeatsVisual }) {
           <strong className="seat-number">{current.seat.label}</strong>
           <div className="seat-inspector-facts">
             <span className="seat-location">
-              {recommended ? 'Recommended' : 'Selected'} · {current.section.name}
+              {recommended ? 'Recommandé' : 'Sélectionné'} · {current.section.name}
               {current.section.deck ? ` · ${current.section.deck}` : ''}
             </span>
             <span className={`seat-status is-${current.seat.status}`}>
               {current.seat.status === 'unknown'
-                ? 'Availability unknown'
+                ? 'Disponibilité inconnue'
                 : current.seat.status === 'available'
-                  ? 'Available in source'
-                  : 'Unavailable in source'}
+                  ? 'Disponible selon la source'
+                  : 'Indisponible selon la source'}
             </span>
             {current.seat.price && <strong className="seat-price">{current.seat.price}</strong>}
             {current.seat.note && <p>{current.seat.note}</p>}

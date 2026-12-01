@@ -3,5 +3,9 @@ import { Notice } from './ui';
 
 export function SetupNotice({ configuration }: { configuration: Configuration }) {
   if (configuration.integrationsReady) return null;
-  return <Notice kind="info">App connections are unavailable. Try again later.</Notice>;
+  return (
+    <Notice kind="info">
+      Les connexions aux applications sont indisponibles. Réessayez plus tard.
+    </Notice>
+  );
 }

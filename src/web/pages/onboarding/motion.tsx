@@ -76,7 +76,7 @@ function Typing({ on = true }: { on?: boolean }) {
       className="ob-bubble ob-typing"
       data-on={on}
       role={on ? 'status' : undefined}
-      aria-label={on ? 'Nod is typing' : undefined}
+      aria-label={on ? 'Nod écrit' : undefined}
       aria-hidden={!on}
     >
       <span />
@@ -173,9 +173,9 @@ export function Footer({
   onBack,
   backLabel = 'Back',
   onSkip,
-  skipLabel = 'Skip for now',
+  skipLabel = 'Passer pour l’instant',
   onNext,
-  nextLabel = 'Continue',
+  nextLabel = 'Continuer',
   nextDisabled = false,
   busy = false,
   summary,

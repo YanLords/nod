@@ -10,11 +10,11 @@ export function BrowserWindow() {
       <header className="browser-window-heading">
         <div>
           <Monitor size={24} />
-          <h1>Workspace browser</h1>
+          <h1>Navigateur de l’espace de travail</h1>
         </div>
       </header>
       {error && <Notice>{error}</Notice>}
-      {!data && !error && <Loading label="Opening the browser view…" />}
+      {!data && !error && <Loading label="Ouverture de la vue du navigateur…" />}
       <BrowserScreen data={data} onStopped={browserStopped} />
     </main>
   );

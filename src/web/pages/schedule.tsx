@@ -75,12 +75,12 @@ export function ScheduleRow({
   const questionMessageId =
     activeStatus === 'waiting' ? (activeRun?.questionMessageId ?? null) : null;
   const runLabel = starting
-    ? 'Starting…'
+    ? 'Démarrage…'
     : activeStatus
       ? statusLabels[activeStatus]
       : pendingRun.current
-        ? 'Try again'
-        : 'Run now';
+        ? 'Réessayer'
+        : 'Lancer maintenant';
   async function runNow() {
     if (working.current || activeStatus) return;
     working.current = true;
@@ -182,14 +182,14 @@ export function ScheduleRow({
     ranOnce
       ? statusLabels[schedule.lastRun!.status]
       : !schedule.enabled
-        ? 'Paused'
+        ? 'En pause'
         : schedule.kind === 'once'
-          ? 'One time'
+          ? 'Une fois'
           : null,
     schedule.kind === 'once'
       ? schedule.runAt
         ? date(schedule.runAt)
-        : 'Time unavailable'
+        : 'Horaire indisponible'
       : scheduleLabel(schedule.cron ?? '', dateFormat),
     schedule.kind === 'recurring' && schedule.enabled && schedule.nextRun
       ? `next ${date(schedule.nextRun)}`
@@ -236,7 +236,7 @@ export function ScheduleRow({
                 onClick={() => focusMessage(questionMessageId)}
               >
                 <MessageCircle size={12} aria-hidden="true" />
-                Needs your input
+                Votre réponse est nécessaire
               </button>
             ) : (
               activeStatus && (
@@ -318,7 +318,7 @@ export function ScheduleRow({
                   ) : (
                     <Square size={16} aria-hidden="true" />
                   )}
-                  {stopping ? 'Stopping…' : 'Stop this run'}
+                  {stopping ? 'Arrêt…' : 'Arrêter cette exécution'}
                 </Button>
               )}
               <ScheduleEditor schedule={schedule} change={change} />
@@ -333,7 +333,7 @@ export function ScheduleRow({
                 }
               >
                 <Sparkles size={16} aria-hidden="true" />
-                Ask Nod
+                Demander à Nod
               </Button>
               <DeletePlan id={schedule.id} title={schedule.title} />
             </div>
@@ -453,7 +453,7 @@ function ScheduleRunDetail({
         })()}
       {run.observation && (
         <p className="saved-plan-note">
-          {run.observation.status === 'verified' ? run.observation.value : 'Source unavailable'} ·{' '}
+          {run.observation.status === 'verified' ? run.observation.value : 'Source indisponible'} ·{' '}
           Checked{' '}
           <time dateTime={run.observation.checkedAt}>{date(run.observation.checkedAt)}</time> ·{' '}
           {run.observation.summary}{' '}
@@ -474,7 +474,7 @@ function ScheduleRunDetail({
           className="schedule-run-files"
           onClick={() => focusMessage(run.attachmentMessageId!)}
         >
-          Show files in chat
+          Afficher les fichiers dans la discussion
         </Button>
       )}
     </section>
@@ -502,7 +502,7 @@ function ScheduleRuns({
     history.runs[0];
   return (
     <section className="schedule-runs" aria-label={`Runs for ${schedule.title}`}>
-      <h3>Runs</h3>
+      <h3>Exécutions</h3>
       {history.error && (
         <Notice>
           Could not load runs. {history.error}{' '}
@@ -512,11 +512,11 @@ function ScheduleRuns({
             disabled={history.refreshing}
             onClick={() => void history.refresh()}
           >
-            {history.refreshing ? 'Retrying…' : 'Try again'}
+            {history.refreshing ? 'Nouvel essai…' : 'Réessayer'}
           </Button>
         </Notice>
       )}
-      {!history.data && history.loading && <Loading label="Loading runs…" />}
+      {!history.data && history.loading && <Loading label="Chargement des exécutions…" />}
       {history.data && !history.runs.length && <p className="saved-plan-note">No runs yet.</p>}
       {selected && (
         <div className="schedule-runs-body">
@@ -541,7 +541,7 @@ function ScheduleRuns({
                 disabled={history.loadingEarlier}
                 onClick={() => void history.loadEarlier()}
               >
-                {history.loadingEarlier ? 'Loading…' : 'Load earlier runs'}
+                {history.loadingEarlier ? 'Chargement…' : 'Charger les exécutions précédentes'}
               </Button>
             )}
           </div>

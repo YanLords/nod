@@ -116,7 +116,7 @@ test('cancellation approval shows distinct approval and refusal controls', () =>
       visit(parseFragment(html));
       assert.equal(buttons.length, 2);
       assert.equal(new Set(buttons).size, 2);
-      assert.ok(buttons.includes('No'));
+      assert.ok(buttons.includes('Non'));
     }
   }
 });

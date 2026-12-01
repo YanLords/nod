@@ -46,7 +46,7 @@ export function MessagePresentation({
   if (!parsed.success)
     return (
       <p className="presentation-unavailable" role="status">
-        This visual is unavailable. The answer is still available above.
+        Ce visuel est indisponible. La réponse reste disponible ci-dessus.
       </p>
     );
   const visual = parsed.data;
@@ -58,7 +58,7 @@ export function MessagePresentation({
         size="icon"
         className="presentation-expand"
         aria-label={`Open ${visual.title}`}
-        title="Open visual"
+        title="Ouvrir le visuel"
         onClick={(event) => {
           drawer.open(`presentation:${messageId}`, {
             element: event.currentTarget,
@@ -146,7 +146,7 @@ function PresentedImage({ visual }: { visual: Visual<'image'> }) {
     <p className="presentation-empty">
       {visual.alt}
       <br />
-      The image could not be loaded.
+      L’image n’a pas pu être chargée.
     </p>
   ) : (
     <button

@@ -13,7 +13,7 @@ const namedKeys = new Set([
   'Enter',
   'Tab',
   'Backspace',
-  'Delete',
+  'Supprimer',
   'Escape',
   'ArrowUp',
   'ArrowDown',
@@ -42,7 +42,7 @@ async function post<T = unknown>(path: string, body: unknown, signal?: AbortSign
   } catch (error) {
     if (error instanceof DOMException && error.name === 'TimeoutError')
       throw new Error(
-        'The browser did not confirm this request. Check the page before trying again.',
+        'Le navigateur n’a pas confirmé cette demande. Vérifiez la page avant de réessayer.',
       );
     throw error;
   }
@@ -144,7 +144,7 @@ export function BrowserHandoff({
             if (copiedText) {
               void deferred.writing.catch(() => {
                 if (!signal.aborted)
-                  setError('The selected text could not be copied to your clipboard.');
+                  setError('Le texte sélectionné n’a pas pu être copié dans le presse-papiers.');
               });
               deferred.resolve(new Blob([copiedText], { type: 'text/plain' }));
             } else deferred.reject(new Error('No selected text.'));
@@ -152,10 +152,10 @@ export function BrowserHandoff({
             try {
               void navigator.clipboard.writeText(copiedText).catch(() => {
                 if (!signal.aborted)
-                  setError('The selected text could not be copied to your clipboard.');
+                  setError('Le texte sélectionné n’a pas pu être copié dans le presse-papiers.');
               });
             } catch {
-              setError('The selected text could not be copied to your clipboard.');
+              setError('Le texte sélectionné n’a pas pu être copié dans le presse-papiers.');
             }
         } catch (reason) {
           if (signal.aborted) return;
@@ -398,7 +398,7 @@ export function BrowserHandoff({
             };
             const abort = () => finish(signal?.reason);
             const timeout = window.setTimeout(
-              () => finish(new Error('The browser frame did not load.')),
+              () => finish(new Error('Le cadre du navigateur ne s’est pas chargé.')),
               10_000,
             );
             imageLoad.current = { url, resolve: () => finish(), reject: finish };
@@ -508,16 +508,16 @@ export function BrowserHandoff({
       <div className="browser-handoff-feedback">
         <p role="status">
           {returned
-            ? 'Control returned to Nod. It will check the page and continue.'
-            : 'This browser handoff has ended. Continue in chat.'}
+            ? 'Le contrôle est revenu à Nod. Il vérifiera la page et continuera.'
+            : 'Ce transfert au navigateur est terminé. Continuez dans la discussion.'}
         </p>
         {returned &&
           savable &&
           (saved ? (
-            <p role="status">Saved to Vault</p>
+            <p role="status">Enregistré dans le coffre</p>
           ) : (
             <Button variant="ghost" size="sm" disabled={saving} onClick={() => void saveLogin()}>
-              Save login to Vault
+              Enregistrer l’identifiant dans le coffre
             </Button>
           ))}
         {saveError && <p role="alert">{saveError}</p>}
@@ -539,8 +539,8 @@ export function BrowserHandoff({
       size="icon"
       onClick={() => void resize(!expanded)}
       disabled={busy}
-      aria-label={expanded ? 'Shrink browser' : 'Enlarge browser'}
-      title={expanded ? 'Shrink browser' : 'Enlarge browser'}
+      aria-label={expanded ? 'Réduire le navigateur' : 'Agrandir le navigateur'}
+      title={expanded ? 'Réduire le navigateur' : 'Agrandir le navigateur'}
     >
       {expanded ? <Minimize2 size={16} /> : <Maximize2 size={16} />}
     </Button>
@@ -551,7 +551,7 @@ export function BrowserHandoff({
       className={`browser-handoff${expanded ? ' browser-handoff-expanded' : ''}`}
       role={expanded ? 'dialog' : undefined}
       aria-modal={expanded || undefined}
-      aria-label={expanded ? "Nod's browser" : undefined}
+      aria-label={expanded ? 'Navigateur de Nod' : undefined}
       style={
         expanded && naturalSize.width
           ? { width: `min(${naturalSize.width + 2}px, calc(100vw - 48px))` }
@@ -575,7 +575,7 @@ export function BrowserHandoff({
         tabIndex={0}
         role="application"
         aria-disabled={!live || busy}
-        aria-label="Nod's browser. Click and type to use it."
+        aria-label="Navigateur de Nod. Cliquez et saisissez pour l’utiliser."
         onKeyDown={key}
         onPaste={paste}
       >
@@ -583,7 +583,7 @@ export function BrowserHandoff({
           <img
             key={attempt}
             src={frame || undefined}
-            alt="Nod's browser"
+            alt="Navigateur de Nod"
             draggable={false}
             hidden={!shown}
             onLoad={(event) => {
@@ -599,7 +599,7 @@ export function BrowserHandoff({
             }}
             onError={(event) => {
               if (imageLoad.current?.url !== event.currentTarget.src) return;
-              imageLoad.current?.reject(new Error('The browser frame could not load.'));
+              imageLoad.current?.reject(new Error('Le cadre du navigateur n’a pas pu se charger.'));
             }}
             onMouseMove={(event) => mouse(event, 'move')}
             onMouseDown={(event) => mouse(event, 'down')}
@@ -610,9 +610,10 @@ export function BrowserHandoff({
         )}
         {unavailable ? (
           <div className="browser-handoff-recovery">
-            <strong>The browser view could not connect.</strong>
+            <strong>La vue du navigateur n’a pas pu se connecter.</strong>
             <p>
-              Your task is waiting. Try to reconnect the view. Your last input will not run again.
+              Votre tâche attend. Essayez de reconnecter la vue. Votre dernière saisie ne sera pas
+              relancée.
             </p>
             <Button
               variant="outline"
@@ -627,7 +628,7 @@ export function BrowserHandoff({
             </Button>
           </div>
         ) : !shown ? (
-          <Loading label="Opening Nod's browser…" />
+          <Loading label="Ouverture du navigateur de Nod…" />
         ) : null}
       </div>
       {error && (
@@ -660,16 +661,16 @@ export function BrowserHandoff({
         </div>
         <span>
           {paused
-            ? 'Reply in chat to continue this task.'
-            : 'Nod is paused while you use this page.'}
+            ? 'Répondez dans la discussion pour poursuivre cette tâche.'
+            : 'Nod est en pause pendant que vous utilisez cette page.'}
         </span>
         <div className="browser-handoff-actions">
           <Button
             onClick={() => void done()}
             disabled={busy || paused}
-            title={paused ? 'Paused at the spending limit.' : undefined}
+            title={paused ? 'En pause à la limite de dépenses.' : undefined}
           >
-            {returning ? 'Returning…' : 'Return to Nod'}
+            {returning ? 'Retour…' : 'Revenir à Nod'}
           </Button>
         </div>
       </div>
@@ -679,7 +680,7 @@ export function BrowserHandoff({
   return (
     <>
       <div className="browser-handoff browser-handoff-placeholder">
-        <span>Nod's browser is open in a larger view.</span>
+        <span>Le navigateur de Nod est ouvert en plus grand.</span>
         {sizeToggle}
       </div>
       {createPortal(

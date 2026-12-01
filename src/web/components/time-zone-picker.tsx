@@ -1,10 +1,10 @@
 import { SearchPicker } from './search-picker';
 
 const timeZoneLabels = {
-  choose: 'Choose time zone',
+  choose: 'Choisir le fuseau horaire',
   search: 'Search time zones',
   placeholder: 'Search city or time zone',
-  clear: 'Clear time zone search',
+  clear: 'Effacer la recherche de fuseau horaire',
   list: 'Time zones',
   empty: 'No time zones found.',
 };

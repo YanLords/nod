@@ -59,70 +59,79 @@ export function DataSharing({
     <Dialog>
       <DialogTrigger asChild>
         <button type="button" className={className}>
-          How Nod uses your data
+          Comment Nod utilise vos données
         </button>
       </DialogTrigger>
       <DialogContent className="data-sharing">
-        <DialogTitle>How Nod uses your data</DialogTitle>
+        <DialogTitle>Comment Nod utilise vos données</DialogTitle>
         <DialogDescription>
-          These switches control usage data and conversation traces. Connected services receive the
-          data they need to do your work.
+          Ces interrupteurs contrôlent les données d’utilisation et les traces de conversation. Les
+          services connectés reçoivent les données dont ils ont besoin pour accomplir votre travail.
         </DialogDescription>
         <ul>
           {usage !== undefined && (
-            <Item icon={ChartColumn} title="Usage data" state={state(usage)}>
-              On by default for new owners. Your saved choice stays unchanged. Feature use, task
-              types, failures, fixed About you choices and survey answers. Survey answers are sent
-              as entered and may contain personal details. Chat messages and memory stay out. Usage
-              data also includes browser details, screen sizes, and analytics session and window
-              IDs. It has no screen recordings or session replays. Your email needs separate
-              consent.
+            <Item icon={ChartColumn} title="Données d’utilisation" state={state(usage)}>
+              Activées par défaut pour les nouveaux propriétaires. Votre choix enregistré reste
+              inchangé. Utilisation des fonctions, types de tâches, échecs, choix fixes de « Vous »
+              et réponses aux enquêtes. Les réponses aux enquêtes sont envoyées telles que saisies
+              et peuvent contenir des données personnelles. Les messages de discussion et la mémoire
+              en sont exclus. Les données d’utilisation comprennent aussi des détails du navigateur,
+              la taille des écrans et des identifiants de session et de fenêtre d’analyse. Elles ne
+              contiennent ni enregistrements d’écran ni rejeux de session. Votre e-mail nécessite un
+              consentement distinct.
             </Item>
           )}
           {traces !== undefined && (
-            <Item icon={MessageSquareText} title="Conversation traces" state={state(traces)}>
-              Off by default for new owners. With n8n&apos;s default trace service, the Nod team can
-              review conversations and app results. A custom trace service sends them to its
-              operator. Nod removes personal details it recognizes. Traces can still identify you.
-              Traces include a stable analytics ID whenever trace sharing is on, even if usage
-              sharing is off. It links traces across conversations. It can also link them to stored
-              usage data, About you choices, and an email you gave with consent to updates.
-              n8n&apos;s default service keeps them for 14 days and never uses them to train AI
-              models.
+            <Item icon={MessageSquareText} title="Traces de conversation" state={state(traces)}>
+              Désactivées par défaut pour les nouveaux propriétaires. Avec le service de traces par
+              défaut de n8n, l’équipe Nod peut consulter les conversations et les résultats des
+              applications. Un service de traces personnalisé les envoie à son exploitant. Nod
+              supprime les données personnelles qu’il reconnaît. Les traces peuvent tout de même
+              vous identifier. Les traces incluent un identifiant d’analyse stable dès que le
+              partage des traces est activé, même si le partage d’utilisation est désactivé. Il
+              relie les traces entre elles d’une conversation à l’autre. Il peut aussi les relier
+              aux données d’utilisation enregistrées, aux choix « Vous » et à un e-mail donné avec
+              consentement pour recevoir des mises à jour. Le service par défaut de n8n les conserve
+              pendant 14 jours et ne les utilise jamais pour entraîner des modèles d’IA.
             </Item>
           )}
-          <Item icon={Globe2} title="Your models and connected apps">
-            Your model services receive your conversation and what Nod reads. By default, managed
-            app calls pass through n8n&apos;s connection service and Composio, including email
-            content.
+          <Item icon={Globe2} title="Vos modèles et applications connectées">
+            Vos services de modèles reçoivent votre conversation et ce que Nod lit. Par défaut, les
+            appels d’applications gérés passent par le service de connexion de n8n et par Composio,
+            y compris le contenu des e-mails.
           </Item>
-          <Item icon={LockKeyhole} title="Saved passwords and cards">
-            Encrypted in Vault on your Nod computer or server. Nod fills secret values on websites
-            for sign-ins and payments you allow. Tools that fill saved values do not return them to
-            the model. Private content visible in screenshots can still reach your model services.
+          <Item icon={LockKeyhole} title="Mots de passe et cartes enregistrés">
+            Chiffrés dans le coffre sur votre ordinateur ou serveur Nod. Nod saisit les valeurs
+            secrètes sur les sites pour les connexions et les paiements que vous autorisez. Les
+            outils qui saisissent des valeurs enregistrées ne les renvoient pas au modèle. Le
+            contenu privé visible dans les captures d’écran peut tout de même atteindre vos services
+            de modèles.
           </Item>
         </ul>
         <p>
-          When Composio Zero Data Retention is on, it limits covered execution logs. Composio's own
-          sign-in apps need a Composio Enterprise plan for this coverage. Composio still processes
-          calls and keeps metadata. Tool search queries, files and trigger events have separate
-          rules.
+          Lorsque la rétention zéro donnée de Composio est activée, elle limite les journaux
+          d’exécution couverts. Les applications de connexion de Composio elles-mêmes exigent une
+          offre Composio Enterprise pour cette couverture. Composio traite toujours les appels et
+          conserve des métadonnées. Les requêtes de recherche d’outils, les fichiers et les
+          événements déclencheurs suivent des règles distinctes.
         </p>
         <p>
-          n8n&apos;s default services store usage data and traces in the EU. Custom trace services
-          use their operator&apos;s storage and retention rules.
+          Les services par défaut de n8n stockent les données d’utilisation et les traces dans l’UE.
+          Les services de traces personnalisés suivent les règles de stockage et de conservation de
+          leur exploitant.
         </p>
         <p>
-          With usage sharing on and your consent to updates, n8n&apos;s default services link your
-          email address and consent record to usage data in EU PostHog. The default signup service
-          also sends the address and signup data to Customer.io in the US. The signup also includes
-          fixed About you choices only if you shared them successfully. A failed signup can leave
-          data in either service.
+          Lorsque le partage d’utilisation est activé et que vous avez consenti aux mises à jour,
+          les services par défaut de n8n relient votre adresse e-mail et votre trace de consentement
+          aux données d’utilisation dans PostHog (UE). Le service d’inscription par défaut envoie
+          aussi l’adresse et les données d’inscription à Customer.io, aux États-Unis. L’inscription
+          comprend aussi les choix fixes « Vous » seulement si vous les avez partagés avec succès.
+          Une inscription échouée peut laisser des données dans l’un ou l’autre service.
         </p>
         <p>
-          Turning a switch off stops new sends for that setting. A send already in progress can
-          finish. Ask n8n to delete data sent to its services. For a custom trace service, contact
-          its operator.
+          Désactiver un interrupteur arrête les nouveaux envois pour ce réglage. Un envoi déjà en
+          cours peut se terminer. Demandez à n8n de supprimer les données envoyées à ses services.
+          Pour un service de traces personnalisé, contactez son exploitant.
         </p>
         <div className="data-sharing-actions">
           <a href={detailsUrl} target="_blank" rel="noreferrer">

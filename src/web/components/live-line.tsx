@@ -6,46 +6,46 @@ import { Check, ChevronDown } from './icons';
 const quietMinutes = (since: string) => Math.floor((Date.now() - Date.parse(since)) / 60_000);
 
 const idleWords = [
-  'Nodding along…',
-  'Nodding thoughtfully…',
-  'Connecting the nodes…',
-  'Wiring it up…',
-  'Untangling the wires…',
-  'Plugging in…',
-  'Workflowing…',
-  'Tracing the flow…',
-  'Following the thread…',
-  'Joining the dots…',
-  'Lining up the dominoes…',
-  'Lining things up…',
-  'Sketching a plan…',
-  'Doodling on a napkin…',
-  'Mapping it out…',
-  'Picking a path…',
-  'Rummaging…',
-  'Sorting the pile…',
-  'Shuffling the deck…',
-  'Squinting at the details…',
-  'Reading between the lines…',
-  'Turning it over…',
-  'Weighing it up…',
-  'Chasing a hunch…',
-  'Putting two and two together…',
-  'Counting on fingers…',
-  'Rolling up sleeves…',
-  'Looking under the hood…',
-  'Dusting off the toolbox…',
-  'Warming up the gears…',
-  'Oiling the cogs…',
-  'Flipping switches…',
-  'Tuning in…',
-  'Humming quietly…',
-  'Untying knots…',
-  'Nudging the pieces…',
-  'Polishing the plan…',
-  'Gathering threads…',
-  'Finding the right drawer…',
-  'Fitting the puzzle together…',
+  'Je suis le fil…',
+  'Je réfléchis…',
+  'Je relie les points…',
+  'Je branche tout…',
+  'Je démêle les fils…',
+  'Je branche…',
+  'Je déroule le flux…',
+  'Je suis le cheminement…',
+  'Je suis le fil…',
+  'Je relie les points…',
+  'J’aligne les dominos…',
+  'J’aligne les éléments…',
+  'J’esquisse un plan…',
+  'Je griffonne sur une serviette…',
+  'Je dresse la carte…',
+  'Je choisis un chemin…',
+  'Je fouille…',
+  'Je trie la pile…',
+  'Je mélange les cartes…',
+  'J’examine les détails…',
+  'Je lis entre les lignes…',
+  'Je retourne la question…',
+  'Je pèse le pour et le contre…',
+  'Je suis une intuition…',
+  'Je fais le lien…',
+  'Je compte sur mes doigts…',
+  'Je retrousse mes manches…',
+  'Je regarde sous le capot…',
+  'Je dépoussière la boîte à outils…',
+  'Je chauffe les rouages…',
+  'Je graisse les engrenages…',
+  'Je tourne les interrupteurs…',
+  'Je me mets en place…',
+  'Je travaille en silence…',
+  'Je dénoue les nœuds…',
+  'Je déplace les pièces…',
+  'Je peaufine le plan…',
+  'Je rassemble les fils…',
+  'Je cherche le bon tiroir…',
+  'J’assemble le puzzle…',
 ];
 
 function useQuietMinutes(since: string, enabled: boolean) {
@@ -115,7 +115,7 @@ export function LiveLine({
           {described}
         </Markdown>
       ) : queued ? (
-        'Working…'
+        'Travail en cours…'
       ) : (
         <>
           <span className="sr-only">Working…</span>
@@ -134,7 +134,7 @@ export function LiveLine({
         <ChevronDown size={14} aria-hidden="true" />
       </summary>
       {recent.length > 0 && (
-        <ol aria-label="Recent completed activity">
+        <ol aria-label="Activité terminée récemment">
           {recent.map((entry) => (
             <li key={entry.id}>
               <Check size={12} aria-hidden="true" />

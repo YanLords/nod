@@ -85,7 +85,7 @@ export function BugReportCard({
       .then((snapshot) => {
         if (!feedbackReportData(snapshot.content))
           throw new Error(
-            'Update Nod to prepare a redacted diagnostic report, or continue without one.',
+            'Mettez Nod à jour pour préparer un rapport de diagnostic anonymisé, ou continuez sans rapport.',
           );
         reportRef.current = snapshot;
         setReport(snapshot);
@@ -147,7 +147,7 @@ export function BugReportCard({
           <div className="action-card-note" role="status">
             <p className="action-card-note-title">
               <AlertCircle size={16} aria-hidden="true" />
-              Delivery not confirmed yet
+              Envoi pas encore confirmé
             </p>
             {sent.message && <p>{sent.message}</p>}
             <button
@@ -165,14 +165,14 @@ export function BugReportCard({
                 }
               }}
             >
-              Check again
+              Vérifier à nouveau
             </button>
           </div>
         ) : sent?.status === 'partial' ? (
           <div className="action-card-note" role="status">
             <p className="action-card-note-title">
               <AlertCircle size={16} aria-hidden="true" />
-              Sent without the diagnostic report
+              Envoyé sans le rapport de diagnostic
             </p>
             {sent.message && <p>{sent.message}</p>}
             {error && (
@@ -212,7 +212,7 @@ export function BugReportCard({
                   }
                 }}
               >
-                Send the report again
+                Renvoyer le rapport
               </button>
             )}
           </div>
@@ -220,7 +220,7 @@ export function BugReportCard({
           <div className="action-card-footer">
             <span className="action-card-status" data-state="done" role="status">
               <Check size={16} aria-hidden="true" />
-              Sent to the Nod team
+              Envoyé à l’équipe Nod
             </span>
             {sent.issueUrl && (
               <a
@@ -241,11 +241,11 @@ export function BugReportCard({
               </p>
             )}
             {draft && !draft.enabled && (
-              <p className="bug-report-card-note">Sending isn’t enabled in this build.</p>
+              <p className="bug-report-card-note">L’envoi n’est pas activé dans cette version.</p>
             )}
             <Button type="button" disabled={busy || !draft?.enabled} onClick={() => void send()}>
               <Send size={16} aria-hidden="true" />
-              {busy ? 'Sending…' : 'Send report'}
+              {busy ? 'Envoi…' : 'Envoyer le rapport'}
             </Button>
           </div>
         )

@@ -95,7 +95,7 @@ export function useAppState(accountId?: string) {
         if (active.current && !controller.signal.aborted && version === requestVersion.current)
           setError(
             signal.aborted && signal.reason?.name === 'TimeoutError'
-              ? 'The chat update did not finish within 15 seconds.'
+              ? 'La mise à jour de la discussion n’a pas abouti dans les 15 secondes.'
               : errorMessage(cause),
           );
       } finally {
@@ -117,7 +117,7 @@ export function useAppState(accountId?: string) {
           ...(forget ? { forget } : {}),
         });
         if (typeof result.threadId !== 'string' || !result.threadId)
-          throw new Error('The conversation could not be restarted. Try again.');
+          throw new Error('La conversation n’a pas pu être relancée. Réessayez.');
         if (!active.current) return result.threadId;
         advanceThread(result.threadId);
         setError('');
@@ -199,8 +199,10 @@ export function useAppState(accountId?: string) {
             });
           }
         } catch {
-          recordFeedbackError('error', 'stream message could not be read');
-          setError('An update could not be read. Refresh the page to reconnect.');
+          recordFeedbackError('error', 'message du flux illisible');
+          setError(
+            'Une mise à jour n’a pas pu être lue. Actualisez la page pour vous reconnecter.',
+          );
         }
       },
     });

@@ -108,8 +108,8 @@ export function FeedbackLauncher({
               <h2 id={title}>Help shape Nod</h2>
             </div>
             <p id={description}>
-              Tell us what’s working, what went wrong, or what you’d like to see. We read every
-              message.
+              Dites-nous ce qui fonctionne, ce qui n’a pas marché ou ce que vous aimeriez voir. Nous
+              lisons chaque message.
             </p>
             <button
               type="button"

@@ -276,7 +276,7 @@ export function VoiceSettings({ onBusyChange }: { onBusyChange(busy: boolean): v
       player.onended = stop;
       player.onerror = () => {
         stop();
-        setError('The voice preview could not play. Try again.');
+        setError('L’aperçu de la voix n’a pas pu être lu. Réessayez.');
       };
       document.querySelectorAll('audio').forEach((element) => element.pause());
       await player.play();
@@ -300,17 +300,17 @@ export function VoiceSettings({ onBusyChange }: { onBusyChange(busy: boolean): v
       action: voices.some((voice) => voiceProvider(voice) === provider)
         ? 'Manage'
         : connections.some((item) => item.status === 'reconnect')
-          ? 'Reconnect'
+          ? 'Reconnecter'
           : connections.length
             ? 'Review'
-            : 'Connect',
+            : 'Connecter',
     };
   });
   const access = recorder.microphoneAccess && permission !== 'denied';
   const microphoneHelp = !recorder.supported
-    ? 'Microphone recording is unavailable in this browser.'
+    ? 'L’enregistrement audio n’est pas disponible dans ce navigateur.'
     : permission === 'denied'
-      ? 'Allow access in your browser or device settings.'
+      ? 'Autorisez l’accès dans les réglages de votre navigateur ou de votre appareil.'
       : recorder.microphoneFailure;
   return (
     <section className="account-region voice-settings">
@@ -324,19 +324,19 @@ export function VoiceSettings({ onBusyChange }: { onBusyChange(busy: boolean): v
               value={recorder.microphoneId}
               onChange={recorder.selectMicrophone}
               options={[
-                { value: '', label: 'System default' },
+                { value: '', label: 'Par défaut du système' },
                 ...recorder.microphones.map((device, index) => ({
                   value: device.deviceId,
                   label: device.label || `Microphone ${index + 1}`,
                 })),
               ]}
               labels={{
-                choose: 'Choose microphone',
-                search: 'Search microphones',
-                placeholder: 'Search microphones',
-                clear: 'Clear microphone search',
-                list: 'Microphones',
-                empty: 'No microphones found.',
+                choose: 'Choisir le micro',
+                search: 'Rechercher des micros',
+                placeholder: 'Rechercher des micros',
+                clear: 'Effacer la recherche de micro',
+                list: 'Micros',
+                empty: 'Aucun micro trouvé.',
               }}
             />
           ) : (
@@ -345,7 +345,7 @@ export function VoiceSettings({ onBusyChange }: { onBusyChange(busy: boolean): v
               variant="outline"
               size="sm"
               className="voice-access-button"
-              aria-label="Allow microphone access"
+              aria-label="Autoriser l’accès au micro"
               disabled={!recorder.supported || recorder.discovering}
               onClick={() =>
                 permission === 'denied'
@@ -353,7 +353,7 @@ export function VoiceSettings({ onBusyChange }: { onBusyChange(busy: boolean): v
                   : void recorder.discoverMicrophones()
               }
             >
-              {recorder.discovering ? 'Waiting for permission…' : 'Allow access'}
+              {recorder.discovering ? 'En attente de l’autorisation…' : 'Autoriser l’accès'}
             </Button>
           )}
         </div>
@@ -416,13 +416,14 @@ export function VoiceSettings({ onBusyChange }: { onBusyChange(busy: boolean): v
           </div>
           {data.speechVoice && !selectedVoice && (
             <p className="field-hint" role="status">
-              Your saved voice is unavailable. Check its connection or choose another voice.
+              Votre voix enregistrée n’est pas disponible. Vérifiez sa connexion ou choisissez une
+              autre voix.
             </p>
           )}
           {!pickerOpen && (preparing || data.local?.state === 'downloading') && (
             <p className="field-hint" role="status">
               {(data.local?.progress ?? 0) >= 100
-                ? 'Preparing free voices…'
+                ? 'Préparation des voix gratuites…'
                 : `Downloading free voices · ${Math.round(data.local?.progress ?? 0)}%`}
               {preparing && (
                 <Button
@@ -431,7 +432,7 @@ export function VoiceSettings({ onBusyChange }: { onBusyChange(busy: boolean): v
                   size="sm"
                   onClick={() => prepareRequest.current?.abort()}
                 >
-                  Cancel
+                  Annuler
                 </Button>
               )}
             </p>
@@ -442,9 +443,9 @@ export function VoiceSettings({ onBusyChange }: { onBusyChange(busy: boolean): v
               {(
                 [
                   ['auto', 'Auto'],
-                  ['voice', 'After audio'],
-                  ['always', 'Always'],
-                  ['never', 'Off'],
+                  ['voice', 'Après l’audio'],
+                  ['always', 'Toujours'],
+                  ['never', 'Désactivé'],
                 ] as const
               ).map(([value, label]) => (
                 <button
@@ -477,7 +478,7 @@ export function VoiceSettings({ onBusyChange }: { onBusyChange(busy: boolean): v
                 disabled={refreshing || catalogRefreshing}
                 onClick={() => void (loadError ? refresh() : refreshVoices())}
               >
-                Try again
+                Réessayer
               </Button>
             )}
           </Notice>
@@ -505,7 +506,7 @@ export function VoiceSettings({ onBusyChange }: { onBusyChange(busy: boolean): v
           }}
         >
           <DialogTitle>
-            {connection ? voiceProviderNames[connection] : 'Voice connection'}
+            {connection ? voiceProviderNames[connection] : 'Connexion vocale'}
           </DialogTitle>
           {connection && (
             <VoiceConnections
@@ -532,11 +533,11 @@ export function VoiceSettings({ onBusyChange }: { onBusyChange(busy: boolean): v
       </Dialog>
       <Dialog open={discardConnection} onOpenChange={setDiscardConnection}>
         <DialogContent aria-describedby={undefined}>
-          <DialogTitle>Discard connection details?</DialogTitle>
+          <DialogTitle>Abandonner les informations de connexion ?</DialogTitle>
           <p className="field-hint">These details haven’t been saved.</p>
           <div className="dialog-actions">
             <Button type="button" variant="secondary" onClick={() => setDiscardConnection(false)}>
-              Keep editing
+              Continuer la modification
             </Button>
             <Button
               type="button"
@@ -552,16 +553,16 @@ export function VoiceSettings({ onBusyChange }: { onBusyChange(busy: boolean): v
       </Dialog>
       <Dialog open={permissionHelp} onOpenChange={setPermissionHelp}>
         <DialogContent aria-describedby={`${id}-permission-help`}>
-          <DialogTitle>Microphone access</DialogTitle>
+          <DialogTitle>Accès au micro</DialogTitle>
           <p id={`${id}-permission-help`} className="field-hint">
             {desktopSettingsAvailable()
               ? /Mac/.test(navigator.platform)
-                ? 'Allow Nod in System Settings → Privacy & Security → Microphone.'
-                : 'Allow microphone access for Nod in your device’s privacy settings.'
-              : 'Allow Microphone in this site’s browser permissions, then return here.'}
+                ? 'Autorisez Nod dans Réglages Système → Confidentialité et sécurité → Microphone.'
+                : 'Autorisez l’accès au micro pour Nod dans les réglages de confidentialité de votre appareil.'
+              : 'Autorisez le micro dans les autorisations de ce site, puis revenez ici.'}
           </p>
           <div className="dialog-actions">
-            <Button onClick={() => setPermissionHelp(false)}>Done</Button>
+            <Button onClick={() => setPermissionHelp(false)}>Terminé</Button>
           </div>
         </DialogContent>
       </Dialog>

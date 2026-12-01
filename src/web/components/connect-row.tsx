@@ -54,14 +54,16 @@ export function SignInActions({ signIn, onRestart }: { signIn: SignIn; onRestart
   return (
     <div className="connect-row-actions" data-recovery={recovery ? true : undefined}>
       <span className="sr-only" role="status">
-        {signIn.pending === 'opening' ? 'Opening sign-in…' : 'Waiting for sign-in…'}
+        {signIn.pending === 'opening'
+          ? 'Ouverture de la connexion…'
+          : 'En attente de la connexion…'}
       </span>
       <Button variant="ghost" size="sm" onClick={signIn.cancel}>
         Cancel
       </Button>
       {recovery ? (
         <Button variant="secondary" size="sm" onClick={onRestart}>
-          Start again
+          Recommencer
         </Button>
       ) : signIn.pending === 'waiting' &&
         signIn.signInUrl &&
@@ -90,7 +92,7 @@ export function SignInActions({ signIn, onRestart }: { signIn: SignIn; onRestart
               signIn.openSignIn();
             }}
           >
-            Open sign-in
+            Ouvrir la connexion
           </a>
         </Button>
       ) : (

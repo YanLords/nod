@@ -70,7 +70,7 @@
 .ob-dots > span {
   width: 8px;
   height: 8px;
-  border-radius: var(--radius-full);
+  border-radius: var(--radius);
   background: var(--input);
   transition:
     width 220ms var(--ease-enter),
@@ -232,7 +232,7 @@
 .ob-bubble {
   max-width: 640px;
   padding: 8px 16px;
-  border-radius: 24px;
+  border-radius: var(--radius);
   background: var(--surface-subtle);
   font-size: var(--text-body);
   line-height: 1.6;

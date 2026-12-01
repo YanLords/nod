@@ -35,17 +35,17 @@ import {
 
 const quietKeys = ['quietHoursEnabled', 'quietStart', 'quietEnd', 'proactivePaused'] as const;
 const clocks: Array<{ value: HourCycle; label: string }> = [
-  { value: 'auto', label: 'Automatic' },
+  { value: 'auto', label: 'Automatique' },
   { value: 'h12', label: '12-hour' },
   { value: 'h23', label: '24-hour' },
 ];
 const regionLabels = {
-  choose: 'Choose region',
-  search: 'Search regions',
-  placeholder: 'Search country or region',
-  clear: 'Clear region search',
-  list: 'Regions',
-  empty: 'No regions found.',
+  choose: 'Choisir une région',
+  search: 'Rechercher des régions',
+  placeholder: 'Rechercher un pays ou une région',
+  clear: 'Effacer la recherche de région',
+  list: 'Régions',
+  empty: 'Aucune région trouvée.',
 };
 const fontSizeSteps = [0.75, 0.8, 0.9, 1, 1.1, 1.25, 1.5, 1.75, 2];
 
@@ -148,7 +148,7 @@ function FontSizeControls() {
               type="button"
               size="icon"
               variant="ghost"
-              aria-label="Decrease font size"
+              aria-label="Réduire la taille du texte"
               disabled={busy || smaller === undefined}
               onClick={() => {
                 if (smaller !== undefined) void change(smaller);
@@ -161,7 +161,7 @@ function FontSizeControls() {
               type="button"
               size="icon"
               variant="ghost"
-              aria-label="Increase font size"
+              aria-label="Augmenter la taille du texte"
               disabled={busy || larger === undefined}
               onClick={() => {
                 if (larger !== undefined) void change(larger);
@@ -174,7 +174,7 @@ function FontSizeControls() {
             type="button"
             size="sm"
             variant="ghost"
-            aria-label="Reset font size to 100%"
+            aria-label="Rétablir la taille du texte à 100 %"
             disabled={busy || factor === null || Math.abs(factor - 1) < 0.001}
             onClick={() => void change(1)}
           >
@@ -298,7 +298,7 @@ export function GeneralPreferences({
             <time
               className="settings-date-example"
               dateTime={example.toISOString()}
-              aria-label="Date and time example"
+              aria-label="Exemple de date et d’heure"
             >
               <span>{formatCalendarDate(dayKey(example, format), format)}</span>
               <span>{formatTime(example, format)}</span>
@@ -360,9 +360,9 @@ export function GeneralPreferences({
           <Loading />
         ) : (
           <Notice>
-            {loadError || 'Date and time settings could not be loaded.'}
+            {loadError || 'Les réglages de date et d’heure n’ont pas pu être chargés.'}
             <Button variant="ghost" size="sm" onClick={() => void refresh()}>
-              Try again
+              Réessayer
             </Button>
           </Notice>
         )}
@@ -370,11 +370,11 @@ export function GeneralPreferences({
       {desktop && native.settings && (
         <section className="account-region">
           <div className="account-preference-row">
-            <span>Open at login</span>
+            <span>Ouvrir à la connexion</span>
             <Switch
               checked={native.settings.launchAtLogin}
               disabled={native.busy}
-              aria-label="Open at login"
+              aria-label="Ouvrir à la connexion"
               onCheckedChange={(launchAtLogin) =>
                 void native.save({ launchAtLogin }).catch(() => {})
               }
@@ -384,17 +384,17 @@ export function GeneralPreferences({
           {desktopRuntimeAvailable() && (
             <>
               <div className="account-preference-row">
-                <span>Keep this computer awake when plugged in</span>
+                <span>Garder cet ordinateur éveillé lorsqu’il est branché</span>
                 <Switch
                   checked={native.settings.keepAwake}
                   disabled={native.busy}
-                  aria-label="Keep this computer awake when plugged in"
+                  aria-label="Garder cet ordinateur éveillé lorsqu’il est branché"
                   onCheckedChange={(keepAwake) => void native.save({ keepAwake }).catch(() => {})}
                 />
               </div>
               <p className="field-hint">
-                Schedules and phone messages keep working. The screen still turns off, and closing
-                the lid still sleeps.
+                Les planifications et les messages téléphoniques continuent de fonctionner. L’écran
+                s’éteint toujours, et fermer le capot met toujours l’ordinateur en veille.
               </p>
             </>
           )}
@@ -418,7 +418,7 @@ export function GeneralPreferences({
         <h3 id={`${id}-legal`}>Legal</h3>
         <p className="field-hint">
           <a href={legalLinks.terms} target="_blank" rel="noreferrer">
-            Terms of Use
+            Conditions d’utilisation
           </a>
           {' · '}
           <a href={legalLinks.privacy} target="_blank" rel="noreferrer">
@@ -469,22 +469,22 @@ export function QuietHours() {
       ? []
       : [
           {
-            label: 'Automatic preparation',
-            before: data.proactivePaused ? 'Off' : 'On',
-            after: draft.proactivePaused ? 'Off' : 'On',
+            label: 'Préparation automatique',
+            before: data.proactivePaused ? 'Désactivée' : 'Activée',
+            after: draft.proactivePaused ? 'Désactivée' : 'Activée',
           },
           {
-            label: 'Quiet hours',
-            before: data.quietHoursEnabled ? 'On' : 'Off',
-            after: draft.quietHoursEnabled ? 'On' : 'Off',
+            label: 'Heures calmes',
+            before: data.quietHoursEnabled ? 'Activées' : 'Désactivées',
+            after: draft.quietHoursEnabled ? 'Activées' : 'Désactivées',
           },
           {
-            label: 'From',
+            label: 'De',
             before: formatClockTime(data.quietStart, format),
             after: formatClockTime(draft.quietStart, format),
           },
           {
-            label: 'Until',
+            label: 'À',
             before: formatClockTime(data.quietEnd, format),
             after: formatClockTime(draft.quietEnd, format),
           },
@@ -539,9 +539,9 @@ export function QuietHours() {
       <Loading />
     ) : (
       <Notice>
-        {loadError || 'Quiet hours could not be loaded.'}
+        {loadError || 'Les heures calmes n’ont pas pu être chargées.'}
         <Button variant="ghost" size="sm" onClick={() => void refresh()}>
-          Try again
+          Réessayer
         </Button>
       </Notice>
     );
@@ -549,7 +549,7 @@ export function QuietHours() {
     <>
       <section className="account-region" aria-labelledby={`${id}-preparation`}>
         <div className="account-preference-row">
-          <span id={`${id}-preparation`}>Automatic preparation</span>
+          <span id={`${id}-preparation`}>Préparation automatique</span>
           <Switch
             checked={!draft.proactivePaused}
             aria-labelledby={`${id}-preparation`}
@@ -559,7 +559,8 @@ export function QuietHours() {
         </div>
         <p className="field-hint">
           Prepare useful work from app changes. Spends from a $5 monthly allowance by default.
-          Change it in Usage. Turning this off also pauses automatic email checks.
+          Modifiez-le dans Utilisation. Le désactiver met aussi en pause les vérifications
+          automatiques des e-mails.
         </p>
         {!draft.proactivePaused && unpriced && (
           <Notice kind="info">
@@ -579,7 +580,7 @@ export function QuietHours() {
           />
         </div>
         <p className="field-hint">
-          Pause routine preparation and notifications during these hours.
+          Suspendre la préparation de routine et les notifications pendant ces heures.
         </p>
         <div
           className="account-quiet-times"
@@ -587,7 +588,7 @@ export function QuietHours() {
         >
           <TimePicker
             id={`${id}-start`}
-            label="From"
+            label="De"
             format={format}
             value={draft.quietStart}
             savedValue={data.quietStart}
@@ -597,7 +598,7 @@ export function QuietHours() {
           />
           <TimePicker
             id={`${id}-end`}
-            label="Until"
+            label="À"
             format={format}
             value={draft.quietEnd}
             savedValue={data.quietEnd}

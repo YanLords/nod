@@ -456,7 +456,7 @@ export function createDesktopUpdater({
       return ready;
     },
     check() {
-      if (disposed) return Promise.reject(new Error('Nod is closing.'));
+      if (disposed) return Promise.reject(new Error('Nod se ferme.'));
       if (restarting) return Promise.reject(new Error('Nod is restarting.'));
       if (checking) return checking;
       checking = (async () => {
@@ -491,7 +491,7 @@ export function createDesktopUpdater({
               );
             const unavailable = () =>
               finish(new Error('The selected desktop update is unavailable.'));
-            const aborted = () => finish(new Error('Nod is closing.'));
+            const aborted = () => finish(new Error('Nod se ferme.'));
             const timeout = setTimeout(
               () => finish(new Error('The desktop update download timed out.')),
               downloadTimeout,
@@ -518,7 +518,7 @@ export function createDesktopUpdater({
     },
     restart() {
       if (checking) return Promise.reject(new Error('A desktop update check is still running.'));
-      if (!ready || disposed) return Promise.reject(new Error('No desktop update is ready.'));
+      if (!ready || disposed) return Promise.reject(new Error('Aucune mise à jour du bureau n’est prête.'));
       if (restarting) return restarting;
       restarting = restart(ready).finally(() => {
         restarting = undefined;
@@ -540,7 +540,7 @@ export function createNoticeUpdater({ source, currentVersion, command, onStatus 
   return {
     ready: undefined,
     check() {
-      if (disposed) return Promise.reject(new Error('Nod is closing.'));
+      if (disposed) return Promise.reject(new Error('Nod se ferme.'));
       if (!checking) onStatus('checking');
       checking ??= source
         .latest(currentVersion, controller.signal)

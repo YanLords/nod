@@ -38,7 +38,7 @@ function VenuePhotos({
         {failed.has(photo.artifactId) ? (
           <div className="booking-photo-unavailable" role="status">
             <span>{photo.alt}</span>
-            <small>This photo is unavailable.</small>
+            <small>Cette photo est indisponible.</small>
           </div>
         ) : (
           <button
@@ -182,7 +182,7 @@ function VenueCard({ venue, action }: { venue: Venue; action?: ReactNode }) {
                   {venue.status === 'option'
                     ? host
                       ? `Check on ${host}`
-                      : 'Check on the site'
+                      : 'Vérifier sur le site'
                     : 'View booking'}
                   <ArrowUpRight size={16} aria-hidden="true" />
                 </a>
@@ -195,7 +195,7 @@ function VenueCard({ venue, action }: { venue: Venue; action?: ReactNode }) {
                   aria-controls={detailsId}
                   onClick={() => setOpen(!open)}
                 >
-                  {open ? 'Hide details' : 'See details'}
+                  {open ? 'Masquer les détails' : 'Voir les détails'}
                   <ChevronDown size={14} aria-hidden="true" />
                 </button>
               )}

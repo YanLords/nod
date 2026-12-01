@@ -125,7 +125,7 @@ export function AnswerChoices({
           );
         return;
       }
-      if (mounted.current) setError('Your answer could not be sent. Try again.');
+      if (mounted.current) setError('Votre réponse n’a pas pu être envoyée. Réessayez.');
     } catch (cause) {
       if (mounted.current) setError(errorMessage(cause));
     }
@@ -164,7 +164,7 @@ export function AnswerChoices({
         if (mounted.current) setSubmitted('unavailable');
         return;
       }
-      if (mounted.current) setError('Could not dismiss this prompt. Try again.');
+      if (mounted.current) setError('Impossible de fermer cette invite. Réessayez.');
     } catch (cause) {
       if (mounted.current) setError(errorMessage(cause));
     }
@@ -190,7 +190,7 @@ export function AnswerChoices({
         </div>
         {multiple && (
           <p className="choice-card-count" aria-live="polite">
-            {count ? `${count} selected` : 'Pick one or more'}
+            {count ? `${count} sélectionné(s)` : 'Choisissez une ou plusieurs options'}
           </p>
         )}
       </div>
@@ -236,8 +236,8 @@ export function AnswerChoices({
             className="answer-choices-write"
             value={text}
             maxLength={4000}
-            placeholder="Type your own answer"
-            aria-label="Type your own answer"
+            placeholder="Saisissez votre propre réponse"
+            aria-label="Saisissez votre propre réponse"
             readOnly={locked}
             onChange={(event) => {
               setText(event.target.value);

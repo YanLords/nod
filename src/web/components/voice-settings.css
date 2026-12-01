@@ -49,7 +49,7 @@
   max-height: min(480px, var(--radix-popover-content-available-height, calc(100dvh - 24px)));
   height: min(440px, var(--radix-popover-content-available-height, calc(100dvh - 24px)));
   padding: 6px;
-  border-radius: 18px;
+  border-radius: var(--radius);
 }
 .voice-choice-menu > .search-field {
   position: sticky;
@@ -57,7 +57,7 @@
   z-index: 2;
   margin: 0 -6px 6px;
   padding: 8px 10px;
-  border-radius: 18px 18px 0 0;
+  border-radius: var(--radius);
   background: var(--surface-overlay);
 }
 .voice-choice-group + .voice-choice-group,
@@ -157,7 +157,7 @@
   flex: none;
   padding: 5px 10px;
   gap: 5px;
-  border-radius: var(--radius-full);
+  border-radius: var(--radius);
   background: var(--surface-subtle);
   font-size: 12px;
 }
@@ -167,7 +167,7 @@
 .voice-download-progress {
   height: 4px;
   overflow: hidden;
-  border-radius: var(--radius-full);
+  border-radius: var(--radius);
   background: var(--surface-subtle);
   visibility: hidden;
 }

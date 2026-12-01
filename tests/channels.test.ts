@@ -388,7 +388,7 @@ test('audio waveform reads refuse foreign URLs, oversized streams, redirects and
   assert.equal(reads, 0);
   await assert.rejects(
     loadAudioWaveform(url, 10, 1, new AbortController().signal),
-    /too large to preview/,
+    /trop volumineux pour être prévisualisé/,
   );
   const controller = new AbortController();
   const pending = loadAudioWaveform(`/api/artifacts/${ids[1]}`, 10, 1, controller.signal);

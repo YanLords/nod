@@ -111,7 +111,7 @@ export function FileActions({
     return () => target.removeEventListener('contextmenu', open);
   }, [item.id, item.url, item.downloadUrl, image]);
   useEffect(() => {
-    if (!notice || notice === 'Saved to Downloads') return;
+    if (!notice || notice === 'Enregistré dans Téléchargements') return;
     const timer = setTimeout(() => setNotice(''), 5000);
     return () => clearTimeout(timer);
   }, [notice]);
@@ -139,7 +139,8 @@ export function FileActions({
             location,
             action: action === 'open' ? 'open' : 'reveal',
           });
-        if (activeId.current === id) setNotice(action === 'save' ? 'Saved to Downloads' : '');
+        if (activeId.current === id)
+          setNotice(action === 'save' ? 'Enregistré dans Téléchargements' : '');
       }
     } catch (cause) {
       if (activeId.current === id) setNotice(errorMessage(cause));
@@ -169,7 +170,7 @@ export function FileActions({
             variant="ghost"
             size="icon"
             aria-label={`Use ${item.name} in message`}
-            title="Add to message"
+            title="Ajouter au message"
             onClick={() => reuseFile(item, location)}
           >
             <Plus size={15} />
@@ -180,7 +181,7 @@ export function FileActions({
               size="icon"
               disabled={busy}
               aria-label={`Copy image ${item.name}`}
-              title="Copy image"
+              title="Copier l’image"
               onClick={() => void run('copy')}
             >
               <Copy size={15} />
@@ -193,7 +194,7 @@ export function FileActions({
                 size="icon"
                 disabled={busy}
                 aria-label={`Save ${item.name}`}
-                title="Save to Downloads"
+                title="Enregistrer dans Téléchargements"
                 onClick={(event) =>
                   void run('save', event.detail === 0 ? event.currentTarget : undefined)
                 }
@@ -288,13 +289,13 @@ export function FileActions({
           }}
         >
           {notice}
-          {notice === 'Saved to Downloads' && (
+          {notice === 'Enregistré dans Téléchargements' && (
             <>
               <Button type="button" variant="ghost" size="sm" onClick={() => void run('open')}>
                 Open
               </Button>
               <Button type="button" variant="ghost" size="sm" onClick={() => void run('show')}>
-                Show in folder
+                Afficher dans le dossier
               </Button>
             </>
           )}

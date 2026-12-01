@@ -122,7 +122,7 @@ export function VaultImportDialog({
             >
               <Button asChild variant="outline">
                 <label className="vault-import-file">
-                  {file ? file.name : 'Choose file'}
+                  {file ? file.name : 'Choisir un fichier'}
                   <input
                     type="file"
                     accept=".csv,text/csv"
@@ -133,7 +133,9 @@ export function VaultImportDialog({
               {file && (
                 <p>
                   {[
-                    file.logins.length ? logins(file.logins.length) : 'No logins in this file',
+                    file.logins.length
+                      ? logins(file.logins.length)
+                      : 'Aucun identifiant dans ce fichier',
                     file.unreadable ? `${formatNumber(file.unreadable)} can’t be read` : '',
                     file.unusableKeys
                       ? `${formatNumber(file.unusableKeys)} authenticator ${file.unusableKeys === 1 ? 'key' : 'keys'} Nod can’t use`

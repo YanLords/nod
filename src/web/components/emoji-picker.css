@@ -5,7 +5,7 @@
   max-width: calc(100vw - 16px);
   padding: 0;
   border: 1px solid var(--border);
-  border-radius: var(--menu-radius);
+  border-radius: var(--radius);
   background: var(--surface-overlay);
   box-shadow: var(--shadow-menu);
   overflow: hidden;
@@ -14,7 +14,7 @@
 .chat-emoji-popover.is-compact {
   display: block;
   padding: 4px;
-  border-radius: var(--radius-full);
+  border-radius: var(--radius);
 }
 
 .chat-reaction-strip {
@@ -32,7 +32,7 @@
   place-items: center;
   padding: 0;
   border: 0;
-  border-radius: var(--radius-full);
+  border-radius: var(--radius);
   background: transparent;
   color: var(--muted-foreground);
   font-size: 24px;
@@ -63,7 +63,7 @@
   --epr-bg-color: var(--surface-overlay);
   --epr-text-color: var(--foreground);
   --epr-picker-border-color: transparent;
-  --epr-picker-border-radius: var(--menu-radius);
+  --epr-picker-border-radius: var(--radius);
   --epr-category-label-bg-color: var(--surface-overlay);
   --epr-category-label-text-color: var(--muted-foreground);
   --epr-category-label-height: 28px;
@@ -78,7 +78,7 @@
   --epr-search-input-bg-color-active: var(--control);
   --epr-search-input-text-color: var(--foreground);
   --epr-search-input-placeholder-color: var(--muted-foreground);
-  --epr-search-input-border-radius: var(--control-radius);
+  --epr-search-input-border-radius: var(--radius);
   --epr-search-input-height: 36px;
   --epr-search-input-padding: 0 30px;
   --epr-search-border-color: transparent;
@@ -123,7 +123,7 @@
 }
 
 .chat-emoji-popover .EmojiPickerReact .epr-cat-btn {
-  border-radius: var(--control-radius);
+  border-radius: var(--radius);
 }
 
 .chat-emoji-popover .EmojiPickerReact .epr-cat-btn:focus::before {

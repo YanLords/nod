@@ -48,29 +48,29 @@ export function AppConnectionDialog({
     outcome === 'unavailable'
       ? 'Use a new sign-in link'
       : outcome === 'cancelled'
-        ? 'Sign-in cancelled'
+        ? 'Connexion annulée'
         : outcome === 'failed'
-          ? 'Sign-in didn’t finish'
+          ? 'La connexion ne s’est pas terminée'
           : `Connect ${signIn?.name}`;
   const description =
     error ||
     (outcome === 'unavailable'
       ? onRetry
-        ? 'This sign-in is no longer active. Try again to open a new window.'
-        : 'This link is no longer available. Ask Nod for a new sign-in link.'
+        ? 'Cette connexion n’est plus active. Réessayez pour ouvrir une nouvelle fenêtre.'
+        : 'Ce lien n’est plus disponible. Demandez à Nod un nouveau lien de connexion.'
       : outcome === 'cancelled'
-        ? 'You can try again when you’re ready to connect this account.'
+        ? 'Vous pourrez réessayer quand vous serez prêt à connecter ce compte.'
         : outcome === 'failed'
           ? onRetry
-            ? 'Sign-in couldn’t be confirmed. Try again with a new window.'
-            : 'Ask Nod for a new sign-in link to try again.'
+            ? 'La connexion n’a pas pu être confirmée. Réessayez avec une nouvelle fenêtre.'
+            : 'Demandez à Nod un nouveau lien de connexion pour réessayer.'
           : signIn?.reopened && !onRetry
-            ? 'Sign-in is already open in your browser. If you closed it, ask Nod for a new sign-in link.'
+            ? 'La connexion est déjà ouverte dans votre navigateur. Si vous l’avez fermée, demandez à Nod un nouveau lien de connexion.'
             : signIn?.broker
-              ? 'Finish connecting in the sign-in window.'
+              ? 'Terminez la connexion dans la fenêtre de connexion.'
               : opening || !signIn?.url
-                ? 'Your browser will open when sign-in is ready.'
-                : 'Review what Nod can access in your browser.');
+                ? 'Votre navigateur s’ouvrira lorsque la connexion sera prête.'
+                : 'Vérifiez ce que Nod peut consulter dans votre navigateur.');
   return (
     <Dialog
       open={Boolean(
@@ -119,16 +119,16 @@ export function AppConnectionDialog({
                 {opening || !signIn.url
                   ? 'Preparing sign-in…'
                   : signIn.opened || signIn.pairingConfirmed
-                    ? 'Waiting for sign-in'
-                    : 'Ready to open sign-in'}
+                    ? 'En attente de la connexion'
+                    : 'Prêt à ouvrir la connexion'}
               </p>
             )}
             <div className="app-connect-actions">
               <Button variant="ghost" onClick={onClose}>
-                {recovery ? 'Not now' : 'Close'}
+                {recovery ? 'Pas maintenant' : 'Fermer'}
               </Button>
               {recovery && onRetry ? (
-                <Button onClick={onRetry}>Try again</Button>
+                <Button onClick={onRetry}>Réessayer</Button>
               ) : canOpen ? (
                 <Button asChild>
                   <a href={signIn.url} target="_blank" rel="noreferrer" onClick={onOpened}>
@@ -137,7 +137,7 @@ export function AppConnectionDialog({
                 </Button>
               ) : !outcome && onRetry && !opening ? (
                 <Button variant="outline" onClick={onRetry}>
-                  Start again
+                  Recommencer
                 </Button>
               ) : null}
             </div>

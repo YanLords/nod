@@ -43,11 +43,11 @@ import { WorkspaceCommandDialog, WorkspaceCommandLine } from '../components/work
 const day = 86_400_000;
 const sources: Record<TrustSource, { icon: typeof Zap; label: string }> = {
   chat: { icon: MessageCircle, label: '' },
-  task: { icon: MessageCircle, label: 'Task' },
-  started: { icon: ScanSearch, label: 'Task Nod started' },
-  schedule: { icon: CalendarClock, label: 'Schedule' },
+  task: { icon: MessageCircle, label: 'Tâche' },
+  started: { icon: ScanSearch, label: 'Tâche lancée par Nod' },
+  schedule: { icon: CalendarClock, label: 'Planification' },
   event: { icon: Zap, label: '' },
-  check: { icon: ScanSearch, label: 'Activity check' },
+  check: { icon: ScanSearch, label: 'Contrôle d’activité' },
   resume: { icon: Undo2, label: '' },
 };
 
@@ -55,7 +55,7 @@ const outsideNames: Record<TrustOutside['kind'], string> = {
   email: 'email checks',
   memory: 'memory upkeep',
   style: 'writing style',
-  ideas: 'task and schedule ideas',
+  ideas: 'idées de tâches et de planifications',
   other: 'other work',
 };
 
@@ -105,7 +105,7 @@ function Chart({ month, limit }: { month: TrustView['month']; limit: number | un
       <div className="usage-chart-summary" aria-live="polite">
         <span>{selectedDate}</span>
         <strong>
-          {money(spent)} <small>that day</small>
+          {money(spent)} <small>ce jour-là</small>
         </strong>
         <span>{money(cumulative)} total</span>
       </div>
@@ -115,7 +115,7 @@ function Chart({ month, limit }: { month: TrustView['month']; limit: number | un
         preserveAspectRatio="none"
         role="slider"
         tabIndex={0}
-        aria-label="Daily spending"
+        aria-label="Dépenses quotidiennes"
         aria-valuemin={1}
         aria-valuemax={count}
         aria-valuenow={current + 1}
@@ -192,7 +192,8 @@ function Month({ view }: { view: TrustView }) {
   const notes = [
     month.planUsd > 0 &&
       `Your ChatGPT plan covered about ${money(month.planUsd)}${month.spentUsd > 0 ? ' more' : ''} at API prices.`,
-    month.unpriced && 'Some usage has no price in Nod, such as a local or free model.',
+    month.unpriced &&
+      'Certaines utilisations n’ont pas de prix dans Nod, comme un modèle local ou gratuit.',
     month.backgroundUsd > 0 &&
       `${money(month.backgroundUsd)} was background work: source checks, schedules and tasks Nod started.`,
     month.outside.length > 0 &&
@@ -247,7 +248,7 @@ function MonthlyLimit({
     event.preventDefault();
     const value = Number(draft);
     if (Number.isFinite(value) && value >= 1) void save(value);
-    else setError('Enter a limit of at least $1.');
+    else setError('Saisissez une limite d’au moins 1 $.');
   }
   return (
     <form className="usage-limit-form" onSubmit={submit}>
@@ -262,14 +263,14 @@ function MonthlyLimit({
           autoFocus
           aria-label={
             preparation
-              ? 'Monthly preparation allowance in US dollars'
-              : 'Monthly limit in US dollars'
+              ? 'Budget mensuel de préparation en dollars américains'
+              : 'Limite mensuelle en dollars américains'
           }
           onChange={(event) => setDraft(event.target.value)}
         />
       </label>
       <Button size="sm" type="submit" disabled={busy || !draft}>
-        Save
+        Enregistrer
       </Button>
       {view.limit && !preparation && (
         <Button
@@ -279,17 +280,17 @@ function MonthlyLimit({
           disabled={busy}
           onClick={() => void save(null)}
         >
-          Remove
+          Supprimer
         </Button>
       )}
       <small>
         {preparation
-          ? 'At the allowance, automatic preparation pauses'
-          : 'At the limit, new requests pause'}{' '}
+          ? 'Au budget, la préparation automatique se met en pause'
+          : 'À la limite, les nouvelles demandes se mettent en pause'}{' '}
         until {resets}.
         {!preparation &&
           (view.month.planUsd > 0 || view.month.unpriced) &&
-          ' Only paid usage counts.'}
+          ' Seule l’utilisation payante compte.'}
       </small>
       {error && <Notice>{error}</Notice>}
     </form>
@@ -312,7 +313,7 @@ function UsageSummary({
     timeZone: format.timeZone,
   });
   const resets = date(Date.parse(month.start) + month.days * day + day / 2, format);
-  const planNote = month.planUsd > 0 ? ' beyond your ChatGPT plan' : '';
+  const planNote = month.planUsd > 0 ? ' au-delà de votre offre ChatGPT' : '';
   const limitForm = (close: () => void) => (
     <MonthlyLimit
       view={view}
@@ -328,7 +329,7 @@ function UsageSummary({
       Automatic preparation has used {money(view.preparation.spentUsd)} of{' '}
       <StatementValue
         text={money(view.preparation.monthlyUsd)}
-        label="Monthly preparation allowance"
+        label="Budget mensuel de préparation"
       >
         {(close) => (
           <MonthlyLimit
@@ -342,7 +343,7 @@ function UsageSummary({
           />
         )}
       </StatementValue>{' '}
-      this month{view.preparation.reached ? ' and is paused' : ''}.
+      ce mois-ci{view.preparation.reached ? ' et est en pause' : ''}.
       {Boolean(view.preparation.reservedUsd) &&
         ` ${money(view.preparation.reservedUsd!)} is held for requests without a final cost.`}
     </p>
@@ -356,8 +357,8 @@ function UsageSummary({
         {preparationLimit}
         {limit?.reached && (
           <Notice kind="info">
-            An existing API spending limit is pausing new requests. You can review it with an API
-            model selected.
+            Une limite de dépenses API existante met en pause les nouvelles demandes. Vous pouvez la
+            vérifier avec une API model selected.
           </Notice>
         )}
       </div>
@@ -377,7 +378,7 @@ function UsageSummary({
           <>
             {' '}
             of{' '}
-            <StatementValue text={money(limit.monthlyUsd)} label="Monthly limit">
+            <StatementValue text={money(limit.monthlyUsd)} label="Limite mensuelle">
               {limitForm}
             </StatementValue>
             {planNote} in {name}
@@ -385,7 +386,7 @@ function UsageSummary({
         ) : (
           <>
             {planNote} in {name}, with{' '}
-            <StatementValue text="no monthly limit" label="Monthly limit">
+            <StatementValue text="no monthly limit" label="Limite mensuelle">
               {limitForm}
             </StatementValue>
           </>
@@ -533,7 +534,7 @@ function TrustLog({
       {first.error ? (
         <Notice>{first.error}</Notice>
       ) : !first.data ? (
-        <Loading label="Opening the log…" />
+        <Loading label="Ouverture du journal…" />
       ) : !total ? (
         <p className="statement-empty">No steps were recorded for this request.</p>
       ) : (
@@ -573,7 +574,7 @@ function TrustLog({
         <Notice>
           {error}{' '}
           <button type="button" onClick={() => setError('')}>
-            Try again
+            Réessayer
           </button>
         </Notice>
       )}
@@ -587,7 +588,7 @@ function TrustLog({
             )
           }
         >
-          Show in chat
+          Afficher dans la discussion
         </button>
       )}
       {commandId && <WorkspaceCommandDialog id={commandId} onClose={() => setCommandId(null)} />}
@@ -636,7 +637,7 @@ function TrustRow({
           </span>
         ) : entry.pricing ? (
           <span className="usage-row-cost is-label">
-            {entry.pricing === 'plan' ? 'ChatGPT plan' : 'No price'}
+            {entry.pricing === 'plan' ? 'Offre ChatGPT' : 'Sans prix'}
           </span>
         ) : (
           <span />
@@ -800,7 +801,7 @@ function Statement({
         <Notice>
           {error}{' '}
           <button type="button" onClick={() => void load()}>
-            Try again
+            Réessayer
           </button>
         </Notice>
       ) : cutoff > -Infinity ? (
@@ -808,7 +809,7 @@ function Statement({
           {loading && (
             <>
               <LoaderCircle size={16} className="spin" aria-hidden="true" />
-              <span>Loading activity…</span>
+              <span>Chargement de l’activité…</span>
             </>
           )}
         </div>
@@ -835,13 +836,13 @@ function SessionStatement({
   const page = usePageData<TrustPage>(`/api/trust/entries?session=${session}`);
   const none = useMemo(() => ({ ...vault, entries: [], next: undefined }), [vault]);
   if (page.error) return <Notice>{page.error}</Notice>;
-  if (!page.data) return <Loading label="Opening usage…" />;
+  if (!page.data) return <Loading label="Ouverture de l’utilisation…" />;
   return (
     <>
       <p className="usage-filter">
         One task or run.{' '}
         <button type="button" onClick={onClear}>
-          Show all
+          Tout afficher
         </button>
       </p>
       <Statement
@@ -913,7 +914,7 @@ export function Usage({ hidden = false }: { hidden?: boolean }) {
             }
           >
             <Download size={16} aria-hidden="true" />
-            Export
+            Exporter
           </Button>
         </div>
       </header>
@@ -952,7 +953,7 @@ export function Usage({ hidden = false }: { hidden?: boolean }) {
       ) : error ? (
         <Notice>{error}</Notice>
       ) : (
-        <Loading label="Opening usage…" />
+        <Loading label="Ouverture de l’utilisation…" />
       )}
     </div>
   );

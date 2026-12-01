@@ -29,7 +29,7 @@ export function setFeedbackErrorOwner(id: string | null) {
 export function recordFeedbackError(type: FeedbackError['type'], error: unknown) {
   if (!owner || switchedOwner) return;
   const message =
-    error instanceof Error ? error.message : typeof error === 'string' ? error : 'Unknown error';
+    error instanceof Error ? error.message : typeof error === 'string' ? error : 'Erreur inconnue';
   const last = entries.at(-1);
   if (
     last &&

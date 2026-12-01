@@ -7,7 +7,7 @@
   min-width: 0;
   overflow: hidden;
   border: 1px solid var(--border);
-  border-radius: var(--card-radius);
+  border-radius: var(--radius);
   background: var(--surface);
 }
 .flight-option.is-recommended {
@@ -66,7 +66,7 @@
   align-items: center;
   gap: 4px;
   padding: 3px 7px;
-  border-radius: var(--radius-full);
+  border-radius: var(--radius);
   background: var(--control);
   color: var(--muted-foreground);
   font-size: 11px;
@@ -218,7 +218,7 @@
   min-height: 36px;
   margin: 0 8px 4px;
   padding: 6px 8px;
-  border-radius: var(--radius-full);
+  border-radius: var(--radius);
   color: var(--muted-foreground);
   font-size: 12px;
   list-style: none;
@@ -344,7 +344,7 @@
   gap: 4px 12px;
   margin-top: 12px;
   padding: 10px 12px;
-  border-radius: var(--control-radius);
+  border-radius: var(--radius);
   background: var(--control);
   font-size: 12px;
 }
@@ -424,7 +424,7 @@
   min-height: 44px;
   padding: 8px 12px;
   border: 1px solid var(--border);
-  border-radius: var(--radius-full);
+  border-radius: var(--radius);
   background: var(--surface);
   color: var(--text-secondary);
   font: inherit;
@@ -525,7 +525,7 @@
   background: var(--surface);
   border: 1px solid var(--border);
   border-bottom-width: 3px;
-  border-radius: 7px 7px 10px 10px;
+  border-radius: var(--radius);
   cursor: pointer;
   font: inherit;
   font-size: 12px;

@@ -485,7 +485,7 @@ test('unread badges retain the last count on failed history and reject paginatio
     { messages: [], hasMore: true },
   ]) {
     page = invalid;
-    await assert.rejects(f.badge.refresh(), /did not advance/);
+    await assert.rejects(f.badge.refresh(), /n’a pas avancé/);
     assert.equal(f.counts.at(-1), 2);
   }
 });

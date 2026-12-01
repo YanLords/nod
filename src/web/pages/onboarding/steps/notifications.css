@@ -8,16 +8,16 @@
   max-width: 380px;
   padding: 12px 14px;
   border: 1px solid var(--border);
-  border-radius: 18px;
+  border-radius: var(--radius);
   background: var(--surface);
-  box-shadow: 0 8px 24px rgb(0 0 0 / 0.08);
+  box-shadow: none;
   font-size: 13px;
   line-height: 1.4;
 }
 .ob-notify-banner img {
   width: 36px;
   height: 36px;
-  border-radius: 8px;
+  border-radius: var(--radius);
   flex-shrink: 0;
 }
 .ob-notify-text {
@@ -42,7 +42,7 @@
   gap: 10px;
   max-width: 364px;
   padding: 10px 14px 16px;
-  border-radius: 8px;
+  border-radius: var(--radius);
   font-family: 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
   font-size: 14px;
 }

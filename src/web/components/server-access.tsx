@@ -23,15 +23,15 @@ export function ServerAccess({ onConnected }: { onConnected(): Promise<boolean> 
         const { message } = await responseError(response);
         setError(
           response.status === 401
-            ? 'Check your token and try again.'
+            ? 'Vérifiez votre jeton et réessayez.'
             : `Could not connect (HTTP ${response.status}): ${shorten(message, 200)}`,
         );
         return;
       }
-      if (!(await onConnected())) throw new Error('The server session could not be opened.');
+      if (!(await onConnected())) throw new Error('La session du serveur n’a pas pu être ouverte.');
       setKey('');
     } catch {
-      setError('Could not connect. Try again.');
+      setError('Connexion impossible. Réessayez.');
     } finally {
       setBusy(false);
     }
@@ -45,15 +45,15 @@ export function ServerAccess({ onConnected }: { onConnected(): Promise<boolean> 
       >
         <header className="server-access-header">
           <NodGlyph size={72} mode="still" />
-          <h1 id="server-access-title">Connect to Nod</h1>
+          <h1 id="server-access-title">Se connecter à Nod</h1>
           <p>
-            This server runs your assistant. Every browser and app you connect to it shares the same
-            chats, files and connected apps.
+            Ce serveur fait fonctionner votre assistant. Chaque navigateur et application que vous y
+            connectez partage le même chats, files and connected apps.
           </p>
         </header>
         <Field
           label="Authentication token"
-          hint="On a self-hosted server, find NOD_AUTH_TOKEN in its .env file. For a local source install, use the access link printed when Nod starts."
+          hint="Sur un serveur auto-hébergé, trouvez NOD_AUTH_TOKEN dans son fichier .env. Pour une installation locale depuis les sources, utilisez le lien d’accès affiché au démarrage de Nod."
         >
           <Input
             type="password"
@@ -67,7 +67,7 @@ export function ServerAccess({ onConnected }: { onConnected(): Promise<boolean> 
         </Field>
         {error && <Notice>{error}</Notice>}
         <Button type="submit" disabled={busy || !key.trim()}>
-          {busy ? 'Connecting…' : 'Connect'}
+          {busy ? 'Connexion…' : 'Connecter'}
         </Button>
         <p className="server-access-note">
           Keep this token private. It gives full access to your assistant.{' '}
@@ -77,7 +77,7 @@ export function ServerAccess({ onConnected }: { onConnected(): Promise<boolean> 
             target="_blank"
             rel="noreferrer"
           >
-            Read the self-host guide
+            Lire le guide d’auto-hébergement
           </a>
         </p>
       </form>

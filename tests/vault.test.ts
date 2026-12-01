@@ -1705,7 +1705,8 @@ test(
       try {
         for (
           let attempt = 0;
-          !paymentView.document.body.textContent?.includes('Stopped before entry') && attempt < 100;
+          !paymentView.document.body.textContent?.includes('Arrêté avant la saisie') &&
+          attempt < 100;
           attempt++
         )
           await act(async () => {
@@ -1720,7 +1721,8 @@ test(
         await paymentView.render(createElement(Payment, { id: notEnteredId, key: 'reload' }));
         for (
           let attempt = 0;
-          !paymentView.document.body.textContent?.includes('Stopped before entry') && attempt < 100;
+          !paymentView.document.body.textContent?.includes('Arrêté avant la saisie') &&
+          attempt < 100;
           attempt++
         )
           await act(async () => {
@@ -2242,17 +2244,17 @@ const changed=()=>act(async()=>stream.onmessage(new dom.window.MessageEvent('mes
 const waitForModel=async condition=>{for(let at=0;at<200&&!condition();at++)await act(async()=>{mock.timers.tick(20);await new Promise(resolve=>setImmediate(resolve))});assert.ok(condition())};
 await render();
 assert.equal(window.location.search,'');
-await waitFor(()=>button('Try again'));
+await waitFor(()=>button('Réessayer'));
 assert.equal(reads,1);
 assert.equal(saves,0);
 assert.equal(document.querySelector('[role="switch"]'),null);
 failRead=false;
-await act(async()=>button('Try again').click());
+await act(async()=>button('Réessayer').click());
 await waitFor(()=>document.body.textContent.includes('Synthetic native save failed'));
 assert.equal(saves,1);
 assert.notEqual((await store.get()).onboardingPreferenceStep,'complete');
 failSave=false;
-await act(async()=>button('Try again').click());
+await act(async()=>button('Réessayer').click());
 await waitFor(async()=>(await store.get()).onboardingPreferenceStep==='complete');
 assert.equal((await store.get()).launchAtLogin,true);
 assert.equal((await store.get()).notifications,false,'onboarding does not request notification permission');
@@ -2276,7 +2278,7 @@ window.nodDesktop.onPreferences=()=>()=>{};
 const account={user:session.user,theme:'system',usageData:false,saving:false,onSettings(){},async onTheme(){},async onUsageData(){},async onTraces(){}};
 root=createRoot(document.getElementById('root'));
 await act(async()=>root.render(createElement(AccountSettings,{account,open:true,initialTab:'General',openRequest:0,onOpenChange(){}})));
-const login=()=>document.querySelector('[role="switch"][aria-label="Open at login"]');
+const login=()=>document.querySelector('[role="switch"][aria-label="Ouvrir à la connexion"]');
 const notices=()=>document.querySelector('[role="switch"][aria-label="Notifications"]');
 await waitFor(()=>login()&&notices()&&!login().disabled&&!notices().disabled);
 assert.equal(login().getAttribute('aria-checked'),'true');
@@ -2341,17 +2343,17 @@ const beforeAboutRefresh=modelReads;
 await changed();
 await waitForModel(()=>modelReads>beforeAboutRefresh);
 assert.ok(document.querySelector('[data-step="about"]'));
-for(let at=0;at<10&&!document.querySelector('[data-step="brain"]');at++){await settle();if(button('Not now'))await act(async()=>button('Not now').click())}
+for(let at=0;at<10&&!document.querySelector('[data-step="brain"]');at++){await settle();if(button('Pas maintenant'))await act(async()=>button('Pas maintenant').click())}
 await waitFor(()=>document.querySelector('[data-step="brain"]'));
 await waitForModel(()=>document.querySelector('.ob-brain-connected details')?.textContent.includes(modelFailure));
 modelFailure=undefined;
 await changed();
 await waitForModel(()=>!document.querySelector('.ob-brain-connected details'));
 assert.ok(document.querySelector('[data-step="brain"]'));
-await act(async()=>button('Continue').click());
+await act(async()=>button('Continuer').click());
 await waitFor(()=>document.querySelector('[data-step="notifications"]'));
 const savesBeforeNotifications=saves;
-await act(async()=>button('Not now').click());
+await act(async()=>button('Pas maintenant').click());
 await waitFor(()=>document.querySelector('[data-step="join"]'));
 assert.equal(saves,savesBeforeNotifications,'Not now saves no notification preference');
 assert.equal((await store.get()).notifications,false);
@@ -2359,12 +2361,12 @@ assert.ok(calls.includes('/api/onboarding/profile'));
 assert.equal(document.querySelector('.ob-dots').getAttribute('aria-label'),'Step 5 of 5');
 completionFailure=new Error('Synthetic account save failed.');
 const beforeFinish=completions;
-await act(async()=>button('Continue').click());
+await act(async()=>button('Continuer').click());
 await waitFor(()=>document.querySelector('.setup-progress [role="alert"]'));
 assert.ok(document.querySelector('.setup-progress [role="alert"]').textContent.includes('Synthetic account save failed.'));
 assert.equal((await store.get()).onboardingPreferenceStep,'complete');
 assert.equal(completions,beforeFinish+1);
-await act(async()=>button('Try again').click());
+await act(async()=>button('Réessayer').click());
 await waitFor(()=>completions===beforeFinish+2);
 await settle();
 assert.equal(completions,beforeFinish+2);
@@ -2374,16 +2376,16 @@ modelConnected=false;
 writeStep({owner:session.user.id,step:'brain',version:onboardingVersion});
 root=createRoot(document.getElementById('root'));
 await render();
-await waitFor(()=>button('Continue')?.disabled===true);
+await waitFor(()=>button('Continuer')?.disabled===true);
 assert.ok(stream);
 modelConnected=true;
 await changed();
-await waitForModel(()=>button('Continue')?.disabled===false);
+await waitForModel(()=>button('Continuer')?.disabled===false);
 modelFailure='Synthetic provider rejected the selected model request.';
 await changed();
 await waitForModel(()=>document.querySelector('.ob-brain-connected details')?.textContent.includes(modelFailure));
 assert.ok(document.querySelector('.ob-brain-connected [role="alert"]'));
-assert.equal(button('Continue').disabled,false);
+assert.equal(button('Continuer').disabled,false);
 await act(async()=>root.unmount());
 assert.equal(stream.closed,true);
 const beforeClosed=modelReads;
@@ -2483,7 +2485,7 @@ check('UI3-message-exposure',events.filter(event=>event.event==='artifact_viewed
 await act(async()=>document.querySelector('.attachment-card-open').click());
 await act(async()=>visible('.artifact-drawer'));
 check('UI3-drawer-open',events.filter(event=>event.event==='artifact_viewed'&&event.properties.location==='drawer').length===1);
-await act(async()=>document.querySelector('button[aria-label="Copy contents"]').click());
+await act(async()=>document.querySelector('button[aria-label="Copier le contenu"]').click());
 check('UI4-copy',events.some(event=>event.event==='artifact_action'&&event.properties.action==='copy'&&event.properties.kind==='text'));
 await act(async()=>document.querySelector('.artifact-drawer').dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true})));
 const drawer=document.querySelector('.artifact-drawer');
@@ -2530,7 +2532,7 @@ const beforeArtifact=count('artifact_viewed');
 await act(async()=>{visible('.artifact-drawer');visible('.artifact-drawer .message-presentation')});
 check('UI8-presentation-dedupe',count('presentation_viewed')===beforePresentation+1);
 check('UI8-presentation-not-file',count('artifact_viewed')===beforeArtifact);
-const copyContents=()=>document.querySelector('button[aria-label="Copy contents"],button[aria-label="Copied"]');
+const copyContents=()=>document.querySelector('button[aria-label="Copier le contenu"],button[aria-label="Copié"]');
 const presentationCopies=()=>events.filter(event=>event.event==='presentation_action'&&event.properties.action==='copy').length;
 await act(async()=>copyContents().click());
 check('UI8-presentation-copy',presentationCopies()===1&&events.at(-1).properties.kind==='chart'&&events.at(-1).properties.location==='drawer');
@@ -2702,9 +2704,9 @@ assert.equal(completions().at(-1).properties.entry, 'apps');
 await render(null);
 const href = 'https://example.test/owned-setup';
 await render(createElement(SetupActions, { actions: [{ href, setup: 'app', label: 'Synthetic app' }] }));
-await settle(() => statusCalls > 0 && button('Connect'));
+await settle(() => statusCalls > 0 && button('Connecter'));
 const beforeManaged = completions().length;
-await act(async () => button('Connect').click());
+await act(async () => button('Connecter').click());
 assert.equal(completions().length, beforeManaged);
 completed = true; wrongHash = true;
 await act(async () => window.dispatchEvent(new Event('focus')));
@@ -2967,11 +2969,11 @@ const notice=()=>document.querySelector('[role="switch"][aria-label="Notificatio
 await remount(createElement(BrowserNotificationSettings,{ownerId:owner}));
 const startNotifications=count('local_setting_changed');
 await click(notice());check('BN1-enabled',count('local_setting_changed')===startNotifications+1);
-await click(button('Send test notification'));check('BN1-test-not-change',count('local_setting_changed')===startNotifications+1);
+await click(button('Envoyer une notification de test'));check('BN1-test-not-change',count('local_setting_changed')===startNotifications+1);
 await click(notice());check('BN1-disabled',count('local_setting_changed')===startNotifications+2);
 window.localStorage.removeItem('nod.browser-notifications.'+owner);
 await remount(createElement(Notifications,{ownerId:owner,arrived:'back',onNext(){},onBack(){}}));
-await click(button('Not now'));check('BN1-dismissed',count('local_setting_changed')===startNotifications+3);
+await click(button('Pas maintenant'));check('BN1-dismissed',count('local_setting_changed')===startNotifications+3);
 await remount(createElement(BrowserNotificationSettings,{ownerId:owner}));
 permission='default';await click(notice());await waitFor(()=>releasePermission);
 check('BN2-denied-trigger',permissionRequests===1&&notice().disabled);
@@ -2996,7 +2998,7 @@ const message={id:'00000000-0000-4000-8000-000000000711',role:'assistant',text:'
 let copyMode='fail',releaseCopy;
 Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async()=>{if(copyMode==='fail')throw new Error('Synthetic clipboard failure');if(copyMode==='hold')await new Promise(resolve=>releaseCopy=resolve)}}});
 await remount(createElement(MessageBubble,{message}));
-const copy=()=>document.querySelector('button[aria-label="Copy message"],button[aria-label="Message copied"]')??document.querySelector('button[aria-label="Copy"]');
+const copy=()=>document.querySelector('button[aria-label="Copier le message"],button[aria-label="Message copié"]')??document.querySelector('button[aria-label="Copy"]');
 assert.ok(copy(),'copy control exists');
 const copyStart=count('message_action');
 await click(copy());check('CP1-rejected',count('message_action')===copyStart);
@@ -3011,18 +3013,18 @@ const {BrowserHandoff}=await import('./src/web/components/browser-handoff.tsx');
 const handoff=()=>createElement(BrowserHandoff,{turnId:'00000000-0000-4000-8000-000000000712'});
 await remount(handoff());
 const startHandoff=count('browser_handoff_action');
-await click(button('Return to Nod'));check('BH1-rejected',count('browser_handoff_action')===startHandoff);
-handoffMode='hold';await click(button('Return to Nod'));await waitFor(()=>releaseHandoff);
+await click(button('Revenir à Nod'));check('BH1-rejected',count('browser_handoff_action')===startHandoff);
+handoffMode='hold';await click(button('Revenir à Nod'));await waitFor(()=>releaseHandoff);
 check('BH1-pending',count('browser_handoff_action')===startHandoff);
 await act(async()=>releaseHandoff());check('BH1-success',count('browser_handoff_action')===startHandoff+1);
-await remount(handoff());await click(button('Return to Nod'));await waitFor(()=>releaseHandoff);
+await remount(handoff());await click(button('Revenir à Nod'));await waitFor(()=>releaseHandoff);
 configureAnalytics(undefined);configureAnalytics(config,'web');await act(async()=>releaseHandoff());
 check('BH2-consent-fence',count('browser_handoff_action')===startHandoff+1);
-await remount(handoff());await click(button('Return to Nod'));await waitFor(()=>releaseHandoff);
+await remount(handoff());await click(button('Revenir à Nod'));await waitFor(()=>releaseHandoff);
 setRequestAccount('synthetic-another-owner');await act(async()=>releaseHandoff());
 check('BH2-owner-fence',count('browser_handoff_action')===startHandoff+1);restore();
-await remount(handoff());await click(document.querySelector('button[aria-label="Enlarge browser"]'));
-await click(document.querySelector('button[aria-label="Shrink browser"]'));
+await remount(handoff());await click(document.querySelector('button[aria-label="Agrandir le navigateur"]'));
+await click(document.querySelector('button[aria-label="Réduire le navigateur"]'));
 check('BH3-resize',count('browser_handoff_action')===startHandoff+3);
 const {deliverBrowserNotification}=await import('./src/web/lib/browser-notifications.ts');
 permission='granted';window.localStorage.setItem('nod.browser-notifications.'+owner,'enabled');window.focus=()=>{};
@@ -3057,25 +3059,25 @@ const {ChatTools}=await import('./src/web/components/chat-tools.tsx');
 const {ArtifactDrawerContext}=await import('./src/web/components/artifact-context.tsx');
 await remount(createElement(ArtifactDrawerContext.Provider,{value:{selectedId:artifact.id,open(){},setDrafts(){}}},createElement(ChatTools,{files:[artifact]})));
 await act(async()=>window.dispatchEvent(new KeyboardEvent('keydown',{key:'k',ctrlKey:true,bubbles:true,cancelable:true})));
-await waitFor(()=>button('Use selected file in message'));
+await waitFor(()=>button('Utiliser le fichier sélectionné dans le message'));
 const commandStart=reuseEvents().length;
-await click(button('Use selected file in message'));
+await click(button('Utiliser le fichier sélectionné dans le message'));
 await waitFor(()=>reused.length===3);
 check('FA3-command-reuse',reused.length===3&&reuseEvents().length===commandStart+1&&reuseEvents().at(-1).properties.location==='commands');
 const openReuseCommand=async()=>{
  await act(async()=>window.dispatchEvent(new KeyboardEvent('keydown',{key:'k',ctrlKey:true,bubbles:true,cancelable:true})));
- await waitFor(()=>button('Use selected file in message'));
+ await waitFor(()=>button('Utiliser le fichier sélectionné dans le message'));
 };
 await openReuseCommand();
 await act(async()=>{
- button('Use selected file in message').click();
+ button('Utiliser le fichier sélectionné dans le message').click();
  configureAnalytics(undefined);configureAnalytics(config,'web');
 });
 await waitFor(()=>reused.length===4);
 check('FA3-command-consent-fence',reuseEvents().length===commandStart+1);
 await openReuseCommand();
 await act(async()=>{
- button('Use selected file in message').click();
+ button('Utiliser le fichier sélectionné dans le message').click();
  setRequestAccount('synthetic-another-owner');
 });
 await waitFor(()=>!document.querySelector('[role="dialog"]'));

@@ -21,7 +21,7 @@
   align-items: center;
   padding: 4px;
   gap: 1px;
-  border-radius: var(--menu-radius);
+  border-radius: var(--radius);
   background: var(--surface-overlay);
   border: 1px solid var(--border);
   box-shadow: var(--shadow-menu);
@@ -31,7 +31,7 @@
   height: 34px;
   display: inline-grid;
   place-items: center;
-  border-radius: var(--menu-item-radius);
+  border-radius: var(--radius);
 }
 .editor-format-tool[aria-pressed='true'] {
   background: var(--accent-soft);
@@ -48,7 +48,7 @@
   align-items: center;
   gap: 7px;
   height: 34px;
-  border-radius: var(--menu-item-radius);
+  border-radius: var(--radius);
   padding: 0 8px;
   font-size: var(--text-control);
 }
@@ -59,7 +59,7 @@
   width: 201px;
   max-width: 100%;
   padding: 5px;
-  border-radius: var(--menu-radius);
+  border-radius: var(--radius);
   background: var(--surface-overlay);
   border: 1px solid var(--border);
   box-shadow: var(--shadow-menu);
@@ -71,7 +71,7 @@
   gap: 10px;
   height: 34px;
   padding: 0 10px;
-  border-radius: var(--menu-item-radius);
+  border-radius: var(--radius);
   text-align: left;
   font-size: 13px;
 }
@@ -104,7 +104,7 @@
   width: 363px;
   max-width: calc(100vw - 24px);
   padding: 7px 8px 7px 12px;
-  border-radius: var(--menu-radius);
+  border-radius: var(--radius);
   background: var(--surface-overlay);
   border: 1px solid var(--border);
   box-shadow: var(--shadow-menu);
@@ -135,7 +135,7 @@
 .editor-apply-link {
   background: var(--primary);
   color: var(--primary-foreground);
-  border-radius: var(--control-radius);
+  border-radius: var(--radius);
   width: 23px;
   height: 23px;
   display: grid;

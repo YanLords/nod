@@ -47,7 +47,9 @@ function VaultSecretField({
       <Input
         name={name}
         type="password"
-        placeholder={editing ? (saved ? 'Leave blank to keep current' : 'Not saved') : undefined}
+        placeholder={
+          editing ? (saved ? 'Laisser vide pour garder l’actuel' : 'Non enregistré') : undefined
+        }
         inputMode={name === 'password' ? undefined : 'numeric'}
         autoComplete={name === 'cardNumber' ? 'cc-number' : 'new-password'}
         maxLength={name === 'cardNumber' ? 32 : 8192}
@@ -70,7 +72,7 @@ function AuthenticatorKeyField({ saved, disabled }: { saved: boolean; disabled: 
             removing
               ? 'Will be removed'
               : saved
-                ? 'Leave blank to keep current'
+                ? 'Laisser vide pour garder l’actuel'
                 : 'Setup key or otpauth:// link'
           }
           autoComplete="off"
@@ -88,7 +90,7 @@ function AuthenticatorKeyField({ saved, disabled }: { saved: boolean; disabled: 
             disabled={disabled}
             onChange={(event) => setRemoving(event.target.checked)}
           />
-          <span>Remove saved key</span>
+          <span>Supprimer la clé enregistrée</span>
         </label>
       )}
     </>
@@ -224,7 +226,7 @@ export function VaultItemForm({
     const values = new FormData(event.currentTarget);
     const expiry = kind === 'card' ? parseCardExpiry(values.get('expiry')) : null;
     if (kind === 'card' && !expiry) {
-      setError('Enter an expiry date as MM / YYYY.');
+      setError('Saisissez une date d’expiration au format MM / AAAA.');
       form.current?.querySelector<HTMLInputElement>('input[name="expiry"]')?.focus();
       return;
     }
@@ -236,7 +238,7 @@ export function VaultItemForm({
         : '');
     const username = String(values.get('username') ?? '').trim();
     if (kind === 'login' && !username && !values.get('password')) {
-      setError('Add a username, email or password for this login.');
+      setError('Ajoutez un identifiant, un e-mail ou un mot de passe pour cet accès.');
       form.current?.querySelector<HTMLInputElement>('input[name="username"]')?.focus();
       return;
     }
@@ -288,8 +290,8 @@ export function VaultItemForm({
           error instanceof ApiError
             ? error.message
             : kind === 'card'
-              ? 'This card could not be saved. Try again.'
-              : 'This login could not be saved. Try again.',
+              ? 'Cette carte n’a pas pu être enregistrée. Réessayez.'
+              : 'Cet identifiant n’a pas pu être enregistré. Réessayez.',
         );
     } finally {
       body = '';
@@ -321,7 +323,7 @@ export function VaultItemForm({
             Cancel
           </Button>
           <Button type="submit" disabled={saving}>
-            {saving ? 'Saving…' : 'Save'}
+            {saving ? 'Enregistrement…' : 'Save'}
           </Button>
         </div>
       </form>

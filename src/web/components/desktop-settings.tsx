@@ -42,7 +42,7 @@ export function useDesktopSettings(enabled = true) {
     };
   }, [enabled, refresh]);
   async function save(change: DesktopSettingsChange) {
-    if (pending.current) throw new Error('Wait for your settings to finish saving.');
+    if (pending.current) throw new Error('Attendez la fin de l’enregistrement de vos réglages.');
     const previous = settings;
     const capture = analyticsForCurrentSession();
     pending.current = true;

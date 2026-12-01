@@ -32,7 +32,7 @@ button{font:inherit;border:0;border-radius:14px;height:28px;padding:0 12px;backg
 button:hover{background:#ffbcca}
 kbd{font:inherit;opacity:.6}
 @media (prefers-color-scheme:dark){.pill{background:#1f1f1f;color:#f5f5f5}}
-</style></head><body><div class="pill"><span class="dot"></span><span class="text" id="text"></span><button id="stop">Stop <kbd>${stopLabel}</kbd></button></div>
+</style></head><body><div class="pill"><span class="dot"></span><span class="text" id="text"></span><button id="stop">Arrêter <kbd>${stopLabel}</kbd></button></div>
 <script>
 document.getElementById('stop').addEventListener('click',()=>{document.title='stop-'+Date.now()});
 window.render=(text,quiet,armed)=>{document.getElementById('text').textContent=text;document.body.classList.toggle('quiet',quiet);document.querySelector('kbd').hidden=!armed};

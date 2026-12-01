@@ -170,7 +170,7 @@ function SurveyForm({ survey, onClose }: { survey: AnalyticsSurvey; onClose(): v
             <small className="survey-card-hint">Please do not enter personal data.</small>
           </label>
           <div className="survey-card-footer">
-            <span>Your answer goes to the Nod team.</span>
+            <span>Votre réponse est transmise à l’équipe Nod.</span>
             <Button type="submit" size="sm" disabled={!question.optional && !text.trim()}>
               {last ? 'Send' : 'Next'}
             </Button>

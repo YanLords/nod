@@ -27,7 +27,7 @@
   min-height: 44px;
   padding: 0;
   border: 0;
-  border-radius: var(--radius-full);
+  border-radius: var(--radius);
   background: transparent;
   transform: translateY(-50%);
   pointer-events: none;
@@ -43,12 +43,10 @@
   width: 32px;
   height: 32px;
   border: 1px solid color-mix(in srgb, var(--foreground) 14%, var(--surface));
-  border-radius: var(--radius-full);
+  border-radius: var(--radius);
   background: var(--surface);
   color: var(--text-secondary);
-  box-shadow:
-    0 1px 3px #0000000d,
-    0 3px 10px #00000005;
+  box-shadow: none;
   opacity: 0;
   transform: scale(0.94);
   transition:
@@ -59,9 +57,7 @@
     box-shadow 120ms ease;
 }
 :root[data-theme='dark'] .sidebar-edge-face {
-  box-shadow:
-    0 1px 3px #00000033,
-    0 3px 10px #0000001a;
+  box-shadow: none;
 }
 .sidebar-edge[data-revealed] .sidebar-edge-toggle,
 .sidebar-edge-toggle:focus-visible {
@@ -79,7 +75,7 @@
 }
 .sidebar-edge-toggle:active .sidebar-edge-face {
   background: color-mix(in srgb, var(--primary) 25%, var(--surface));
-  box-shadow: 0 1px 2px #0000000a;
+  box-shadow: none;
   transform: scale(0.97);
 }
 .sidebar-edge-toggle:focus-visible {

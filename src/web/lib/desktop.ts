@@ -154,10 +154,14 @@ export function clientPlatform(): ClientPlatform {
   if (!bridge) return { kind: 'browser' };
   if (bridge.protocolVersion !== undefined) {
     if (bridge.protocolVersion !== 1 || !['local', 'remote'].includes(bridge.mode ?? ''))
-      throw new Error('This desktop connection is not supported. Update Nod, then try again.');
+      throw new Error(
+        'Cette connexion de bureau n’est pas prise en charge. Mettez Nod à jour, puis réessayez.',
+      );
     if (bridge.mode === 'remote') return { kind: 'desktop-remote' };
     if (!bridge.localRuntime)
-      throw new Error('Local setup is unavailable. Update Nod, then try again.');
+      throw new Error(
+        'La configuration locale n’est pas disponible. Mettez Nod à jour, puis réessayez.',
+      );
     return { kind: 'desktop-local', runtime: bridge.localRuntime };
   }
   if (typeof bridge.getSettings !== 'function') return { kind: 'browser' };
@@ -166,12 +170,15 @@ export function clientPlatform(): ClientPlatform {
     kind: 'desktop-local',
     runtime: {
       status: () => {
-        if (!bridge.status) throw new Error('Local setup is unavailable.');
+        if (!bridge.status) throw new Error('La configuration locale n’est pas disponible.');
         return bridge.status();
       },
       subscribeStatus: (listener) => bridge.onStatus?.(listener) ?? (() => {}),
       prepare: (options) => {
-        if (!bridge.prepare) throw new Error('Restart Nod to try setting up your workspace again.');
+        if (!bridge.prepare)
+          throw new Error(
+            'Redémarrez Nod pour relancer la configuration de votre espace de travail.',
+          );
         return bridge.prepare(options);
       },
       installWsl: bridge.installWsl,
@@ -186,7 +193,7 @@ export function clientPlatform(): ClientPlatform {
           onboardingPreferenceStep: 'complete',
         });
         if (saved.onboardingPreferenceStep !== 'complete')
-          throw new Error('Nod could not finish device setup. Try again.');
+          throw new Error('Nod n’a pas pu terminer la configuration de l’appareil. Réessayez.');
         return { preferenceStep: 'complete', launchAtLogin: saved.launchAtLogin };
       },
       reconcileSetup: async () => {
@@ -198,7 +205,8 @@ export function clientPlatform(): ClientPlatform {
 
 function localRuntime() {
   const platform = clientPlatform();
-  if (platform.kind !== 'desktop-local') throw new Error('Local setup is unavailable.');
+  if (platform.kind !== 'desktop-local')
+    throw new Error('La configuration locale n’est pas disponible.');
   return platform.runtime;
 }
 
@@ -243,7 +251,7 @@ export function subscribeDesktopSettings(listener: (section: DesktopSettingsSect
 
 function settingsBridge() {
   const bridge = (window as DesktopWindow).nodDesktop;
-  if (!bridge) throw new Error('Desktop settings are unavailable.');
+  if (!bridge) throw new Error('Les réglages du bureau ne sont pas disponibles.');
   return bridge;
 }
 
@@ -259,13 +267,16 @@ export function saveDesktopSettings(change: DesktopSettingsChange) {
 
 export function getDesktopZoomFactor() {
   const bridge = settingsBridge();
-  return bridge.getZoomFactor?.() ?? Promise.reject(new Error('Desktop zoom is unavailable.'));
+  return (
+    bridge.getZoomFactor?.() ?? Promise.reject(new Error('Le zoom du bureau n’est pas disponible.'))
+  );
 }
 
 export function setDesktopZoomFactor(factor: number) {
   const bridge = settingsBridge();
   return (
-    bridge.setZoomFactor?.(factor) ?? Promise.reject(new Error('Desktop zoom is unavailable.'))
+    bridge.setZoomFactor?.(factor) ??
+    Promise.reject(new Error('Le zoom du bureau n’est pas disponible.'))
   );
 }
 
@@ -356,25 +367,29 @@ export function subscribeDesktopUpdateStatus(listener: (status: DesktopUpdateSta
 
 export function dismissDesktopUpdate(version: string | number) {
   const dismiss = (window as DesktopWindow).nodDesktop?.dismissUpdate;
-  if (!dismiss) return Promise.reject(new Error('Desktop updates are unavailable.'));
+  if (!dismiss)
+    return Promise.reject(new Error('Les mises à jour du bureau ne sont pas disponibles.'));
   return dismiss(version);
 }
 
 export function retryDesktopUpdate(id: number) {
   const retry = (window as DesktopWindow).nodDesktop?.retryUpdate;
-  if (!retry) return Promise.reject(new Error('Desktop updates are unavailable.'));
+  if (!retry)
+    return Promise.reject(new Error('Les mises à jour du bureau ne sont pas disponibles.'));
   return retry(id);
 }
 
 export function downloadDesktopUpdate() {
   const download = (window as DesktopWindow).nodDesktop?.downloadUpdate;
-  if (!download) return Promise.reject(new Error('Desktop updates are unavailable.'));
+  if (!download)
+    return Promise.reject(new Error('Les mises à jour du bureau ne sont pas disponibles.'));
   return download();
 }
 
 export function restartDesktopUpdate() {
   const restart = (window as DesktopWindow).nodDesktop?.restartUpdate;
-  if (!restart) return Promise.reject(new Error('Desktop updates are unavailable.'));
+  if (!restart)
+    return Promise.reject(new Error('Les mises à jour du bureau ne sont pas disponibles.'));
   return restart();
 }
 
@@ -383,9 +398,9 @@ export function retryDesktopComputer() {
 }
 
 const runtimeActions = {
-  installWsl: 'install WSL',
-  importRuntime: 'choose a Runtime pack',
-  chooseComputerDirectory: 'choose a folder for the private computer',
+  installWsl: 'installer WSL',
+  importRuntime: 'choisir un pack d’exécution',
+  chooseComputerDirectory: 'choisir un dossier pour l’ordinateur privé',
 };
 
 function runtimeAction(name: keyof typeof runtimeActions) {
@@ -413,7 +428,9 @@ export function desktopFileAction(
     window as unknown as { nodDesktop?: { fileAction(id: string, action: string): Promise<void> } }
   ).nodDesktop;
   if (!bridge?.fileAction)
-    return Promise.reject(new Error('This file action needs the desktop app.'));
+    return Promise.reject(
+      new Error('Cette action sur les fichiers nécessite l’application de bureau.'),
+    );
   return bridge.fileAction(id, action);
 }
 

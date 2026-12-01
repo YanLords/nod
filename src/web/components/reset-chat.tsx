@@ -40,10 +40,10 @@ export function ResetChat({ onReset }: { onReset(): Promise<unknown> }) {
       <DialogContent className="delete-plan-dialog">
         <DialogTitle>Reset chat?</DialogTitle>
         <DialogDescription>
-          Starts an empty chat and forgets every memory note and learned skill.
+          Démarre une discussion vide et oublie toutes les notes de mémoire et les skills appris.
           <span>
-            Running work stops. Past tasks, files, connected accounts, schedules and settings stay.
-            Dev mode only.
+            Le travail en cours s’arrête. Les tâches passées, fichiers, comptes connectés,
+            planifications et réglages sont conservés. Mode développement uniquement.
           </span>
         </DialogDescription>
         {error && <Notice kind="error">{error}</Notice>}

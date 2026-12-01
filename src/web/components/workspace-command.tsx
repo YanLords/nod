@@ -10,7 +10,7 @@ type Command = NonNullable<TrustStep['command']>;
 function commandStatus(command: Command) {
   if (command.state === 'running') return 'Running';
   if (command.state === 'interrupted') return 'Interrupted';
-  if (command.state === 'failed') return 'Failed';
+  if (command.state === 'failed') return 'Échec';
   return command.exitCode === null ? 'Finished' : `Exit ${command.exitCode}`;
 }
 
@@ -38,7 +38,7 @@ export function WorkspaceCommandLine({ command, onOpen }: { command: Command; on
 function CommandOutput({ id }: { id: string }) {
   const data = usePageData<{ command: WorkspaceCommand }>(`/api/trust/commands/${id}`);
   if (data.error) return <Notice>{data.error}</Notice>;
-  if (!data.data) return <Loading label="Loading output…" />;
+  if (!data.data) return <Loading label="Chargement de la sortie…" />;
   const { command } = data.data;
   return (
     <>
@@ -61,7 +61,7 @@ function CommandOutput({ id }: { id: string }) {
       ) : (
         <p className="workspace-command-empty">
           {command.state === 'running'
-            ? 'Output is saved when the command ends.'
+            ? 'La sortie est enregistrée à la fin de la commande.'
             : 'No output was recorded.'}
         </p>
       )}
@@ -84,7 +84,9 @@ export function WorkspaceCommandDialog({ id, onClose }: { id: string; onClose():
         }}
       >
         <DialogTitle>Workspace command</DialogTitle>
-        <DialogDescription>Commands run in Nod's isolated workspace.</DialogDescription>
+        <DialogDescription>
+          Les commandes s’exécutent dans l’espace de travail isolé de Nod.
+        </DialogDescription>
         <CommandOutput id={id} />
       </DialogContent>
     </Dialog>

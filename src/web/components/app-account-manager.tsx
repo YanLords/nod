@@ -286,7 +286,7 @@ export function AppAccountManager({
                   type="submit"
                   disabled={busy || savingName || !name || name === group?.service.name}
                 >
-                  {savingName ? 'Saving…' : 'Save'}
+                  {savingName ? 'Enregistrement…' : 'Enregistrer'}
                 </Button>
               </div>
             </form>
@@ -315,7 +315,7 @@ export function AppAccountManager({
                   ) : (
                     <Plus size={16} aria-hidden="true" />
                   )}
-                  Add account
+                  Ajouter un compte
                 </Button>
               )}
             </div>
@@ -349,7 +349,7 @@ export function AppAccountManager({
           </DialogTitle>
           <DialogDescription data-analytics-private>
             {selected && accountLabel(selected)}
-            <span>Nod will lose access to this account. You can connect it again later.</span>
+            <span>Nod perdra l’accès à ce compte. Vous pourrez le reconnecter plus tard.</span>
           </DialogDescription>
           {disconnectError && (
             <div data-analytics-private>
@@ -364,7 +364,7 @@ export function AppAccountManager({
               disabled={disconnecting}
               onClick={() => setSelected(undefined)}
             >
-              Keep account
+              Garder le compte
             </Button>
             <Button
               variant="destructive"

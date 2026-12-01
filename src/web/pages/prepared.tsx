@@ -12,13 +12,13 @@ export function PreparedWork({ id }: { id: string }) {
   return (
     <div className="content-page secondary-page prepared-work" data-analytics-private>
       <Button variant="ghost" onClick={() => navigate('/')}>
-        Back to chat
+        Retour à la discussion
       </Button>
       {error ? (
         <>
           <Notice>Could not load this prepared work. {error}</Notice>
           <Button variant="outline" onClick={() => void refresh()}>
-            Try again
+            Réessayer
           </Button>
         </>
       ) : !data ? (
@@ -34,17 +34,15 @@ export function PreparedWork({ id }: { id: string }) {
           </header>
           {(data.state === 'resolved' || data.state === 'dismissed') && (
             <Notice kind="info">
-              {data.state === 'resolved'
-                ? 'This matter is resolved.'
-                : 'You dismissed this matter.'}
+              {data.state === 'resolved' ? 'Ce sujet est résolu.' : 'Vous avez écarté ce sujet.'}
             </Notice>
           )}
-          <section aria-label="Prepared result">
+          <section aria-label="Résultat préparé">
             <div className="prepared-work-draft">{data.draft}</div>
           </section>
           {data.unknowns.length > 0 && (
             <section className="prepared-work-notes">
-              <h2>Needs checking</h2>
+              <h2>À vérifier</h2>
               <ul>
                 {data.unknowns.map((unknown, index) => (
                   <li key={index}>{unknown}</li>

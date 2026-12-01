@@ -10,7 +10,7 @@ export function Privacy({ arrived, onNext, onBack, nextLabel, traces, usageShare
   const items = [
     ...(traces
       ? [
-          <Bubble>Will you help the Nod team make me better?</Bubble>,
+          <Bubble>Voulez-vous aider l’équipe Nod à m’améliorer ?</Bubble>,
           <Bubble>
             I can send our conversations, including what I read and do, to the Nod team at n8n so
             they can see where I go wrong. I remove the personal details I can recognize first. Kept
@@ -68,7 +68,7 @@ export function Privacy({ arrived, onNext, onBack, nextLabel, traces, usageShare
               aria-busy={saving === false}
               onClick={() => void choose(false)}
             >
-              Not now
+              Pas maintenant
             </Button>
             <Button
               disabled={saving !== null}
@@ -79,7 +79,7 @@ export function Privacy({ arrived, onNext, onBack, nextLabel, traces, usageShare
             </Button>
           </>
         ) : (
-          <Button onClick={onNext}>{nextLabel ?? 'Continue'}</Button>
+          <Button onClick={onNext}>{nextLabel ?? 'Continuer'}</Button>
         )}
         {error && (
           <p className="ob-choices-error" role="alert" data-analytics-private>

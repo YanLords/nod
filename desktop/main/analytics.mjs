@@ -9,7 +9,7 @@ export function createDesktopAnalytics(path, { packaged = false, env = process.e
   return () => {
     configuration ??= (async () => {
       let id = env.NOD_ANALYTICS_ID;
-      if (id && !uuid.test(id)) throw new Error('The analytics installation ID is invalid.');
+      if (id && !uuid.test(id)) throw new Error('L’identifiant d’installation des statistiques est invalide.');
       if (!id) {
         await mkdir(dirname(path), { recursive: true, mode: 0o700 });
         const temporary = `${path}.${randomUUID()}.pending`;
@@ -22,7 +22,7 @@ export function createDesktopAnalytics(path, { packaged = false, env = process.e
           await rm(temporary, { force: true });
         }
         id = (await readFile(path, 'utf8')).trim();
-        if (!uuid.test(id)) throw new Error('The analytics installation ID is invalid.');
+        if (!uuid.test(id)) throw new Error('L’identifiant d’installation des statistiques est invalide.');
       }
       return {
         enabled:

@@ -22,7 +22,7 @@
 .card-status {
   margin-left: auto;
   padding: 2px 8px;
-  border-radius: var(--radius-full);
+  border-radius: var(--radius);
   color: var(--text-secondary);
   background: var(--control);
   font-size: 12px;
@@ -70,7 +70,7 @@
   height: 40px;
   padding: 0 16px;
   border: 1px solid var(--border);
-  border-radius: 999px;
+  border-radius: var(--radius);
   outline: none;
   color: var(--foreground);
   background: var(--surface);
@@ -123,7 +123,7 @@
   align-items: center;
   height: 18px;
   padding: 0 7px;
-  border-radius: var(--radius-full);
+  border-radius: var(--radius);
   color: var(--primary);
   background: color-mix(in srgb, var(--primary) 14%, transparent);
   font-size: 11px;
@@ -135,7 +135,7 @@
   align-items: center;
   height: 20px;
   padding: 0 7px;
-  border-radius: var(--radius-full);
+  border-radius: var(--radius);
   color: var(--text-secondary);
   background: var(--control);
   font-size: 11.5px;
@@ -162,7 +162,7 @@
   background: var(--surface-subtle);
   font: inherit;
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--radius);
   color: inherit;
   text-align: left;
   text-decoration: none;
@@ -191,7 +191,7 @@
   flex: none;
   width: 88px;
   height: 88px;
-  border-radius: 12px;
+  border-radius: var(--radius);
   object-fit: cover;
   background: var(--surface-subtle);
   border: 1px solid var(--border);
@@ -200,7 +200,7 @@
   width: 36px;
   height: 36px;
   padding: 5px;
-  border-radius: 9px;
+  border-radius: var(--radius);
   object-fit: contain;
   background: var(--surface-subtle);
 }
@@ -229,7 +229,7 @@ img:is(.card-thumb[data-logo], .card-contender-image) {
   .card-thumb:not([data-logo]) {
     width: 64px;
     height: 64px;
-    border-radius: 10px;
+    border-radius: var(--radius);
   }
   .card-tile-image {
     aspect-ratio: 16 / 9;
@@ -397,7 +397,7 @@ a.card-row {
   flex: 0 0 22px;
   height: 22px;
   border: 1px solid var(--border);
-  border-radius: var(--radius-full);
+  border-radius: var(--radius);
   color: var(--muted-foreground);
   font-size: 11px;
   font-weight: 550;
@@ -504,7 +504,7 @@ a.card-row {
   color: var(--primary-foreground);
 }
 .card-radio[data-multiple] {
-  border-radius: 5px;
+  border-radius: var(--radius);
 }
 .card-radio[data-on] {
   border-color: var(--primary);
@@ -525,7 +525,7 @@ a.card-row {
 }
 .card-items[data-gutter='choice'] > li {
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--radius);
   background: var(--surface-subtle);
 }
 .card-items[data-gutter='choice'] .card-row {
@@ -556,7 +556,7 @@ a.card-row {
   margin: 8px 6px 0 0;
   padding: 0;
   border: 0;
-  border-radius: var(--control-radius);
+  border-radius: var(--radius);
   color: var(--muted-foreground);
   background: transparent;
   cursor: pointer;
@@ -587,14 +587,14 @@ a.card-row {
   height: 180px;
   margin: 0 0 8px;
   overflow: hidden;
-  border-radius: var(--control-radius);
+  border-radius: var(--radius);
   background: var(--surface-subtle);
 }
 .card-map {
   position: relative;
   margin: 0 0 8px;
   overflow: hidden;
-  border-radius: var(--control-radius);
+  border-radius: var(--radius);
   background: var(--surface-subtle);
 }
 .card-map-tiles {
@@ -618,7 +618,7 @@ a.card-row {
   width: 26px;
   height: 26px;
   border: 2px solid var(--surface);
-  border-radius: var(--radius-full);
+  border-radius: var(--radius);
   background: var(--foreground);
   color: var(--surface);
   font-size: 12px;
@@ -732,7 +732,7 @@ a.card-row {
 .card-journey li[data-kind='wait'] span {
   display: inline-block;
   padding: 2px 8px;
-  border-radius: var(--radius-full);
+  border-radius: var(--radius);
   background: color-mix(in srgb, var(--foreground) 6%, transparent);
 }
 .card-facts {
@@ -784,7 +784,7 @@ a.card-row {
   height: 24px;
   padding: 0;
   border: 0;
-  border-radius: 6px;
+  border-radius: var(--radius);
   color: var(--muted-foreground);
   background: transparent;
   cursor: pointer;
@@ -831,7 +831,7 @@ a.card-row {
   height: 28px;
   padding: 0 10px;
   border: 1px solid var(--border);
-  border-radius: var(--radius-full);
+  border-radius: var(--radius);
   color: var(--text-secondary);
   background: var(--surface);
   font: inherit;
@@ -958,7 +958,7 @@ a.card-row {
   height: 100%;
   padding: 8px 8px 10px;
   border: 1px solid var(--border);
-  border-radius: 14px;
+  border-radius: var(--radius);
   color: inherit;
   background: var(--surface-subtle);
   font: inherit;
@@ -1029,7 +1029,7 @@ button.card-contender {
   aspect-ratio: 4 / 3;
   margin-bottom: 8px;
   padding: 10px;
-  border-radius: 10px;
+  border-radius: var(--radius);
   object-fit: contain;
   background: var(--surface-subtle);
 }
@@ -1067,7 +1067,7 @@ button.card-contender {
   display: block;
   height: 6px;
   margin-top: 5px;
-  border-radius: var(--radius-full);
+  border-radius: var(--radius);
   background: var(--surface-subtle);
 }
 .card-barline i {

@@ -151,8 +151,9 @@ export function WhatsAppSetup({
             <strong>Message yourself</strong>.
           </p>
           <p>
-            WhatsApp doesn’t officially support this connection, so there’s a small risk of account
-            restrictions. Nod only messages you. A separate number keeps your own chats safe.
+            WhatsApp ne prend pas officiellement en charge cette connexion, il existe donc un petit
+            risque de restrictions du compte. Nod ne vous écrit qu’à vous. Un numéro séparé protège
+            vos propres discussions.
           </p>
           <label className="channel-policy">
             <Checkbox
@@ -175,12 +176,12 @@ export function WhatsAppSetup({
           </label>
           <div className="channel-wizard-actions">
             <Button type="submit" disabled={busy || !ready || !policy}>
-              {busy ? 'Preparing connection…' : 'Show QR code'}
+              {busy ? 'Préparation de la connexion…' : 'Afficher le code QR'}
             </Button>
           </div>
           {onCloud && (
             <Button type="button" variant="ghost" size="sm" disabled={busy} onClick={onCloud}>
-              Use Meta Cloud API instead
+              Utiliser plutôt l’API Cloud de Meta
             </Button>
           )}
         </form>
@@ -191,7 +192,7 @@ export function WhatsAppSetup({
               <>
                 <div className="whatsapp-connected-identity">
                   <strong>
-                    {link?.accountName || setup?.accountName || 'Your WhatsApp account'}
+                    {link?.accountName || setup?.accountName || 'Votre compte WhatsApp'}
                   </strong>
                   {(link?.accountHandle || setup?.accountHandle) && (
                     <span>{link?.accountHandle || setup?.accountHandle}</span>
@@ -205,10 +206,10 @@ export function WhatsAppSetup({
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      Open WhatsApp
+                      Ouvrir WhatsApp
                     </a>
                   ) : (
-                    'Open WhatsApp'
+                    'Ouvrir WhatsApp'
                   )}
                   , select <strong>Message yourself</strong>, and send Nod a message.
                 </p>
@@ -220,12 +221,12 @@ export function WhatsAppSetup({
                         size={152}
                         marginSize={4}
                         level="M"
-                        title="Open WhatsApp on your other phone"
+                        title="Ouvrez WhatsApp sur votre autre téléphone"
                       />
                     </div>
                     <p>
-                      Scan with your other phone and send the message that opens. The code works for
-                      15 minutes.
+                      Scannez avec votre autre téléphone et envoyez le message qui s’ouvre. Le code
+                      reste valable pendant 15 minutes.
                     </p>
                   </div>
                 ) : (
@@ -239,7 +240,7 @@ export function WhatsAppSetup({
                         disabled={busy}
                         onClick={async () => setPhoneUrl(await onPhone())}
                       >
-                        Write from another phone
+                        Écrire depuis un autre téléphone
                       </Button>
                     )}
                   </>
@@ -248,8 +249,9 @@ export function WhatsAppSetup({
             ) : state === 'awaiting_scan' ? (
               <>
                 <p>
-                  In WhatsApp, open <strong>Settings → Linked Devices → Link a Device</strong>, then
-                  scan this code.
+                  In WhatsApp, open{' '}
+                  <strong>Réglages → Appareils connectés → Connecter un appareil</strong>, then scan
+                  this code.
                 </p>
                 {link?.qr && link.expiresAt && Date.parse(link.expiresAt) > Date.now() ? (
                   <div className="whatsapp-setup-qr">
@@ -258,27 +260,27 @@ export function WhatsAppSetup({
                       size={196}
                       marginSize={4}
                       level="M"
-                      title="Link WhatsApp to Nod"
+                      title="Lier WhatsApp à Nod"
                     />
                   </div>
                 ) : (
-                  <p>Waiting for a new QR code…</p>
+                  <p>En attente d’un nouveau code QR…</p>
                 )}
               </>
             ) : state === 'connecting' || state === 'disconnected' ? (
               <p>
                 {state === 'connecting'
-                  ? 'Connecting to WhatsApp…'
-                  : (link?.error ?? 'WhatsApp is disconnected. Nod is trying to connect again.')}
+                  ? 'Connexion à WhatsApp…'
+                  : (link?.error ?? 'WhatsApp est déconnecté. Nod tente de se reconnecter.')}
               </p>
             ) : (
               <Notice>
                 {link?.error ??
                   (state === 'expired'
-                    ? 'The QR setup expired. Start again to get a new code.'
+                    ? 'La configuration par code QR a expiré. Recommencez pour obtenir un nouveau code.'
                     : state === 'logged_out'
-                      ? 'WhatsApp signed out this device. Link the account again.'
-                      : 'WhatsApp could not connect. Check your connection, then try again.')}
+                      ? 'WhatsApp a déconnecté cet appareil. Liez à nouveau le compte.'
+                      : 'WhatsApp n’a pas pu se connecter. Vérifiez votre connexion, puis réessayez.')}
               </Notice>
             )}
           </div>
@@ -308,7 +310,7 @@ export function WhatsAppSetup({
                   onClick={() => void restart()}
                   disabled={busy || restarting || !link?.pairingId}
                 >
-                  {restarting ? 'Preparing connection…' : 'Start again'}
+                  {restarting ? 'Préparation de la connexion…' : 'Recommencer'}
                 </Button>
               )}
             </div>

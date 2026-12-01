@@ -145,7 +145,7 @@ export function ChatTools({ files, tasks = [] }: { files: ImagePreview[]; tasks?
       ? [
           {
             id: 'reuse',
-            label: 'Use selected file in message',
+            label: 'Utiliser le fichier sélectionné dans le message',
             action: (capture: ReturnType<typeof analyticsForCurrentSession>) =>
               reuseFile(selectedFile, 'commands', capture),
           },
@@ -259,7 +259,11 @@ export function ChatTools({ files, tasks = [] }: { files: ImagePreview[]; tasks?
             aria-describedby={`${id}-keys`}
             autoComplete="off"
             spellCheck={false}
-            placeholder={mode === 'find' ? 'Search messages' : 'Go to a page, file, or task'}
+            placeholder={
+              mode === 'find'
+                ? 'Rechercher dans les messages'
+                : 'Aller à une page, un fichier ou une tâche'
+            }
             value={query}
             onClear={() => {
               changeQuery('');
@@ -369,7 +373,7 @@ export function ChatTools({ files, tasks = [] }: { files: ImagePreview[]; tasks?
                   size="sm"
                   onClick={() => setAttempt((value) => value + 1)}
                 >
-                  Try again
+                  Réessayer
                 </Button>
               </div>
             ) : !entries.length ? (
@@ -379,7 +383,7 @@ export function ChatTools({ files, tasks = [] }: { files: ImagePreview[]; tasks?
                 ) : trimmedQuery ? (
                   <>
                     <strong>No matching messages</strong>
-                    <p>Try another word or phrase.</p>
+                    <p>Essayez un autre mot ou une autre expression.</p>
                   </>
                 ) : (
                   <p>Search by word, name, or phrase.</p>
@@ -399,11 +403,12 @@ export function ChatTools({ files, tasks = [] }: { files: ImagePreview[]; tasks?
             </span>
             <span className="chat-search-keys" aria-hidden="true">
               <span>↑ ↓ Navigate</span>
-              <span>↵ Open</span>
+              <span>↵ Ouvrir</span>
             </span>
           </footer>
           <span id={`${id}-keys`} className="sr-only">
-            Use up and down arrows to choose a result, Enter to open, and Escape to close.
+            Utilisez les flèches haut et bas pour choisir un résultat, Entrée pour l’ouvrir et Échap
+            pour fermer.
           </span>
         </DialogContent>
       </Dialog>

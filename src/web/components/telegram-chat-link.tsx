@@ -72,12 +72,12 @@ export function TelegramChatLink({ href }: { href: string }) {
         target="_blank"
         rel="noopener noreferrer"
         referrerPolicy="no-referrer"
-        aria-label="Open Telegram"
+        aria-label="Ouvrir Telegram"
         data-setup="telegram"
       >
         <ServiceLogo slug="telegram" logoUrl="/logos/telegram.svg" size={24} />
         <span className="telegram-chat-name">Telegram</span>
-        <span className="telegram-chat-open">Open</span>
+        <span className="telegram-chat-open">Ouvrir</span>
       </a>
     </Button>
   );

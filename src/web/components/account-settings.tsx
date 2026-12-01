@@ -122,7 +122,7 @@ export function AccountSettings({
   const requestExit = useCallback(
     (action: () => void) => {
       if (current.current.busy) {
-        setError('Wait for the current change to finish.');
+        setError('Attendez la fin de la modification en cours.');
         return false;
       }
       if (current.current.drafts.some((draft) => draft.changes.length)) {
@@ -298,7 +298,9 @@ export function AccountSettings({
     if (!active.current) return;
     setSaving(false);
     if (!success || current.current.drafts.some((draft) => draft.changes.length)) {
-      setError('Some changes still need attention. Your edits are kept.');
+      setError(
+        'Certaines modifications demandent une vérification. Vos modifications sont conservées.',
+      );
       return;
     }
     setReview(false);
@@ -341,7 +343,7 @@ export function AccountSettings({
                 </h1>
                 {onReplayOnboarding && (
                   <ActionMenu
-                    label="Settings options"
+                    label="Options des réglages"
                     trigger={
                       <Button variant="ghost" size="icon" title="Settings options">
                         <Ellipsis size={18} />
@@ -362,7 +364,7 @@ export function AccountSettings({
                   </ActionMenu>
                 )}
               </header>
-              <nav aria-label="Settings categories">
+              <nav aria-label="Catégories des réglages">
                 {settingsSections.map(({ id: key, label, icon: Icon }) => (
                   <button
                     key={key}
@@ -401,7 +403,7 @@ export function AccountSettings({
                       {native.error}
                       {!native.settings && (
                         <Button variant="ghost" size="sm" onClick={() => void native.refresh()}>
-                          Try again
+                          Réessayer
                         </Button>
                       )}
                     </Notice>
@@ -443,8 +445,8 @@ export function AccountSettings({
                           />
                         </div>
                         <p className="field-hint">
-                          If they don’t appear, check your computer’s notification and Focus
-                          settings.
+                          Si elles n’apparaissent pas, vérifiez les notifications et le mode
+                          Concentration de votre ordinateur réglages.
                         </p>
                       </section>
                     ) : (
@@ -483,7 +485,7 @@ export function AccountSettings({
                   </section>
                   <section className="settings-category" aria-labelledby={`${id}-computer`}>
                     <h2 id={`${id}-computer`} tabIndex={-1}>
-                      Computer use
+                      Usage de l’ordinateur
                     </h2>
                     <ComputerUseSettings />
                   </section>
@@ -515,8 +517,8 @@ export function AccountSettings({
                         />
                       </div>
                       <p className="field-hint">
-                        Share how you use Nod, including your onboarding answers and your email if
-                        you gave it, without your messages or screen recordings.
+                        Partager votre utilisation de Nod, y compris vos réponses d’accueil et votre
+                        e-mail si you gave it, without your messages or screen recordings.
                       </p>
                     </section>
                     {account.traces !== undefined && (
@@ -545,7 +547,7 @@ export function AccountSettings({
                     {desktopRuntimeAvailable() && (
                       <section className="account-region">
                         <div className="account-preference-row">
-                          <span>Remove all data</span>
+                          <span>Supprimer toutes les données</span>
                           <Button
                             variant="destructive"
                             disabled={busy}
@@ -563,11 +565,11 @@ export function AccountSettings({
                               })
                             }
                           >
-                            Remove all data
+                            Supprimer toutes les données
                           </Button>
                         </div>
                         <p className="field-hint">
-                          Erase the data on this computer and start setup again.
+                          Effacez les données de cet ordinateur et relancez la configuration.
                         </p>
                       </section>
                     )}
@@ -598,10 +600,10 @@ export function AccountSettings({
                   {changes.length > 0 && (
                     <div className="settings-save-actions">
                       <Button variant="ghost" disabled={busy} onClick={() => discardAll(false)}>
-                        Discard
+                        Abandonner
                       </Button>
                       <Button disabled={busy} onClick={() => void saveAll(false)}>
-                        {saving ? 'Saving…' : 'Save changes'}
+                        {saving ? 'Enregistrement…' : 'Enregistrer les modifications'}
                       </Button>
                     </div>
                   )}
@@ -628,11 +630,13 @@ export function AccountSettings({
           }}
         >
           <DialogTitle ref={reviewTitle} tabIndex={-1}>
-            {exitAction.current ? 'Save your changes?' : 'Unsaved changes'}
+            {exitAction.current
+              ? 'Enregistrer vos modifications ?'
+              : 'Modifications non enregistrées'}
           </DialogTitle>
           <DialogDescription>
             {exitAction.current
-              ? 'Review your edits before leaving Settings.'
+              ? 'Vérifiez vos modifications avant de quitter les réglages.'
               : 'These changes haven’t been saved.'}
           </DialogDescription>
           <dl className="settings-change-list">
@@ -657,17 +661,21 @@ export function AccountSettings({
                 exitAction.current = null;
               }}
             >
-              Keep editing
+              Continuer la modification
             </Button>
             <Button
               variant="secondary"
               disabled={busy}
               onClick={() => discardAll(Boolean(exitAction.current))}
             >
-              Discard
+              Abandonner
             </Button>
             <Button disabled={busy} onClick={() => void saveAll(Boolean(exitAction.current))}>
-              {saving ? 'Saving…' : exitAction.current ? 'Save and continue' : 'Save changes'}
+              {saving
+                ? 'Enregistrement…'
+                : exitAction.current
+                  ? 'Enregistrer et continuer'
+                  : 'Enregistrer les modifications'}
             </Button>
           </div>
         </DialogContent>

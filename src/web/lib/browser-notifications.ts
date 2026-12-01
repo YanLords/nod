@@ -115,7 +115,8 @@ export async function setBrowserNotifications(
   if (!isCurrent() || desktopSettingsAvailable()) return;
   if (!enabled) return saveChoice(ownerId, 'disabled');
   const status = browserNotificationStatus(ownerId);
-  if (!status.available) throw new Error('Browser notifications are unavailable here.');
+  if (!status.available)
+    throw new Error('Les notifications du navigateur ne sont pas disponibles ici.');
   const permission =
     status.permission === 'default'
       ? await window.Notification.requestPermission()
@@ -125,8 +126,8 @@ export async function setBrowserNotifications(
     window.dispatchEvent(new Event(changed));
     throw new Error(
       permission === 'denied'
-        ? 'Allow notifications for this site in your browser settings to enable them.'
-        : 'Notifications remain off. You can enable them when you are ready.',
+        ? 'Autorisez les notifications pour ce site dans les réglages de votre navigateur pour les activer.'
+        : 'Les notifications restent désactivées. Vous pourrez les activer quand vous le souhaiterez.',
     );
   }
   const key = preferenceKey(ownerId);

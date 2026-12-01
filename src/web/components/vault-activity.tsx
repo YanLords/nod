@@ -21,8 +21,9 @@ const icons = {
 };
 
 function pill(entry: VaultActivityEntry): [string, string] {
-  if (entry.action === 'asked') return ['Not used', 'is-held'];
-  if (entry.action === 'held') return [`Held: ${reasons[entry.reason].toLowerCase()}`, 'is-held'];
+  if (entry.action === 'asked') return ['Non utilisé', 'is-held'];
+  if (entry.action === 'held')
+    return [`Retenu : ${reasons[entry.reason].toLowerCase()}`, 'is-held'];
   if (['always', 'allowed', 'code_typed', 'said_yes'].includes(entry.reason))
     return [reasons[entry.reason], 'is-approved'];
   if (entry.reason === 'schedule') return [reasons.schedule, 'is-schedule'];
@@ -152,7 +153,7 @@ export function VaultActivityPages({
       {error && <Notice>{error}</Notice>}
       {next && (
         <Button variant="ghost" size="sm" disabled={loading} onClick={() => void load()}>
-          Show earlier
+          Afficher plus tôt
         </Button>
       )}
     </>

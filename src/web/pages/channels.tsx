@@ -36,25 +36,25 @@ const providers = [
   {
     id: 'telegram' as const,
     name: 'Telegram',
-    description: 'Message Nod in a private chat with your bot.',
+    description: 'Écrivez à Nod dans une conversation privée avec votre bot.',
   },
   {
     id: 'whatsapp' as const,
     name: 'WhatsApp',
-    description: 'Chat with Nod in WhatsApp.',
+    description: 'Discutez avec Nod dans WhatsApp.',
   },
 ];
 const channelStatus = {
-  'needs-setup': 'Needs setup',
-  'coming-soon': 'Coming soon',
-  'connection-failed': 'Connection failed',
-  connecting: 'Connecting',
+  'needs-setup': 'À configurer',
+  'coming-soon': 'Bientôt disponible',
+  'connection-failed': 'Échec de la connexion',
+  connecting: 'Connexion en cours',
 };
 const whatsappSteps = [
-  'Before you begin',
-  'Choose the numbers',
-  'Verify your business app',
-  'Set up message delivery',
+  'Avant de commencer',
+  'Choisir les numéros',
+  'Vérifier votre application professionnelle',
+  'Configurer la livraison des messages',
 ];
 
 function ExternalLinkText({ href, children }: { href: string; children: React.ReactNode }) {
@@ -71,11 +71,11 @@ function TelegramChat({ url }: { url: string }) {
   const id = useId();
   return (
     <section className="channel-chat" aria-labelledby={`${id}-title`}>
-      <h3 id={`${id}-title`}>Chat from Telegram</h3>
+      <h3 id={`${id}-title`}>Discuter depuis Telegram</h3>
       <div className="channel-chat-actions">
         <Button asChild>
           <a href={url} target="_blank" rel="noopener noreferrer">
-            Open on this computer
+            Ouvrir sur cet ordinateur
             <ExternalLink size={16} aria-hidden="true" />
           </a>
         </Button>
@@ -85,7 +85,7 @@ function TelegramChat({ url }: { url: string }) {
           aria-controls={`${id}-phone`}
           onClick={() => setPhone((value) => !value)}
         >
-          Scan on phone
+          Scanner avec le téléphone
         </Button>
       </div>
       <div className="channel-chat-phone" id={`${id}-phone`} hidden={!phone}>
@@ -96,10 +96,10 @@ function TelegramChat({ url }: { url: string }) {
             marginSize={4}
             level="M"
             role="img"
-            title="Open your Telegram bot on your phone"
+            title="Ouvrir votre bot Telegram sur votre téléphone"
           />
         </div>
-        <p>Scan with your phone camera to open this bot in Telegram.</p>
+        <p>Scannez avec l’appareil photo de votre téléphone pour ouvrir ce bot dans Telegram.</p>
       </div>
     </section>
   );
@@ -126,17 +126,17 @@ function ChannelSetupStep({
     return (
       <>
         <p>
-          Use a business bot number with Meta’s WhatsApp Cloud API. This does not connect your
-          personal WhatsApp inbox.
+          Utilisez un numéro professionnel avec l’API Cloud WhatsApp de Meta. Cela ne connecte pas
+          votre personal WhatsApp inbox.
         </p>
         <ul className="channel-requirements">
-          <li>A Meta app with WhatsApp enabled</li>
-          <li>A business sender number and its credentials</li>
-          <li>A public HTTPS callback for messages</li>
+          <li>Une application Meta avec WhatsApp activé</li>
+          <li>Un numéro d’envoi professionnel et ses identifiants</li>
+          <li>Un rappel HTTPS public pour les messages</li>
         </ul>
         <p>
-          Replies are available for 24 hours after your message. Delayed proactive messages are not
-          supported.
+          Les réponses sont possibles pendant 24 heures après votre message. Les messages proactifs
+          différés ne sont pas supported.
         </p>
         <label className="channel-policy">
           <Checkbox
@@ -158,8 +158,8 @@ function ChannelSetupStep({
     return (
       <>
         <Field
-          label="Business phone number ID"
-          hint="Find the sender ID in Meta’s WhatsApp API setup. This is not the phone number itself."
+          label="Identifiant du numéro professionnel"
+          hint="Retrouvez l’identifiant d’envoi dans la configuration de l’API WhatsApp de Meta. Ce n’est pas le numéro lui-même."
         >
           <Input
             inputMode="numeric"
@@ -170,8 +170,8 @@ function ChannelSetupStep({
           />
         </Field>
         <Field
-          label="Your WhatsApp number"
-          hint="International digits without +. Only messages from this number are accepted."
+          label="Votre numéro WhatsApp"
+          hint="Chiffres au format international, sans +. Seuls les messages de ce numéro sont acceptés."
         >
           <Input
             inputMode="tel"
@@ -186,11 +186,14 @@ function ChannelSetupStep({
   if (step === 2)
     return (
       <>
-        <p>Copy these from your Meta app. They stay outside chat and are encrypted when saved.</p>
-        <Field label="Business access token">
+        <p>
+          Copiez-les depuis votre application Meta. Ils restent hors de la discussion et sont
+          chiffrés à l’enregistrement.
+        </p>
+        <Field label="Jeton d’accès professionnel">
           <Input type="password" autoComplete="off" required autoFocus {...field('accessToken')} />
         </Field>
-        <Field label="Meta app secret">
+        <Field label="Secret de l’application Meta">
           <Input type="password" autoComplete="off" required {...field('appSecret')} />
         </Field>
       </>
@@ -198,12 +201,12 @@ function ChannelSetupStep({
   return (
     <>
       <p>
-        Use these same callback settings in Meta, then subscribe the app to messages. Expose only
-        this route; keep the rest of Nod private.
+        Utilisez ces mêmes réglages de rappel dans Meta, puis abonnez l’application aux messages.
+        Exposez uniquement this route; keep the rest of Nod private.
       </p>
       <Field
-        label="Public HTTPS callback"
-        hint="You can leave this blank and finish delivery setup later."
+        label="Rappel HTTPS public"
+        hint="Vous pouvez laisser ce champ vide et terminer la configuration plus tard."
       >
         <Input
           type="url"
@@ -214,8 +217,8 @@ function ChannelSetupStep({
         />
       </Field>
       <Field
-        label="Webhook verification token"
-        hint="Choose 16–256 letters, digits, underscores or hyphens. Use the same token in Meta; it will not be shown again."
+        label="Jeton de vérification du webhook"
+        hint="Choisissez 16 à 256 lettres, chiffres, tirets bas ou tirets. Utilisez le même jeton dans Meta ; il ne sera plus affiché."
       >
         <Input
           type="password"
@@ -291,7 +294,7 @@ function ChannelCard({
       disabled={busy}
       onClick={onReconnect}
     >
-      Reconnect
+      Reconnecter
     </Button>
   ) : null;
   return (
@@ -303,12 +306,12 @@ function ChannelCard({
       description={provider.description}
       detail={
         [
-          setup?.managed ? 'Managed by your server.' : '',
+          setup?.managed ? 'Géré par votre serveur.' : '',
           error ||
             (connected && !needsDelivery && !needsPairing && lastMessageAt !== undefined
               ? lastMessageAt
                 ? `Last message from you: ${formatDateTime(lastMessageAt)}.`
-                : 'No message from you yet.'
+                : 'Aucun message de votre part pour l’instant.'
               : ''),
         ]
           .filter(Boolean)
@@ -329,14 +332,14 @@ function ChannelCard({
             {reconnect}
             {provider.id === 'telegram' && (needsDelivery || needsPairing) ? (
               <Button variant="outline" size="sm" disabled={busy} onClick={onPair}>
-                {needsDelivery ? 'Retry connection' : 'Finish setup'}
+                {needsDelivery ? 'Réessayer la connexion' : 'Terminer la configuration'}
                 <ArrowRight size={16} />
               </Button>
             ) : needsDelivery ? (
               <Dialog>
                 <DialogTrigger asChild>
                   <Button variant="outline" size="sm" disabled={busy}>
-                    Finish setup
+                    Terminer la configuration
                     <ArrowRight size={16} />
                   </Button>
                 </DialogTrigger>
@@ -344,17 +347,19 @@ function ChannelCard({
                   <DialogTitle>Finish {provider.name} setup</DialogTitle>
                   <DialogDescription>
                     {setup?.webhookStatus === 'registration_pending'
-                      ? 'Restart Nod to retry the saved setup.'
-                      : 'Finish the callback in Meta and subscribe to messages.'}
+                      ? 'Redémarrez Nod pour réessayer la configuration enregistrée.'
+                      : 'Terminez le rappel dans Meta et abonnez-vous aux messages.'}
                   </DialogDescription>
                   {setup?.webhookUrl && (
                     <div className="channel-delivery-address">
-                      <span>Callback URL</span>
+                      <span>URL de rappel</span>
                       <code>{setup.webhookUrl}</code>
                     </div>
                   )}
                   {setup?.webhookStatus !== 'registration_pending' && (
-                    <p>Use the verification token you saved when connecting this channel.</p>
+                    <p>
+                      Utilisez le jeton de vérification enregistré lors de la connexion de ce canal.
+                    </p>
                   )}
                 </DialogContent>
               </Dialog>
@@ -382,7 +387,7 @@ function ChannelCard({
               disabled={busy}
               onClick={onConnect}
             >
-              Connect
+              Connecter
             </Button>
           )
         )
@@ -584,31 +589,33 @@ export function Channels() {
       <header className="page-heading secondary-heading">
         <PageTitle path="/channels" />
         <p className="channel-runtime-note">
-          Nod must be running to receive messages. If Nod runs on this computer, keep the computer
-          awake.
+          Nod doit être lancé pour recevoir des messages. Si Nod tourne sur cet ordinateur,
+          gardez-le éveillé.
         </p>
       </header>
       {(error || loadError) && !editing && <Notice>{error || loadError}</Notice>}
       {loadError && !editing && (
         <Button variant="outline" size="sm" disabled={loading || busy} onClick={() => void load()}>
-          {loading ? 'Retrying…' : 'Retry loading'}
+          {loading ? 'Nouvel essai…' : 'Réessayer le chargement'}
         </Button>
       )}
       {data?.error && !data.channels.some((channel) => channel.error === data.error) && (
         <Notice>{data.error}</Notice>
       )}
       {settings && !settings.ready && (
-        <Notice>The secure key store needs local setup before you can save a channel.</Notice>
+        <Notice>
+          Le coffre de clés sécurisé doit être configuré localement avant d’enregistrer un canal.
+        </Notice>
       )}
       {!data || !settings ? (
         loading ? (
-          <Loading label="Checking channels…" />
+          <Loading label="Vérification des canaux…" />
         ) : null
       ) : (
         <>
           {connected.length > 0 && (
             <section className="channels-group" aria-labelledby="channels-connected">
-              <h2 id="channels-connected">Your channels</h2>
+              <h2 id="channels-connected">Vos canaux</h2>
               {cards(connected)}
             </section>
           )}
@@ -649,9 +656,11 @@ export function Channels() {
               )?.focus({ preventScroll: true });
           }}
         >
-          <DialogTitle>Disconnect {removing === 'whatsapp' ? 'WhatsApp' : 'Telegram'}?</DialogTitle>
+          <DialogTitle>
+            Déconnecter {removing === 'whatsapp' ? 'WhatsApp' : 'Telegram'} ?
+          </DialogTitle>
           <DialogDescription>
-            Nod will stop receiving messages here. You can connect again later.
+            Nod ne recevra plus de messages ici. Vous pourrez vous reconnecter plus tard.
           </DialogDescription>
           {removeError && <Notice>{removeError}</Notice>}
           <div className="channel-remove-actions">
@@ -661,10 +670,10 @@ export function Channels() {
               disabled={busy}
               onClick={() => setRemoving(null)}
             >
-              Keep connected
+              Rester connecté
             </Button>
             <Button variant="destructive" disabled={busy} onClick={() => void disconnect()}>
-              {busy ? 'Disconnecting…' : 'Disconnect'}
+              {busy ? 'Déconnexion…' : 'Déconnecter'}
             </Button>
           </div>
         </DialogContent>
@@ -714,14 +723,14 @@ export function Channels() {
                   <span className="compact-account-name">
                     {selected?.setup?.accountName ||
                       selected?.setup?.accountHandle ||
-                      'Your account'}
+                      'Votre compte'}
                   </span>
                   {selected?.setup?.accountName && selected.setup.accountHandle && (
                     <span className="compact-account-email">{selected.setup.accountHandle}</span>
                   )}
                   <span className="app-account-status">
                     <CircleCheck size={12} aria-hidden="true" />
-                    Connected
+                    Connecté
                   </span>
                 </div>
                 <div className="app-account-actions">
@@ -747,7 +756,7 @@ export function Channels() {
                   <div className="compact-account-details">
                     <span className="channel-identity-label">Allowed account</span>
                     <span className="compact-account-name">
-                      {telegramSetup?.pairedUser || 'Your Telegram account'}
+                      {telegramSetup?.pairedUser || 'Votre compte Telegram'}
                     </span>
                     {telegramSetup?.pairedUsername && (
                       <span className="compact-account-email">
@@ -760,9 +769,10 @@ export function Channels() {
               {editing === 'telegram' &&
                 !telegramSetup?.managed &&
                 (telegramStatus.waiting && pairingUrl ? (
-                  <TelegramLink url={pairingUrl} title="Scan to link another Telegram account">
-                    Open the bot from the account you want to use and press <strong>Start</strong>.
-                    It replaces the current account. The code works for 15 minutes.
+                  <TelegramLink url={pairingUrl} title="Scanner pour lier un autre compte Telegram">
+                    Ouvrez le bot depuis le compte que vous voulez utiliser et appuyez sur{' '}
+                    <strong>Démarrer</strong>. Il remplace le compte actuel. Le code est valable 15
+                    minutes.
                   </TelegramLink>
                 ) : (
                   <Button
@@ -771,7 +781,7 @@ export function Channels() {
                     disabled={busy}
                     onClick={() => void pairingLink('telegram')}
                   >
-                    Link another account
+                    Lier un autre compte
                   </Button>
                 ))}
               {editing === 'telegram' && telegramUrl ? (
@@ -787,7 +797,7 @@ export function Channels() {
                       setPolicy(false);
                     }}
                   >
-                    Update connection
+                    Mettre à jour la connexion
                   </Button>
                 </div>
               ) : null}
@@ -796,10 +806,10 @@ export function Channels() {
             <>
               <DialogTitle className="channel-wizard-title">
                 <img src="/logos/telegram.svg" alt="" width={24} height={24} />
-                {telegramStatus.paired ? 'Telegram' : 'Connect Telegram'}
+                {telegramStatus.paired ? 'Telegram' : 'Connecter Telegram'}
               </DialogTitle>
               <DialogDescription>
-                Nod replies only in your private chat with the bot, not in groups.
+                Nod ne répond que dans votre conversation privée avec le bot, pas dans les groupes.
               </DialogDescription>
               <TelegramSetup
                 setup={telegramSetup}
@@ -830,7 +840,7 @@ export function Channels() {
                     disabled={loading || busy || resuming}
                     onClick={() => void load()}
                   >
-                    {loading ? 'Retrying…' : 'Retry loading'}
+                    {loading ? 'Nouvel essai…' : 'Réessayer le chargement'}
                   </Button>
                 )}
               </div>
@@ -839,12 +849,14 @@ export function Channels() {
             <>
               <DialogTitle className="channel-wizard-title">
                 <img src="/logos/whatsapp.svg" alt="" width={24} height={24} />
-                {selected?.setup?.connectionState === 'connected' ? 'WhatsApp' : 'Connect WhatsApp'}
+                {selected?.setup?.connectionState === 'connected'
+                  ? 'WhatsApp'
+                  : 'Connecter WhatsApp'}
               </DialogTitle>
               <DialogDescription>
                 {selected?.setup?.connectionState === 'connected'
-                  ? 'Keep Nod running to receive messages.'
-                  : 'Link an account with a QR code.'}
+                  ? 'Gardez Nod lancé pour recevoir des messages.'
+                  : 'Associez un compte avec un code QR.'}
               </DialogDescription>
               <WhatsAppSetup
                 setup={channels.find((item) => item.provider.id === 'whatsapp')?.setup}
@@ -877,8 +889,8 @@ export function Channels() {
               <DialogTitle>{whatsappSteps[step]}</DialogTitle>
               <DialogDescription>
                 {step === 0
-                  ? 'Connect in a few small steps. Nod checks your credentials before saving.'
-                  : 'Credentials stay in this secure form, outside the conversation.'}
+                  ? 'Connectez-vous en quelques étapes. Nod vérifie vos identifiants avant l’enregistrement.'
+                  : 'Les identifiants restent dans ce formulaire sécurisé, hors de la conversation.'}
               </DialogDescription>
               {error && <Notice>{error}</Notice>}
               <form onSubmit={(event) => void submit(event)}>
@@ -902,14 +914,14 @@ export function Channels() {
                     onClick={() => (step ? setStep((value) => value - 1) : close())}
                   >
                     {step ? <ArrowLeft size={16} /> : null}
-                    {step ? 'Back' : 'Cancel'}
+                    {step ? 'Retour' : 'Annuler'}
                   </Button>
                   <Button type="submit" disabled={busy}>
                     {busy
-                      ? 'Verifying…'
+                      ? 'Vérification…'
                       : step === whatsappSteps.length - 1
-                        ? 'Verify and save'
-                        : 'Continue'}
+                        ? 'Vérifier et enregistrer'
+                        : 'Continuer'}
                     {!busy && step < whatsappSteps.length - 1 && <ArrowRight size={16} />}
                   </Button>
                 </div>

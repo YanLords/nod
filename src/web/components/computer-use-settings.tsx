@@ -21,11 +21,11 @@ const path = '/api/computer-use';
 const permissionText = {
   accessibility: {
     label: 'Accessibility',
-    hint: 'Lets Nod read app windows and press their controls.',
+    hint: 'Permet à Nod de lire les fenêtres des applications et d’appuyer sur leurs commandes.',
   },
   screen: {
     label: 'Screen Recording',
-    hint: 'Lets Nod take a picture of one app window when its controls aren’t enough.',
+    hint: 'Permet à Nod de capturer une fenêtre d’application lorsque ses commandes ne suffisent pas.',
   },
 } as const;
 
@@ -38,14 +38,16 @@ export function ComputerUseSettings() {
       <section className="account-region">
         <Notice>{loadError}</Notice>
         <Button variant="secondary" size="sm" onClick={() => void refresh()}>
-          Try again
+          Réessayer
         </Button>
       </section>
     ) : null;
   if (!data.available)
     return (
       <section className="account-region">
-        <p className="field-hint">Computer use works in the Nod desktop app.</p>
+        <p className="field-hint">
+          L’usage de l’ordinateur fonctionne dans l’application de bureau Nod.
+        </p>
       </section>
     );
 
@@ -63,7 +65,9 @@ export function ComputerUseSettings() {
   }
 
   const mac = data.platform === 'darwin';
-  const label = mac ? 'Let Nod use apps on this Mac' : 'Let Nod use apps on this computer';
+  const label = mac
+    ? 'Autoriser Nod à utiliser les applications sur ce Mac'
+    : 'Autoriser Nod à utiliser les applications sur cet ordinateur';
   const fileManager = mac
     ? 'Finder'
     : data.platform === 'win32'
@@ -90,18 +94,19 @@ export function ComputerUseSettings() {
           />
         </div>
         <p className="field-hint">
-          Experimental. Nod opens an app only when your request names it or needs it, and asks
-          before a step that sends, saves over, deletes or buys anything. Browsers and code editors
-          stay view-only; known terminals, system settings, {fileManager} and password managers are
-          never used. To keep Nod out of any other app, tell Nod.
+          Expérimental. Nod ouvre une application uniquement lorsque votre demande la nomme ou en a
+          besoin, et demande avant une étape qui envoie, écrase, supprime ou achète quoi que ce
+          soit. Les navigateurs et les éditeurs de code stay view-only; known terminals, system
+          settings, {fileManager} and password managers are never used. To keep Nod out of any other
+          app, tell Nod.
         </p>
       </section>
       {data.enabled && data.platform === 'linux' && !data.permissions.ready && (
         <section className="account-region">
           <p className="field-hint">
             {data.permissions.sandboxed
-              ? 'Computer use doesn’t work in the Flatpak app yet: its sandbox can’t reach other apps.'
-              : 'Nod can’t reach the accessibility service on this computer. On Linux, install at-spi2-core, turn on assistive technologies in your desktop’s accessibility settings, then sign out and back in.'}
+              ? 'L’usage de l’ordinateur ne fonctionne pas encore dans l’application Flatpak : son bac à sable ne peut pas atteindre les autres applications.'
+              : 'Nod ne peut pas joindre le service d’accessibilité de cet ordinateur. Sous Linux, installez at-spi2-core, activez les technologies d’assistance dans les réglages d’accessibilité de votre bureau, puis déconnectez-vous et reconnectez-vous.'}
           </p>
         </section>
       )}
@@ -130,10 +135,10 @@ export function ComputerUseSettings() {
               {mac && data.permissions[which] !== 'granted' && (
                 <>
                   {
-                    ' macOS opens System Settings, Privacy & Security; turn on Nod there, then come back.'
+                    ' macOS ouvre Réglages Système, Confidentialité et sécurité ; activez Nod ici, puis revenez.'
                   }
                   {which === 'screen' &&
-                    ' If you already turned it on, quit and reopen Nod; macOS applies it only after a restart.'}
+                    ' Si vous l’avez déjà activé, quittez et rouvrez Nod ; macOS ne l’applique qu’après un redémarrage.'}
                 </>
               )}
             </p>
@@ -143,7 +148,7 @@ export function ComputerUseSettings() {
         <section className="account-region">
           <KeepOutList
             title="Kept out of computer use"
-            hint="Nod never uses these apps. Tell Nod to add one; only you can remove it here."
+            hint="Nod n’utilise jamais ces applications. Demandez à Nod d’en ajouter une ; vous seul pouvez la retirer ici."
             items={data.keptOut}
             removeLabel={(bundle) => `Let Nod use ${bundle} again`}
             disabled={busy}

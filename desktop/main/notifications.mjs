@@ -59,7 +59,7 @@ export function assistantNotificationPreview(message, secrets = []) {
           ? `Shared ${name}`
           : attachments.length
             ? 'Shared an attachment.'
-            : 'You have a new message from Nod.';
+            : 'Vous avez un nouveau message de Nod.';
   }
   const characters = Array.from(text);
   return characters.length > 240 ? `${characters.slice(0, 239).join('').trimEnd()}…` : text;
@@ -147,7 +147,7 @@ export function createUnreadBadge({ request, readCursor, writeCursor, onCount, i
           !Number.isFinite(Date.parse(message.createdAt)),
       )
     )
-      throw new Error('Messages are unavailable.');
+      throw new Error('Les messages ne sont pas disponibles.');
     return value;
   }
 
@@ -183,7 +183,7 @@ export function createUnreadBadge({ request, readCursor, writeCursor, onCount, i
       !Number.isFinite(Date.parse(cursor.createdAt)) ||
       !Array.isArray(cursor.messageIds)
     )
-      throw new Error('The saved read state could not be read.');
+      throw new Error('L’état de lecture enregistré n’a pas pu être lu.');
     const read = new Set(cursor.messageIds);
     const unread = new Set();
     function collect(page) {
@@ -212,7 +212,7 @@ export function createUnreadBadge({ request, readCursor, writeCursor, onCount, i
       });
       const response = await request(`/api/messages?${query}`, { signal, redirect: 'error' });
       if (!active()) return;
-      if (!response.ok) throw new Error('Message history is unavailable.');
+      if (!response.ok) throw new Error('L’historique des messages n’est pas disponible.');
       const next = await response.json();
       if (!active()) return;
       messages(next.messages);
@@ -223,7 +223,7 @@ export function createUnreadBadge({ request, readCursor, writeCursor, onCount, i
           (first.createdAt > before.createdAt ||
             (first.createdAt === before.createdAt && first.id >= before.id)))
       )
-        throw new Error('Message history did not advance.');
+        throw new Error('L’historique des messages n’a pas avancé.');
       collect(next.messages);
       page = next;
     }
@@ -233,7 +233,7 @@ export function createUnreadBadge({ request, readCursor, writeCursor, onCount, i
   function update(snapshot) {
     if (stopped) return Promise.resolve();
     if (typeof snapshot?.threadId !== 'string' || !snapshot.threadId)
-      return Promise.reject(new Error('Messages are unavailable.'));
+      return Promise.reject(new Error('Les messages ne sont pas disponibles.'));
     try {
       messages(snapshot.messages);
     } catch (error) {
@@ -286,10 +286,10 @@ export function watchAssistantMessages({ request, onMessage, onState, retryMs = 
       signal: AbortSignal.any([controller.signal, AbortSignal.timeout(10_000)]),
       redirect: 'error',
     });
-    if (!response.ok) throw new Error('Messages are unavailable.');
+    if (!response.ok) throw new Error('Les messages ne sont pas disponibles.');
     const body = await response.json();
     if (typeof body.threadId !== 'string' || !body.threadId || !Array.isArray(body.messages))
-      throw new Error('Messages are unavailable.');
+      throw new Error('Les messages ne sont pas disponibles.');
     if (controller.signal.aborted) return;
     if (onState)
       void Promise.resolve()
@@ -319,7 +319,7 @@ export function watchAssistantMessages({ request, onMessage, onState, retryMs = 
           signal: controller.signal,
           redirect: 'error',
         });
-        if (!response.ok || !response.body) throw new Error('Updates are unavailable.');
+        if (!response.ok || !response.body) throw new Error('Les mises à jour ne sont pas disponibles.');
         reader = response.body.getReader();
         await refresh();
         let buffer = '';
@@ -328,7 +328,7 @@ export function watchAssistantMessages({ request, onMessage, onState, retryMs = 
           const { done, value } = await reader.read();
           if (done) break;
           buffer = (buffer + decoder.decode(value, { stream: true })).replaceAll('\r\n', '\n');
-          if (buffer.length > 256 * 1024) throw new Error('Update is too large.');
+          if (buffer.length > 256 * 1024) throw new Error('La mise à jour est trop volumineuse.');
           let end;
           while ((end = buffer.indexOf('\n\n')) !== -1) {
             const frame = buffer.slice(0, end);

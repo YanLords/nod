@@ -12,23 +12,23 @@ function differentiators(local: boolean) {
   return [
     {
       icon: MousePointerClick,
-      title: 'Gets tasks done',
-      text: 'Nod uses your apps and its own browser to complete tasks.',
+      title: 'Mène les tâches à terme',
+      text: 'Nod utilise vos applications et son propre navigateur pour accomplir les tâches.',
     },
     {
       icon: Sparkles,
-      title: 'Works proactively',
+      title: 'Agit de façon proactive',
       text: `Turn on automatic preparation in ${appPages['/settings/notifications']} to get useful work from app changes, within a monthly allowance.`,
     },
     {
       icon: LockKeyhole,
       title: `Runs on your ${local ? 'computer' : 'server'}`,
-      text: 'Nod works in a private workspace. Sign in with your AI provider or use your own key.',
+      text: 'Nod travaille dans un espace de travail privé. Connectez-vous à votre fournisseur d’IA ou utilisez votre propre clé.',
     },
     {
       icon: ShieldCheck,
-      title: 'Keeps you in control',
-      text: 'Nod asks you before taking potentially dangerous actions.',
+      title: 'Vous garde aux commandes',
+      text: 'Nod vous demande votre avis avant toute action potentiellement risquée.',
     },
   ];
 }
@@ -37,7 +37,7 @@ export function Welcome({
   onNext,
   usageShared,
   traces,
-  actionLabel = 'Get started',
+  actionLabel = 'Commencer',
   local = desktopRuntimeAvailable() ||
     ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname),
   note = true,
@@ -80,7 +80,7 @@ export function Welcome({
         </ul>
         {usageShared && (
           <p className="ob-welcome-usage">
-            Please keep usage data on so the Nod team can see where I get stuck.
+            Gardez les données d’utilisation activées pour que l’équipe Nod voie où je bloque.
             <br />
             <DataSharing className="ob-link" usage traces={traces?.enabled} />
           </p>
@@ -95,14 +95,14 @@ export function Welcome({
 export function WelcomeNote() {
   return (
     <p className="ob-welcome-note">
-      This is a preview version of Nod, developed by n8n
+      Ceci est une version préliminaire de Nod, développée par n8n
       <br />
       <a className="ob-link" href={legalLinks.terms} target="_blank" rel="noreferrer">
-        Terms of Use
+        Conditions d’utilisation
       </a>
       {' · '}
       <a className="ob-link" href={legalLinks.privacy} target="_blank" rel="noreferrer">
-        Privacy policy
+        Politique de confidentialité
       </a>
     </p>
   );

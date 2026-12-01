@@ -498,8 +498,8 @@ test('quit fences engine start and closes the engine, then the computer, then th
     let started;
     if (scenario === 'running') await lifecycle.start();
     else if (scenario === 'database opening')
-      started = assert.rejects(lifecycle.start(), /Nod is closing/);
-    else started = assert.rejects(lifecycle.warmup(), /Nod is closing/);
+      started = assert.rejects(lifecycle.start(), /Nod se ferme/);
+    else started = assert.rejects(lifecycle.warmup(), /Nod se ferme/);
     await new Promise(setImmediate);
     const closing = lifecycle.close();
     assert.equal(closing, lifecycle.close());
@@ -525,7 +525,7 @@ test('quit fences engine start and closes the engine, then the computer, then th
         ],
       }[scenario],
     );
-    assert.throws(() => lifecycle.start(), /Nod is closing/);
+    assert.throws(() => lifecycle.start(), /Nod se ferme/);
   }
 });
 
@@ -1874,7 +1874,7 @@ test('a first Windows setup without disk space offers another folder and retries
     await failed(2, true);
     await f.prepare({ retry: true });
     await failed(3, false);
-    await assert.rejects(choose(event), /unavailable/);
+    await assert.rejects(choose(event), /disponible/);
     assert.equal(attempts, 3);
     assert.equal(f.children.length, 1);
   } finally {
@@ -2091,7 +2091,7 @@ test('local selection shows startup progress and hands off to app onboarding bef
         return;
       }
       [...page.window.document.querySelectorAll('[data-step="welcome"] button')]
-        .find((button) => button.textContent === 'Get started')
+        .find((button) => button.textContent === 'Commencer')
         .click();
       await settle(() => choices.length >= 1 && calls.length >= 1);
       assert.deepEqual(JSON.parse(JSON.stringify(choices[0])), {
@@ -2232,8 +2232,8 @@ test('native startup recovery keeps current status and serializes retry, prerequ
         [...page.window.document.querySelectorAll('button')].find(
           (item) => item.textContent === name,
         );
-      button('Try again').click();
-      button('Try again').click();
+      button('Réessayer').click();
+      button('Réessayer').click();
       await settle(() => calls.length === 1);
       assert.deepEqual(JSON.parse(JSON.stringify(calls)), [['prepare', { retry: true }]]);
       retry.reject(new page.window.Error('Synthetic retry failed'));
@@ -2242,8 +2242,8 @@ test('native startup recovery keeps current status and serializes retry, prerequ
           .querySelector('[role="alert"]')
           ?.textContent.includes('Synthetic retry failed'),
       );
-      await settle(() => button('Report bug') && !button('Report bug').disabled);
-      button('Report bug').click();
+      await settle(() => button('Signaler un bug') && !button('Signaler un bug').disabled);
+      button('Signaler un bug').click();
       await settle(() => calls.length === 2);
       assert.deepEqual(JSON.parse(JSON.stringify(calls[1])), ['report']);
       await settle(() =>
@@ -2256,27 +2256,27 @@ test('native startup recovery keeps current status and serializes retry, prerequ
       assert.equal(page.window.document.querySelector('[role="alert"]'), null);
       assert.equal(page.window.document.querySelector('.recovery-actions button'), null);
       publish({ phase: 'error', error: 'Synthetic prerequisite failure', needsWsl: true });
-      await settle(() => button('Install WSL'));
-      button('Install WSL').click();
+      await settle(() => button('Installer WSL'));
+      button('Installer WSL').click();
       await settle(() =>
         page.window.document
           .querySelector('[role="alert"]')
           ?.textContent.includes('Synthetic restart required'),
       );
       assert.deepEqual(calls.at(-1), ['installWsl']);
-      assert.equal(button('Install WSL'), undefined);
+      assert.equal(button('Installer WSL'), undefined);
       publish({ phase: 'error', error: 'Synthetic runtime missing', needsRuntimeArchive: true });
-      await settle(() => button('Choose runtime file'));
-      button('Choose runtime file').click();
+      await settle(() => button('Choisir le fichier d’exécution'));
+      button('Choisir le fichier d’exécution').click();
       await settle(
         () =>
           calls.filter(([name]) => name === 'importRuntime').length === 1 &&
-          !button('Choose runtime file').disabled &&
+          !button('Choisir le fichier d’exécution').disabled &&
           page.window.document.querySelector('[role="alert"]'),
       );
       assert.equal(calls.filter(([name]) => name === 'prepare').length, 1);
       assert.ok(page.window.document.querySelector('[role="alert"]'));
-      button('Choose runtime file').click();
+      button('Choisir le fichier d’exécution').click();
       await settle(() => calls.filter(([name]) => name === 'prepare').length === 2);
       assert.deepEqual(calls.at(-1), ['prepare', undefined]);
       await settle(() => !page.window.document.querySelector('[role="alert"]'));
@@ -2794,7 +2794,7 @@ test('native windows wait for owned renderer readiness before replacing startup'
         ])
           await assert.rejects(
             Promise.resolve().then(() => ready(event)),
-            /unavailable/,
+            /disponible/,
           );
         assert.equal(engine.isVisible(), false);
         if (scenario === 'late-load-failure') {
@@ -3808,9 +3808,9 @@ test('quit requests install once, skip installer conflicts, and still close afte
         assert.equal(mode, 'launch-failed');
         assert.match(options.detail, /Synthetic PowerShell launch failure/);
         assert.deepEqual(Array.from(options.buttons), [
-          'Retry installation',
-          'Download Nod',
-          'Quit without updating',
+          'Réessayer l’installation',
+          'Télécharger Nod',
+          'Quitter sans mettre à jour',
         ]);
         return { response: 2 };
       },
@@ -4275,7 +4275,7 @@ test('Telegram pairing opens the native app with the exact nonce and falls back 
     await invoke(value);
     assert.equal(f.externalURLs.at(-1), value);
   }
-  await assert.rejects(invoke(native), /unavailable/);
+  await assert.rejects(invoke(native), /disponible/);
 });
 
 test('native settings reject foreign windows, subframes, AI credentials, and web onboarding writes', async (t) => {
@@ -4376,7 +4376,7 @@ test('native settings reject foreign windows, subframes, AI credentials, and web
     ['nod:external', 'https://example.test/'],
     ['nod:settings:open', 'models'],
   ])
-    await assert.rejects(invoke(channel, setupEvent, value), /This action is unavailable/);
+    await assert.rejects(invoke(channel, setupEvent, value), /Cette action n’est pas disponible/);
   f.status().runtime = { phase: 'error', needsWsl: true };
   for (const rejected of [
     { sender: window.webContents, senderFrame: frame },
@@ -4401,19 +4401,19 @@ test('desktop zoom controls the owned engine page and rejects untrusted requests
   assert.equal(contents.getZoomFactor(), 1.5);
 
   for (const value of [undefined, null, '1.25', NaN, Infinity, 0.49, 3.01])
-    await assert.rejects(invoke('nod:zoom:set', event, value), /zoom level/);
+    await assert.rejects(invoke('nod:zoom:set', event, value), /niveau de zoom/);
   assert.equal(contents.getZoomFactor(), 1.5);
 
   for (const rejected of [
     { sender: contents, senderFrame: { ...contents.mainFrame } },
     { sender: { mainFrame: contents.mainFrame }, senderFrame: contents.mainFrame },
   ]) {
-    await assert.rejects(invoke('nod:zoom:get', rejected), /unavailable/);
-    await assert.rejects(invoke('nod:zoom:set', rejected, 2), /unavailable/);
+    await assert.rejects(invoke('nod:zoom:get', rejected), /disponible/);
+    await assert.rejects(invoke('nod:zoom:set', rejected, 2), /disponible/);
   }
   contents.mainFrame.url = 'https://example.test/';
-  await assert.rejects(invoke('nod:zoom:get'), /unavailable/);
-  await assert.rejects(invoke('nod:zoom:set', event, 2), /unavailable/);
+  await assert.rejects(invoke('nod:zoom:get'), /disponible/);
+  await assert.rejects(invoke('nod:zoom:set', event, 2), /disponible/);
   assert.equal(contents.getZoomFactor(), 1.5);
 });
 
@@ -5092,7 +5092,7 @@ test(
     const { createSystemAwake } = await import('../main/system-awake.mjs');
     const failures = [];
     const helper = createSystemAwake({ onFailure: (reason) => failures.push(reason) });
-    const reason = 'Nod is keeping this computer awake for its work and schedules';
+    const reason = 'Nod garde cet ordinateur éveillé pour son travail et ses planifications';
     const listed = async () => {
       const { stdout } = await promisify(execFile)('powercfg.exe', ['/requests']);
       const system = /SYSTEM:\r?\n([\s\S]*?)(?:\r?\n\r?\n|$)/.exec(stdout)?.[1] ?? '';
@@ -7699,7 +7699,7 @@ test('Flatpak updates install only the commit the public release describes and r
   assert.deepEqual(restarted, ['0.5.2']);
   await updater.dispose();
   assert.equal(closed, true);
-  await assert.rejects(updater.restart(), /No desktop update is ready/);
+  await assert.rejects(updater.restart(), /Aucune mise à jour du bureau n’est prête/);
 });
 
 test('disposing a Flatpak updater rejects a stalled connection attempt instead of waiting out the install timeout', async () => {
@@ -7713,7 +7713,7 @@ test('disposing a Flatpak updater rejects a stalled connection attempt instead o
   const checking = updater.check();
   await new Promise(setImmediate);
   await updater.dispose();
-  await assert.rejects(checking, /Nod is closing/);
+  await assert.rejects(checking, /Nod se ferme/);
 });
 
 test('a Flatpak update that finds nothing to install succeeds only when the deployed commit already matches the candidate', async () => {
@@ -8367,7 +8367,7 @@ test('the startup installer monitor disables update actions until ShipIt exits',
   await new Promise(setImmediate);
   assert.equal(f.updateMenu.enabled, false);
   assert.equal(f.restartMenu.enabled, false);
-  assert.equal(f.updateMenu.label, 'Waiting for update installer…');
+  assert.equal(f.updateMenu.label, 'En attente de l’installateur de mise à jour…');
   const checking = f.checkUpdates(updater);
   await new Promise(setImmediate);
   assert.equal(checks, 1);
@@ -8377,7 +8377,7 @@ test('the startup installer monitor disables update actions until ShipIt exits',
   assert.equal(checks, 2);
   assert.equal(f.updateMenu.enabled, true);
   assert.equal(f.restartMenu.enabled, true);
-  assert.equal(f.updateMenu.label, 'Check for Updates…');
+  assert.equal(f.updateMenu.label, 'Rechercher des mises à jour…');
 });
 
 test('ShipIt startup keeps manual update checks held until the installer exits', async (t) => {
@@ -8616,7 +8616,7 @@ test('ShipIt waiting promotes a confirmed request and checks current work after 
       installerRunning: async () => active,
       quitAndInstall: () => installs++,
       prompt: (options) => {
-        assert.equal(options.message, 'Nod is still working.');
+        assert.equal(options.message, 'Nod travaille encore.');
         events.push('work question');
         return { response: 1 };
       },
@@ -8761,7 +8761,7 @@ test('ShipIt waiting preserves staged restart intent through later state changes
           installerRunning: async () => active,
           quitAndInstall: () => installs++,
           prompt: (options) => {
-            assert.equal(options.message, 'Nod is still working.');
+            assert.equal(options.message, 'Nod travaille encore.');
             events.push('work question');
             return { response: 1 };
           },
@@ -9775,7 +9775,7 @@ test('artifact exports keep owned bytes, safe names, separate saves and restrict
       await readFile(join(root, 'Downloads/report (1).pdf'), 'utf8'),
       'synthetic PDF bytes',
     );
-    await assert.rejects(files.prepare('../../private'), /unavailable/);
+    await assert.rejects(files.prepare('../../private'), /disponible/);
     assert.equal(canOpenArtifact(first), true);
     assert.equal(canOpenArtifact({ name: 'report.desktop', type: 'application/pdf' }), false);
     assert.equal(canOpenArtifact({ name: 'report.pdf', type: 'text/html' }), false);
@@ -9794,7 +9794,7 @@ test('artifact exports keep owned bytes, safe names, separate saves and restrict
       downloads: root,
       fetchArtifact: async () => new Response('', { status: 404 }),
     });
-    await assert.rejects(absent.prepare(randomUUID()), /no longer available/);
+    await assert.rejects(absent.prepare(randomUUID()), /plus disponible/);
     const brokenRoot = await mkdtemp(join(root, 'broken-'));
     const broken = createArtifactFiles({
       temporary: brokenRoot,
@@ -9945,12 +9945,12 @@ test('failed desktop updates expose safe details and allow an explicit retry wit
   assert.equal(status(event).failure.id, reported.id);
   assert.equal(status(event).failure.dismissed, true);
   const retry = f.handlers.get('nod:updates:retry');
-  await assert.rejects(retry({ ...event, senderFrame: {} }, reported.id), /unavailable/);
-  await assert.rejects(retry(event, reported.id + 1), /changed/);
+  await assert.rejects(retry({ ...event, senderFrame: {} }, reported.id), /disponible/);
+  await assert.rejects(retry(event, reported.id + 1), /a changé/);
   await retry(event, reported.id);
   assert.equal(checks, 3);
   assert.equal(status(event).failure, undefined);
-  await assert.rejects(retry(event, reported.id), /changed/);
+  await assert.rejects(retry(event, reported.id), /a changé/);
   assert.equal(checks, 3);
 });
 
@@ -10083,7 +10083,7 @@ test('native update installation failures show the reason and retry or open the 
       await f.restartForUpdate();
       assert.equal(installs, choice === 0 ? 2 : 1);
       assert.equal(prompts.length, 1);
-      assert.match(prompts[0].message, /could not install/);
+      assert.match(prompts[0].message, /n’a pas pu installer/);
       assert.match(prompts[0].detail, /EACCES/);
       assert.equal(prompts[0].detail.includes('Synthetic Owner'), false);
       assert.equal(f.children[0].killed, true);
@@ -10130,7 +10130,7 @@ test('a failed in-app restart keeps the verified update and retries it once with
   assert.equal(restarts, 2);
   assert.equal(checks, 1);
   assert.equal(status(event).failure, undefined);
-  await assert.rejects(client.retryDesktopUpdate(id), /changed/);
+  await assert.rejects(client.retryDesktopUpdate(id), /a changé/);
   assert.equal(restarts, 2);
 });
 
@@ -10152,14 +10152,14 @@ test('a failed browser open keeps an explicit retry and lets a stopped app quit'
         exits++;
       },
       prompt: (options) => {
-        if (options.message === 'Nod could not open the download page.') {
+        if (options.message === 'Nod n’a pas pu ouvrir la page de téléchargement.') {
           openingPrompts++;
           assert.match(options.detail, /EACCES/);
           assert.match(
             options.detail,
             /https:\/\/nod\.n8n\.io\/docs\/get-started\/install-desktop\//,
           );
-          assert.equal(options.buttons[1], stopped ? 'Quit Nod' : 'Not now');
+          assert.equal(options.buttons[1], stopped ? 'Quitter Nod' : 'Pas maintenant');
           return { response: openingPrompts === 1 ? 0 : 1 };
         }
         return { response: 1 };
@@ -10179,7 +10179,7 @@ test('a failed browser open keeps an explicit retry and lets a stopped app quit'
       const window = f.windows.at(-1);
       const event = { sender: window.webContents, senderFrame: window.webContents.mainFrame };
       const download = f.handlers.get('nod:updates:download');
-      assert.throws(() => download({ ...event, senderFrame: {} }), /unavailable/);
+      assert.throws(() => download({ ...event, senderFrame: {} }), /disponible/);
       await download(event);
     }
     assert.equal(opens, 2);
@@ -10251,7 +10251,7 @@ test('the update notice shows failure recovery and keeps newer status after a la
   initial.resolve({ phase: 'idle', checking: false });
   await new Promise(setImmediate);
   const document = page.window.document;
-  assert.match(document.body.textContent, /could not download/);
+  assert.match(document.body.textContent, /n’a pas pu télécharger la mise à jour/);
   assert.match(document.querySelector('[role="alert"]').textContent, /timed out/);
   assert.equal(
     document.querySelector('a').href,
@@ -10261,27 +10261,27 @@ test('the update notice shows failure recovery and keeps newer status after a la
   assert.equal(downloads, 1);
   const button = (label) =>
     [...document.querySelectorAll('button')].find((entry) => entry.textContent === label);
-  view.flushSync(() => button('Try again').click());
+  view.flushSync(() => button('Réessayer').click());
   assert.deepEqual(retries, [1]);
-  assert.equal(button('Please wait…').disabled, true);
-  retried.reject(new Error('The update failure has changed. Check the update notice.'));
+  assert.equal(button('Patientez…').disabled, true);
+  retried.reject(new Error('L’échec de la mise à jour a changé. Consultez l’avis de mise à jour.'));
   await new Promise((resolve) => setTimeout(resolve, 20));
-  assert.match(document.body.textContent, /failure has changed/);
+  assert.match(document.body.textContent, /L’échec de la mise à jour a changé/);
   view.flushSync(() => listener({ ...failed, failure: { ...failed.failure, dismissed: true } }));
-  assert.match(document.body.textContent, /Nod 0.5.1 is ready/);
-  assert.equal(document.body.textContent.includes('failure has changed'), false);
+  assert.match(document.body.textContent, /Nod 0.5.1 est prêt/);
+  assert.equal(document.body.textContent.includes('L’échec de la mise à jour a changé'), false);
   view.flushSync(() => listener({ phase: 'ready', checking: false, readyVersion: '0.5.2' }));
-  assert.equal(document.body.textContent.includes('failure has changed'), false);
+  assert.equal(document.body.textContent.includes('L’échec de la mise à jour a changé'), false);
   view.flushSync(() => listener({ ...failed, failure: { ...failed.failure, id: 2 } }));
-  view.flushSync(() => button('Dismiss').click());
+  view.flushSync(() => button('Ignorer').click());
   assert.deepEqual(dismissals, [2]);
   view.flushSync(() => listener({ ...failed, failure: { ...failed.failure, dismissed: true } }));
-  assert.match(document.body.textContent, /Nod 0.5.1 is ready/);
+  assert.match(document.body.textContent, /Nod 0.5.1 est prêt/);
   view.flushSync(() => listener({ phase: 'ready', checking: false, readyVersion: '0.5.2' }));
-  assert.match(document.body.textContent, /Nod 0.5.2 is ready/);
-  assert.equal(document.body.textContent.includes('failure has changed'), false);
-  assert.equal(button('Restart to update').disabled, false);
-  view.flushSync(() => button('Later').click());
+  assert.match(document.body.textContent, /Nod 0.5.2 est prêt/);
+  assert.equal(document.body.textContent.includes('L’échec de la mise à jour a changé'), false);
+  assert.equal(button('Redémarrer pour mettre à jour').disabled, false);
+  view.flushSync(() => button('Plus tard').click());
   assert.deepEqual(dismissals, [2, '0.5.2']);
 });
 
@@ -10328,13 +10328,13 @@ test('ready desktop updates share Later across engine windows and reopen for a n
   const childEvent = { sender: child.webContents, senderFrame: child.webContents.mainFrame };
   assert.equal(status(childEvent).readyVersion, version);
   const subframe = { ...event, senderFrame: { ...event.senderFrame } };
-  assert.throws(() => status(subframe), /unavailable/);
-  assert.throws(() => dismiss(subframe, version), /unavailable/);
-  await assert.rejects(restart(subframe), /unavailable/);
+  assert.throws(() => status(subframe), /disponible/);
+  assert.throws(() => dismiss(subframe, version), /disponible/);
+  await assert.rejects(restart(subframe), /disponible/);
   const outside = { sender: {}, senderFrame: event.senderFrame };
-  assert.throws(() => status(outside), /unavailable/);
-  assert.throws(() => dismiss(outside, version), /unavailable/);
-  await assert.rejects(restart(outside), /unavailable/);
+  assert.throws(() => status(outside), /disponible/);
+  assert.throws(() => dismiss(outside, version), /disponible/);
+  await assert.rejects(restart(outside), /disponible/);
   dismiss(event, '0.5.1');
   assert.equal(status(event).dismissedVersion, undefined);
   dismiss(event, version);
@@ -10395,7 +10395,7 @@ test('in-app update restart restarts once without asking again', async (t) => {
   const event = { sender: window.webContents, senderFrame: window.webContents.mainFrame };
   const status = f.handlers.get('nod:updates:status');
   const restart = f.handlers.get('nod:updates:restart');
-  await assert.rejects(restart(event), /No desktop update is ready/);
+  await assert.rejects(restart(event), /Aucune mise à jour du bureau n’est prête/);
   await f.checkUpdates(updater, false);
 
   const first = restart(event);
@@ -10545,7 +10545,7 @@ test('onboarding completion crosses the client and native boundary in each suppo
           ])
             await assert.rejects(
               async () => f.handlers.get(name)(event),
-              /Local setup is unavailable/,
+              /La configuration locale n’est pas disponible/,
             );
         }
         const save = async () => {
@@ -10594,12 +10594,12 @@ test('onboarding completion crosses the client and native boundary in each suppo
             for (const name of ['nod:setup:get', 'nod:setup:preferences', 'nod:setup:reconcile'])
               await assert.rejects(
                 async () => f.handlers.get(name)(sender),
-                /Local setup is unavailable/,
+                /La configuration locale n’est pas disponible/,
               );
           await assert.rejects(
             async () =>
               f.handlers.get('nod:preferences:save')(event, { onboardingCompleted: true }),
-            /preferences are not supported/,
+            /préférences ne sont pas prises en charge/,
           );
           await f.close();
           const restarted = await runningDesktop(t, request, {
@@ -10635,7 +10635,7 @@ test('onboarding rejects an unsupported desktop contract before it saves server 
   const client = await onboardingClient({ protocolVersion: 2, mode: 'local' });
   await assert.rejects(
     client.finishOnboarding(false, () => assert.fail('Server state must stay unchanged.')),
-    /desktop connection is not supported/,
+    /Cette connexion de bureau n’est pas prise en charge/,
   );
 });
 
@@ -12237,10 +12237,10 @@ test('startup bug reports open without the engine and refuse other renderer fram
   const action = f.handlers.get('nod:startup-feedback:action');
   assert.throws(
     () => action({ ...event, senderFrame: { ...event.senderFrame } }, 'context'),
-    /unavailable/,
+    /disponible/,
   );
-  assert.throws(() => action({ ...event, sender: {} }, 'context'), /unavailable/);
-  assert.throws(() => action(event, 'initialize', {}), /unavailable/);
+  assert.throws(() => action({ ...event, sender: {} }, 'context'), /disponible/);
+  assert.throws(() => action(event, 'initialize', {}), /disponible/);
   assert.equal((await action(event, 'context')).recipient, 'n8n');
   assert.equal(f.children.length, 0);
   assert.equal(f.helpers.length, 1);
@@ -12257,7 +12257,7 @@ test('startup bug reports open without the engine and refuse other renderer fram
     ['snapshot', 'review'],
   );
   await f.handlers.get('nod:startup-feedback:close')(event);
-  assert.throws(() => action(event, 'send', randomUUID()), /unavailable/);
+  assert.throws(() => action(event, 'send', randomUUID()), /disponible/);
 });
 
 test('startup report helper exits refuse unfinished work and ignore old replies after restart', async () => {
@@ -12397,69 +12397,69 @@ test('the built startup report form requires exact review and keeps uncertain se
     [...page.window.document.querySelectorAll('button')].find(
       (value) => value.textContent === name,
     );
-  await settle(() => button('Report bug'));
-  button('Report bug').click();
+  await settle(() => button('Signaler un bug'));
+  button('Signaler un bug').click();
   await settle(() => page.window.document.querySelector('.ob-native-error[role="alert"]'));
   assert.ok(page.window.document.body.textContent.includes('Synthetic report form failure.'));
   assert.ok(!page.window.document.body.textContent.includes('Trying again'));
-  button('Report bug').click();
+  button('Signaler un bug').click();
   await settle(
     () =>
-      button('Review') && !page.window.document.querySelector('[role="dialog"] [aria-busy="true"]'),
+      button('Relire') && !page.window.document.querySelector('[role="dialog"] [aria-busy="true"]'),
   );
   assert.equal(retries, 0);
   assert.ok(!page.window.document.body.textContent.includes('Trying again'));
   opening.resolve();
-  assert.equal(button('Send report'), undefined);
+  assert.equal(button('Envoyer le rapport'), undefined);
   const textarea = page.window.document.querySelector('#startup-feedback-text');
   Object.getOwnPropertyDescriptor(page.window.HTMLTextAreaElement.prototype, 'value').set.call(
     textarea,
     'Synthetic startup failure.',
   );
   textarea.dispatchEvent(new page.window.Event('input', { bubbles: true }));
-  await settle(() => !button('Review').disabled);
-  button('Review').click();
-  await settle(() => button('Send report'));
+  await settle(() => !button('Relire').disabled);
+  button('Relire').click();
+  await settle(() => button('Envoyer le rapport'));
   assert.equal(
     page.window.document.querySelector('#startup-feedback-report').value,
     '{"synthetic":true}',
   );
   assert.equal(requests.filter(([action]) => action === 'send').length, 0);
-  button('Send report').click();
-  button('Send report')?.click();
+  button('Envoyer le rapport').click();
+  button('Envoyer le rapport')?.click();
   await settle(() => send);
   send({ submissionId: reportId, status: 'unknown', httpStatus: 403, messageOmitted: true });
-  await settle(() => button('Check status') && !button('Check status').disabled);
+  await settle(() => button('Vérifier l’état') && !button('Vérifier l’état').disabled);
   assert.match(
     page.window.document.querySelector('[role=\"dialog\"] [role=\"status\"]').textContent,
     /HTTP 403/,
   );
-  assert.equal(button('Send report'), undefined);
+  assert.equal(button('Envoyer le rapport'), undefined);
   assert.equal(requests.filter(([action]) => action === 'send').length, 1);
   assert.equal(requests.find(([action]) => action === 'send')[1], reportId);
   statusValue = { submissionId: reportId, status: 'unknown', httpStatus: 200 };
-  button('Check status').click();
+  button('Vérifier l’état').click();
   await settle(
     () =>
       page.window.document
         .querySelector('[role="dialog"] [role="status"]')
-        .textContent.includes('HTTP 200') && !button('Check status').disabled,
+        .textContent.includes('HTTP 200') && !button('Vérifier l’état').disabled,
   );
-  assert.ok(page.window.document.body.textContent.includes('The send result is unknown'));
-  assert.ok(!page.window.document.body.textContent.includes('Your report was sent.'));
-  assert.equal(button('Send report'), undefined);
+  assert.ok(page.window.document.body.textContent.includes('Le résultat de l’envoi est inconnu'));
+  assert.ok(!page.window.document.body.textContent.includes('Votre rapport a été envoyé.'));
+  assert.equal(button('Envoyer le rapport'), undefined);
   assert.equal(requests.filter(([action]) => action === 'send').length, 1);
   statusValue = { submissionId: reportId, status: 'submitted' };
-  button('Check status').click();
-  await settle(() => page.window.document.body.textContent.includes('Your report was sent.'));
-  assert.ok(button('New report'));
-  button('New report').click();
+  button('Vérifier l’état').click();
+  await settle(() => page.window.document.body.textContent.includes('Votre rapport a été envoyé.'));
+  assert.ok(button('Nouveau rapport'));
+  button('Nouveau rapport').click();
   await settle(
     () =>
-      button('Review') &&
+      button('Relire') &&
       page.window.document.querySelector('#startup-feedback-text')?.value === '',
   );
-  assert.equal(button('Review').disabled, true);
+  assert.equal(button('Relire').disabled, true);
   assert.equal(requests.filter(([action]) => action === 'send').length, 1);
   const description = page.window.document.querySelector('#startup-feedback-text');
   Object.getOwnPropertyDescriptor(page.window.HTMLTextAreaElement.prototype, 'value').set.call(
@@ -12468,24 +12468,24 @@ test('the built startup report form requires exact review and keeps uncertain se
   );
   description.dispatchEvent(new page.window.Event('input', { bubbles: true }));
   page.window.document.querySelector('.startup-feedback-choice input').click();
-  await settle(() => !button('Review').disabled);
-  button('Review').click();
-  await settle(() => button('Send report'));
+  await settle(() => !button('Relire').disabled);
+  button('Relire').click();
+  await settle(() => button('Envoyer le rapport'));
   assert.equal(page.window.document.querySelector('#startup-feedback-report'), null);
   assert.ok(
-    !page.window.document.body.textContent.includes('Check your description and the report.'),
+    !page.window.document.body.textContent.includes('Vérifiez votre description et le rapport.'),
   );
-  assert.ok(page.window.document.body.textContent.includes('Check your description.'));
+  assert.ok(page.window.document.body.textContent.includes('Vérifiez votre description.'));
   send = undefined;
-  button('Send report').click();
+  button('Envoyer le rapport').click();
   await settle(() => send);
   send({ submissionId: reportId, status: 'partial' });
   await settle(() =>
-    page.window.document.body.textContent.includes('Sent without the diagnostic report.'),
+    page.window.document.body.textContent.includes('Envoyé sans le rapport de diagnostic.'),
   );
   assert.equal(requests.filter(([action]) => action === 'send').length, 2);
-  assert.equal(button('Send the report again'), undefined);
-  button('New report').click();
+  assert.equal(button('Envoyer à nouveau le rapport'), undefined);
+  button('Nouveau rapport').click();
   await settle(() => page.window.document.querySelector('#startup-feedback-text')?.value === '');
   const repairedDescription = page.window.document.querySelector('#startup-feedback-text');
   Object.getOwnPropertyDescriptor(page.window.HTMLTextAreaElement.prototype, 'value').set.call(
@@ -12494,53 +12494,64 @@ test('the built startup report form requires exact review and keeps uncertain se
   );
   repairedDescription.dispatchEvent(new page.window.Event('input', { bubbles: true }));
   page.window.document.querySelector('.startup-feedback-choice input').click();
-  await settle(() => !button('Review').disabled);
-  button('Review').click();
-  await settle(() => button('Send report'));
+  await settle(() => !button('Relire').disabled);
+  button('Relire').click();
+  await settle(() => button('Envoyer le rapport'));
   send = undefined;
-  button('Send report').click();
+  button('Envoyer le rapport').click();
   await settle(() => send);
   send({ submissionId: reportId, status: 'partial', canRetryAttachments: true });
-  await settle(() => button('Send the report again') && !button('Send the report again').disabled);
+  await settle(
+    () =>
+      button('Envoyer à nouveau le rapport') && !button('Envoyer à nouveau le rapport').disabled,
+  );
   contextValue.pending = { submissionId: reportId, status: 'partial', canRetryAttachments: false };
-  button('Send the report again').click();
+  button('Envoyer à nouveau le rapport').click();
   await settle(() => refuseRepair);
   refuseRepair(new page.window.Error('The original report bytes are no longer available.'));
-  await settle(() => button('New report') && !button('New report').disabled);
-  assert.ok(page.window.document.body.textContent.includes('Sent without the diagnostic report.'));
-  assert.equal(button('Send the report again'), undefined);
+  await settle(() => button('Nouveau rapport') && !button('Nouveau rapport').disabled);
+  assert.ok(
+    page.window.document.body.textContent.includes('Envoyé sans le rapport de diagnostic.'),
+  );
+  assert.equal(button('Envoyer à nouveau le rapport'), undefined);
   assert.equal(requests.filter(([action]) => action === 'repair').length, 1);
   contextValue.pending = { submissionId: reportId, status: 'partial', canRetryAttachments: true };
   statusValue = contextValue.pending;
-  button('Check status').click();
-  await settle(() => button('Send the report again') && !button('Send the report again').disabled);
+  button('Vérifier l’état').click();
+  await settle(
+    () =>
+      button('Envoyer à nouveau le rapport') && !button('Envoyer à nouveau le rapport').disabled,
+  );
   repair = undefined;
   refuseRepair = undefined;
   failContext = true;
-  button('Send the report again').click();
+  button('Envoyer à nouveau le rapport').click();
   await settle(() => refuseRepair);
   refuseRepair(new page.window.Error('Synthetic repair transport failure.'));
-  await settle(() => button('Check status') && !button('Check status').disabled);
-  assert.equal(button('New report'), undefined);
-  assert.equal(button('Send the report again'), undefined);
-  assert.ok(page.window.document.body.textContent.includes('The send result is unknown.'));
+  await settle(() => button('Vérifier l’état') && !button('Vérifier l’état').disabled);
+  assert.equal(button('Nouveau rapport'), undefined);
+  assert.equal(button('Envoyer à nouveau le rapport'), undefined);
+  assert.ok(page.window.document.body.textContent.includes('Le résultat de l’envoi est inconnu.'));
   failContext = false;
-  button('Check status').click();
-  await settle(() => button('Send the report again') && !button('Send the report again').disabled);
+  button('Vérifier l’état').click();
+  await settle(
+    () =>
+      button('Envoyer à nouveau le rapport') && !button('Envoyer à nouveau le rapport').disabled,
+  );
   repair = undefined;
-  button('Send the report again').click();
-  button('Send the report again')?.click();
+  button('Envoyer à nouveau le rapport').click();
+  button('Envoyer à nouveau le rapport')?.click();
   await settle(() => repair);
   assert.equal(requests.filter(([action]) => action === 'repair').length, 3);
   assert.equal(requests.find(([action]) => action === 'repair')[1], reportId);
   repair({ submissionId: reportId, status: 'unknown' });
-  await settle(() => button('Check status') && !button('Check status').disabled);
-  assert.equal(button('Send the report again'), undefined);
+  await settle(() => button('Vérifier l’état') && !button('Vérifier l’état').disabled);
+  assert.equal(button('Envoyer à nouveau le rapport'), undefined);
   assert.equal(requests.filter(([action]) => action === 'send').length, 3);
   statusValue = { submissionId: reportId, status: 'submitted' };
-  button('Check status').click();
-  await settle(() => page.window.document.body.textContent.includes('Your report was sent.'));
-  button('Close').click();
+  button('Vérifier l’état').click();
+  await settle(() => page.window.document.body.textContent.includes('Votre rapport a été envoyé.'));
+  button('Fermer').click();
   await settle(() => closes === 1 && !page.window.document.querySelector('[role="dialog"]'));
   contextValue = {
     enabled: true,
@@ -12548,8 +12559,11 @@ test('the built startup report form requires exact review and keeps uncertain se
     pending: null,
     recovery: { message: 'Synthetic invalid saved status.', canPreserve: true },
   };
-  button('Report bug').click();
-  await settle(() => button('Start a new report') && !button('Start a new report').disabled);
+  button('Signaler un bug').click();
+  await settle(
+    () =>
+      button('Commencer un nouveau rapport') && !button('Commencer un nouveau rapport').disabled,
+  );
   assert.ok(
     page.window.document.body.textContent.includes(
       'The previous report may already have been sent.',
@@ -12561,73 +12575,73 @@ test('the built startup report form requires exact review and keeps uncertain se
     'Synthetic recovered report.',
   );
   recoveredDescription.dispatchEvent(new page.window.Event('input', { bubbles: true }));
-  assert.equal(button('Review').disabled, true);
-  assert.equal(button('Send report'), undefined);
-  button('Start a new report').click();
+  assert.equal(button('Relire').disabled, true);
+  assert.equal(button('Envoyer le rapport'), undefined);
+  button('Commencer un nouveau rapport').click();
   await settle(() =>
     page.window.document.body.textContent.includes('EIO: Synthetic status preservation failed.'),
   );
-  assert.equal(button('Review').disabled, true);
-  assert.equal(button('Send report'), undefined);
+  assert.equal(button('Relire').disabled, true);
+  assert.equal(button('Envoyer le rapport'), undefined);
   allowRecovery = true;
-  button('Start a new report').click();
-  await settle(() => !button('Review').disabled);
-  assert.equal(button('Send report'), undefined);
+  button('Commencer un nouveau rapport').click();
+  await settle(() => !button('Relire').disabled);
+  assert.equal(button('Envoyer le rapport'), undefined);
   assert.equal(requests.filter(([action]) => action === 'recover').length, 2);
-  button('Review').click();
-  await settle(() => button('Send report'));
+  button('Relire').click();
+  await settle(() => button('Envoyer le rapport'));
   assert.equal(requests.filter(([action]) => action === 'send').length, 3);
   send = undefined;
   contextValue.notSentSubmissionId = reportId;
-  button('Send report').click();
+  button('Envoyer le rapport').click();
   await settle(() => send);
   refuseSend(new page.window.Error('Review the report again before sending it.'));
-  await settle(() => button('Review') && !button('Review').disabled);
-  assert.equal(button('Send report'), undefined);
+  await settle(() => button('Relire') && !button('Relire').disabled);
+  assert.equal(button('Envoyer le rapport'), undefined);
   assert.equal(recoveredDescription.value, 'Synthetic recovered report.');
-  button('Review').click();
-  await settle(() => button('Send report'));
+  button('Relire').click();
+  await settle(() => button('Envoyer le rapport'));
   send = undefined;
   const olderId = randomUUID();
   contextValue.pending = { submissionId: olderId, status: 'submitted' };
   delete contextValue.notSentSubmissionId;
   failContext = true;
-  button('Send report').click();
+  button('Envoyer le rapport').click();
   await settle(() => send);
   refuseSend(new page.window.Error('Synthetic uncertain send transport failure.'));
-  await settle(() => button('Check status') && !button('Check status').disabled);
-  assert.equal(button('Review'), undefined);
-  assert.equal(button('Send report'), undefined);
+  await settle(() => button('Vérifier l’état') && !button('Vérifier l’état').disabled);
+  assert.equal(button('Relire'), undefined);
+  assert.equal(button('Envoyer le rapport'), undefined);
   statusValue = { submissionId: olderId, status: 'submitted' };
-  button('Check status').click();
+  button('Vérifier l’état').click();
   await settle(() =>
     page.window.document.body.textContent.includes('Synthetic context transport failure.'),
   );
-  assert.ok(!page.window.document.body.textContent.includes('Your report was sent.'));
-  assert.equal(button('Review'), undefined);
-  assert.equal(button('New report'), undefined);
-  assert.equal(button('Send report'), undefined);
+  assert.ok(!page.window.document.body.textContent.includes('Votre rapport a été envoyé.'));
+  assert.equal(button('Relire'), undefined);
+  assert.equal(button('Nouveau rapport'), undefined);
+  assert.equal(button('Envoyer le rapport'), undefined);
   failContext = false;
-  button('Check status').click();
+  button('Vérifier l’état').click();
   await settle(() =>
-    page.window.document.body.textContent.includes('belongs to a different report'),
+    page.window.document.body.textContent.includes('appartient à un autre rapport'),
   );
-  assert.ok(!page.window.document.body.textContent.includes('Your report was sent.'));
-  assert.equal(button('Review'), undefined);
-  assert.equal(button('New report'), undefined);
-  assert.equal(button('Send report'), undefined);
+  assert.ok(!page.window.document.body.textContent.includes('Votre rapport a été envoyé.'));
+  assert.equal(button('Relire'), undefined);
+  assert.equal(button('Nouveau rapport'), undefined);
+  assert.equal(button('Envoyer le rapport'), undefined);
   const beforeReconcile = requests.filter(([action]) => action === 'send').length;
   failContext = false;
   contextValue.notSentSubmissionId = reportId;
-  button('Check status').click();
-  await settle(() => button('Review') && !button('Review').disabled);
-  assert.ok(!page.window.document.body.textContent.includes('Your report was sent.'));
+  button('Vérifier l’état').click();
+  await settle(() => button('Relire') && !button('Relire').disabled);
+  assert.ok(!page.window.document.body.textContent.includes('Votre rapport a été envoyé.'));
   assert.equal(requests.filter(([action]) => action === 'send').length, beforeReconcile);
-  assert.equal(button('Send report'), undefined);
-  button('Review').click();
-  await settle(() => button('Send report'));
+  assert.equal(button('Envoyer le rapport'), undefined);
+  button('Relire').click();
+  await settle(() => button('Envoyer le rapport'));
   send = undefined;
-  button('Send report').click();
+  button('Envoyer le rapport').click();
   await settle(() => send);
   send({
     submissionId: reportId,
@@ -12636,16 +12650,16 @@ test('the built startup report form requires exact review and keeps uncertain se
     reason: 'rate_limited',
     message: 'Please try again in a minute.',
   });
-  await settle(() => button('Edit report') && !button('Edit report').disabled);
+  await settle(() => button('Modifier le rapport') && !button('Modifier le rapport').disabled);
   const rejection = page.window.document.querySelector(
     '[role="dialog"] [role="status"]',
   ).textContent;
-  assert.match(rejection, /rejected.*HTTP 429/);
+  assert.match(rejection, /refusé le rapport \(HTTP 429\)/);
   assert.match(rejection, /Please try again in a minute/);
-  assert.equal(button('Check status'), undefined);
-  assert.equal(button('Send report'), undefined);
+  assert.equal(button('Vérifier l’état'), undefined);
+  assert.equal(button('Envoyer le rapport'), undefined);
   assert.equal(requests.filter(([action]) => action === 'send').length, beforeReconcile + 1);
-  button('Close').click();
+  button('Fermer').click();
   await settle(() => closes === 2 && !page.window.document.querySelector('[role="dialog"]'));
   assert.equal(retries, 0);
 });

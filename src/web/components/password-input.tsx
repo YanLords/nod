@@ -6,7 +6,7 @@ import {
   useState,
   type InputHTMLAttributes,
 } from 'react';
-import { Eye, EyeOff } from 'lucide-react';
+import { Eye, EyeOff } from './icons';
 import { cn } from '../lib/utils';
 import { Tooltip } from './tooltip';
 

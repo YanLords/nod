@@ -22,7 +22,7 @@
   margin-inline-start: auto;
   gap: 2px;
   padding: 2px;
-  border-radius: var(--radius-full);
+  border-radius: var(--radius);
   background: var(--control);
 }
 .places-view .button {
@@ -75,7 +75,7 @@
 .place-marker-group.is-cluster {
   padding: 4px;
   border: 1px solid var(--border);
-  border-radius: 22px;
+  border-radius: var(--radius);
   background: var(--surface);
   box-shadow: var(--shadow-sm);
 }
@@ -90,7 +90,7 @@
   height: 36px;
   padding: 0 8px;
   border: 1px solid var(--border);
-  border-radius: var(--radius-full);
+  border-radius: var(--radius);
   color: var(--foreground);
   background: var(--surface);
   box-shadow: var(--shadow-sm);
@@ -140,7 +140,7 @@
   min-width: 0;
   padding: 12px;
   border: 0;
-  border-radius: var(--control-radius);
+  border-radius: var(--radius);
   text-align: left;
   color: var(--foreground);
   background: transparent;
@@ -169,7 +169,7 @@
   place-items: center;
   flex: 0 0 22px;
   height: 22px;
-  border-radius: var(--radius-full);
+  border-radius: var(--radius);
   color: var(--muted-foreground);
   background: var(--control);
   font-size: 11px;

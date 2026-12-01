@@ -1,6 +1,6 @@
 .search-picker-trigger {
   min-width: 0;
-  border-radius: var(--radius-full);
+  border-radius: var(--radius);
 }
 .search-picker-trigger:where(.input) {
   width: 100%;
@@ -19,7 +19,7 @@
   min-width: 20px;
   height: 20px;
   padding: 0 4px;
-  border-radius: var(--radius-full);
+  border-radius: var(--radius);
   background: var(--surface-overlay);
   font-size: 12px;
   font-variant-numeric: tabular-nums;
@@ -32,7 +32,7 @@
   width: min(360px, calc(100vw - 24px));
   max-height: min(420px, calc(100dvh - 24px), var(--radix-popover-content-available-height));
   padding: 8px;
-  border-radius: 24px;
+  border-radius: var(--radius);
   overflow: hidden;
   outline: none;
 }
@@ -52,7 +52,7 @@
   gap: 12px;
   min-height: 40px;
   padding: 10px 12px;
-  border-radius: 16px;
+  border-radius: var(--radius);
 }
 .search-picker-option-label {
   flex: 1;
@@ -77,7 +77,7 @@
   width: 16px;
   height: 16px;
   border: 1px solid var(--input);
-  border-radius: 5px;
+  border-radius: var(--radius);
   background: var(--input-background);
 }
 [aria-selected='true'] > .search-picker-checkbox {

@@ -73,7 +73,7 @@ function RunNow({ run, onStarted }: { run: ScheduleRunPresentation; onStarted: (
       if (!uncertain) pending.current = null;
       setError(
         uncertain
-          ? `Could not confirm that the run started. ${errorMessage(cause)} Select Run now again to check or start the same run.`
+          ? `Impossible de confirmer que l’exécution a démarré. ${errorMessage(cause)} Sélectionnez Lancer maintenant à nouveau pour vérifier ou lancer la même exécution.`
           : errorMessage(cause),
       );
       setState('idle');
@@ -89,7 +89,7 @@ function RunNow({ run, onStarted }: { run: ScheduleRunPresentation; onStarted: (
         onClick={() => void start()}
       >
         <Play size={14} aria-hidden="true" />
-        {state === 'busy' ? 'Starting…' : 'Run now'}
+        {state === 'busy' ? 'Démarrage…' : 'Lancer maintenant'}
       </Button>
       {error && (
         <p className="schedule-run-error" role="alert">
@@ -125,10 +125,10 @@ export function ScheduleRunTrack({ run }: { run: ScheduleRunPresentation }) {
   const attempt = `Due ${time(run.dueAt)}. ${late ? `Tried at ${time(run.startedAt)}, when Nod was running again. ` : ''}`;
   const modelFailure = failed && run.reason ? describeModelFailure(run.reason) : undefined;
   const headline = failed
-    ? `${run.title} didn't run`
+    ? `${run.title} ne s’est pas exécutée`
     : late
-      ? `${run.title} ran late`
-      : `${run.title} ran after skipped runs`;
+      ? `${run.title} s’est exécutée en retard`
+      : `${run.title} s’est exécutée après des exécutions ignorées`;
   return (
     <section
       ref={root}
@@ -181,7 +181,7 @@ export function ScheduleRunTrack({ run }: { run: ScheduleRunPresentation }) {
               onClick={followed('server')}
             >
               <Server size={14} aria-hidden="true" />
-              Keep schedules running while this computer sleeps
+              Garder les planifications actives pendant la veille de cet ordinateur
             </a>
           )}
           {run.link === 'models' && (

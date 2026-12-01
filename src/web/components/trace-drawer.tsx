@@ -489,7 +489,7 @@ export function TraceDrawer({ changed, onClose }: { changed: unknown; onClose():
     body = error ? (
       <p role="alert">{error}</p>
     ) : loading ? (
-      <Loading label="Loading trace…" />
+      <Loading label="Chargement de la trace…" />
     ) : null;
   else if (view === 'timeline')
     body = (
@@ -533,7 +533,7 @@ export function TraceDrawer({ changed, onClose }: { changed: unknown; onClose():
             Call {shown.calls.indexOf(selected) + 1} · {callLabel(selected)} ·{' '}
             {selected.systemPrompt.length.toLocaleString()} characters
           </span>
-          <Copyable text={selected.systemPrompt} label="Copy system prompt" />
+          <Copyable text={selected.systemPrompt} label="Copier le prompt système" />
         </div>
         <pre>{selected.systemPrompt}</pre>
       </>
@@ -575,8 +575,8 @@ export function TraceDrawer({ changed, onClose }: { changed: unknown; onClose():
     body = (
       <>
         <div className="trace-toolbar">
-          <span>Everything stored for this turn</span>
-          <Copyable text={json(shown)} label="Copy raw trace" />
+          <span>Tout ce qui est stocké pour ce tour</span>
+          <Copyable text={json(shown)} label="Copier la trace brute" />
         </div>
         <pre>{json(shown)}</pre>
       </>
@@ -682,7 +682,7 @@ export function TraceDrawer({ changed, onClose }: { changed: unknown; onClose():
             <Button
               variant="ghost"
               size="icon"
-              aria-label="Close trace"
+              aria-label="Fermer la trace"
               title="Close"
               onClick={onClose}
             >

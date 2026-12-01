@@ -41,8 +41,8 @@ import { Button, Dialog, DialogContent, DialogTitle } from './ui';
 
 const categories = [
   { id: 'bug', title: 'Bug', icon: Bug },
-  { id: 'feature', title: 'Idea', icon: Lightbulb },
-  { id: 'other', title: 'Other', icon: MessageCircle },
+  { id: 'feature', title: 'Idée', icon: Lightbulb },
+  { id: 'other', title: 'Autre', icon: MessageCircle },
 ] as const;
 
 async function encodeAttachment(file: File): Promise<SubmittedAttachment> {
@@ -189,7 +189,9 @@ function FeedbackDraftDialog({
       persisted.current = currentDraft.current;
       started.current = true;
       setRestoreFailed(true);
-      setDraftError('Couldn’t restore your saved draft. You can keep writing here.');
+      setDraftError(
+        'Impossible de restaurer votre brouillon enregistré. Vous pouvez continuer à écrire ici.',
+      );
     } finally {
       if (active.current && restoreVersion.current === version) setHydrated(true);
     }
@@ -211,7 +213,7 @@ function FeedbackDraftDialog({
     } catch {
       if (active.current && storageVersion.current === version)
         setDraftError(
-          'Your draft is kept here, but couldn’t be saved. Keep this window open or try again.',
+          'Votre brouillon est conservé ici, mais n’a pas pu être enregistré. Gardez cette fenêtre ouverte ou réessayez.',
         );
     } finally {
       if (active.current && storageVersion.current === version) setSavingDraft(false);
@@ -273,7 +275,7 @@ function FeedbackDraftDialog({
           (server.status === 'fulfilled' && server.value.development));
       setDevelopment(dev);
       if (server.status === 'rejected' || native.status === 'rejected') {
-        setContextError('Couldn’t load feedback.');
+        setContextError('Impossible de charger le retour.');
         return;
       }
       setContext({
@@ -366,7 +368,7 @@ function FeedbackDraftDialog({
         if (controller.signal.aborted) return null;
         if (!feedbackReportData(snapshot.content))
           throw new Error(
-            'Update Nod to prepare a redacted diagnostic report, or continue without one.',
+            'Mettez Nod à jour pour préparer un rapport de diagnostic masqué, ou continuez sans rapport.',
           );
         reportRef.current = snapshot;
         setReport(snapshot);
@@ -444,8 +446,8 @@ function FeedbackDraftDialog({
       if (!active.current) return;
       setDraftError(
         accepted
-          ? 'Your feedback was sent, but the saved draft couldn’t be cleared. Try again to remove it from this device.'
-          : 'Couldn’t discard the saved draft. Your feedback is still here. Try again.',
+          ? 'Votre retour a été envoyé, mais le brouillon enregistré n’a pas pu être effacé. Réessayez pour le supprimer de cet appareil.'
+          : 'Impossible de supprimer le brouillon enregistré. Votre retour est toujours là. Réessayez.',
       );
     } finally {
       discardingRef.current = false;
@@ -476,8 +478,8 @@ function FeedbackDraftDialog({
       setError(
         result.message ||
           (feedback || attachments.length
-            ? 'Couldn’t send your feedback. Your draft is still here.'
-            : 'This submission was not received. Add your feedback to try again.'),
+            ? 'Impossible d’envoyer votre retour. Votre brouillon est toujours là.'
+            : 'Cet envoi n’a pas été reçu. Ajoutez votre retour pour réessayer.'),
       );
     } else {
       writeFeedbackPending(storageKey, result.submissionId);
@@ -494,7 +496,7 @@ function FeedbackDraftDialog({
       return;
     }
     if (includeReport && (!report || Date.parse(report.expiresAt) <= Date.now())) {
-      setReportError('Refresh the diagnostic report before sending.');
+      setReportError('Actualisez le rapport de diagnostic avant l’envoi.');
       setReport(null);
       reportRef.current = null;
       return;
@@ -548,7 +550,7 @@ function FeedbackDraftDialog({
         if (cause instanceof ApiError && cause.status === 410) {
           setReport(null);
           reportRef.current = null;
-          setReportError('Refresh the diagnostic report before sending.');
+          setReportError('Actualisez le rapport de diagnostic avant l’envoi.');
         }
       }
     } finally {
@@ -571,7 +573,7 @@ function FeedbackDraftDialog({
       if (!controller.signal.aborted && !discardingRef.current) applyReceipt(result);
     } catch {
       if (!controller.signal.aborted)
-        setError('Couldn’t check the result. Try again when you’re connected.');
+        setError('Impossible de vérifier le résultat. Réessayez lorsque vous êtes connecté.');
     } finally {
       if (sendRequest.current === controller) sendRequest.current = null;
       if (statusRequest.current === controller) statusRequest.current = null;
@@ -636,7 +638,7 @@ function FeedbackDraftDialog({
       if (controller.signal.aborted) return;
       if (cause instanceof ApiError && cause.status === 410) {
         setReceipt({ ...receipt, canRetryAttachments: false });
-        setError('The attachments are no longer available. You can finish without them.');
+        setError('Les pièces jointes ne sont plus disponibles. Vous pouvez terminer sans elles.');
       } else {
         applyReceipt({ submissionId: pendingId, status: 'unknown' });
       }
@@ -657,7 +659,7 @@ function FeedbackDraftDialog({
       if (controller.signal.aborted) return;
       if (!snapshot) {
         setCopyStatus('idle');
-        setError('Couldn’t prepare the trace. Try again.');
+        setError('Impossible de préparer la trace. Réessayez.');
         return;
       }
       await navigator.clipboard.writeText(snapshot.content);
@@ -673,13 +675,13 @@ function FeedbackDraftDialog({
   }
 
   function attachmentError(files: File[]) {
-    if (files.length > feedbackLimits.attachments) return 'You can attach up to 3 files.';
+    if (files.length > feedbackLimits.attachments) return 'Vous pouvez joindre jusqu’à 3 fichiers.';
     if (files.some((file) => !feedbackAttachmentMimeType(file)))
-      return 'Choose images, PDFs, text, logs, JSON or CSV files.';
+      return 'Choisissez des images, PDF, textes, journaux, JSON ou CSV.';
     if (files.some((file) => !file.size || file.size > feedbackLimits.attachmentBytes))
-      return 'Each file must be between 1 byte and 2 MB.';
+      return 'Chaque fichier doit faire entre 1 octet et 2 Mo.';
     if (files.reduce((total, file) => total + file.size, 0) > feedbackLimits.totalAttachmentBytes)
-      return 'Keep the attachments under 4 MB in total.';
+      return 'Gardez les pièces jointes sous 4 Mo au total.';
     return '';
   }
 
@@ -734,7 +736,11 @@ function FeedbackDraftDialog({
       onClick={() => void copyReport()}
     >
       <Copy size={16} aria-hidden="true" />
-      {copyStatus === 'copying' ? 'Copying…' : copyStatus === 'copied' ? 'Copied' : 'Copy report'}
+      {copyStatus === 'copying'
+        ? 'Copie…'
+        : copyStatus === 'copied'
+          ? 'Copié'
+          : 'Copier le rapport'}
     </Button>
   );
 
@@ -769,7 +775,7 @@ function FeedbackDraftDialog({
           }}
         >
           <header className="feedback-header">
-            <DialogTitle>Send feedback</DialogTitle>
+            <DialogTitle>Envoyer un retour</DialogTitle>
           </header>
           <form className="feedback-form" onSubmit={sendForm}>
             <div
@@ -798,7 +804,7 @@ function FeedbackDraftDialog({
                   <div
                     className="feedback-category-options"
                     role="group"
-                    aria-label="Feedback type"
+                    aria-label="Type de retour"
                   >
                     {categories.map((item) => (
                       <button
@@ -827,10 +833,10 @@ function FeedbackDraftDialog({
                       onUpload={addAttachments}
                       placeholder={
                         kind === 'bug'
-                          ? 'What were you trying to do? What happened instead?'
+                          ? 'Que tentiez-vous de faire ? Que s’est-il passé à la place ?'
                           : kind === 'feature'
-                            ? 'What would this help you do?'
-                            : 'Tell us what’s on your mind.'
+                            ? 'À quoi cela vous aiderait-il ?'
+                            : 'Dites-nous ce que vous pensez.'
                       }
                     />
                     <FeedbackAttachments
@@ -868,8 +874,8 @@ function FeedbackDraftDialog({
                         type="button"
                         variant="ghost"
                         size="icon"
-                        aria-label="Attach files"
-                        title="Attach files"
+                        aria-label="Joindre des fichiers"
+                        title="Joindre des fichiers"
                         disabled={frozen}
                         onClick={() => fileInput.current?.click()}
                       >
@@ -902,7 +908,7 @@ function FeedbackDraftDialog({
             </div>
             {!hydrated && (
               <p className="feedback-draft-status" role="status">
-                Restoring your draft…
+                Restauration de votre brouillon…
               </p>
             )}
             {draftError && (
@@ -919,18 +925,18 @@ function FeedbackDraftDialog({
                   }}
                 >
                   {receipt?.status === 'submitted' || confirmDiscard
-                    ? 'Try again'
-                    : 'Save this draft'}
+                    ? 'Réessayer'
+                    : 'Enregistrer ce brouillon'}
                 </button>
               </div>
             )}
             {confirmDiscard && (
               <div className="feedback-send-notice" role="alert">
-                <strong>Discard this feedback draft?</strong>
+                <strong>Supprimer ce brouillon de retour ?</strong>
                 <span>
                   {pendingId
-                    ? 'This removes the draft from this device. Any feedback already received remains, and sending it again could create a duplicate.'
-                    : 'This removes the text and attachments saved on this device.'}
+                    ? 'Cela supprime le brouillon de cet appareil. Les retours déjà reçus restent, et les renvoyer pourrait créer un doublon.'
+                    : 'Cela supprime le texte et les pièces jointes enregistrés sur cet appareil.'}
                 </span>
                 <div className="feedback-draft-actions">
                   <Button
@@ -940,7 +946,7 @@ function FeedbackDraftDialog({
                     disabled={discarding}
                     onClick={() => setConfirmDiscard(false)}
                   >
-                    Keep draft
+                    Garder le brouillon
                   </Button>
                   <Button
                     type="button"
@@ -948,7 +954,7 @@ function FeedbackDraftDialog({
                     disabled={discarding || (!!busy && busy !== 'checking')}
                     onClick={() => void clearDraft(false)}
                   >
-                    {discarding ? 'Discarding…' : 'Discard draft'}
+                    {discarding ? 'Suppression…' : 'Supprimer le brouillon'}
                   </Button>
                 </div>
               </div>
@@ -961,7 +967,7 @@ function FeedbackDraftDialog({
             )}
             {(contextError || (context && !context.enabled)) && (
               <div className="feedback-send-notice" role={contextError ? 'alert' : 'status'}>
-                <span>{contextError || 'Sending isn’t enabled in this build.'}</span>
+                <span>{contextError || 'L’envoi n’est pas activé dans cette version.'}</span>
                 {contextError && (
                   <button
                     type="button"
@@ -969,7 +975,7 @@ function FeedbackDraftDialog({
                     disabled={!!busy}
                     onClick={() => setContextAttempt((value) => value + 1)}
                   >
-                    Try again
+                    Réessayer
                   </button>
                 )}
               </div>
@@ -978,20 +984,20 @@ function FeedbackDraftDialog({
               <div className="feedback-send-notice" role="alert">
                 <strong>
                   {receipt.status === 'partial'
-                    ? 'Your feedback was received, but an attachment is missing'
-                    : 'We couldn’t confirm the result'}
+                    ? 'Votre retour a été reçu, mais une pièce jointe manque'
+                    : 'Nous n’avons pas pu confirmer le résultat'}
                 </strong>
                 <span>
                   {receipt.message ||
                     (receipt.status === 'partial'
                       ? receipt.canRetryAttachments
-                        ? 'You can retry the attachments or finish without them.'
-                        : 'You can finish without the missing attachments.'
-                      : 'Your feedback may have been received. Check its status before sending again.')}
+                        ? 'Vous pouvez réessayer les pièces jointes ou terminer sans elles.'
+                        : 'Vous pouvez terminer sans les pièces jointes manquantes.'
+                      : 'Votre retour a peut-être été reçu. Vérifiez son statut avant de le renvoyer.')}
                 </span>
                 {receipt.issueUrl && (
                   <a href={receipt.issueUrl} target="_blank" rel="noreferrer">
-                    View feedback
+                    Voir le retour
                   </a>
                 )}
                 {receipt.status === 'unknown' ? (
@@ -1001,7 +1007,7 @@ function FeedbackDraftDialog({
                     disabled={!!busy}
                     onClick={() => void checkStatus()}
                   >
-                    {busy === 'checking' ? 'Checking…' : 'Check submission status'}
+                    {busy === 'checking' ? 'Vérification…' : 'Vérifier l’état de l’envoi'}
                   </button>
                 ) : (
                   <>
@@ -1012,7 +1018,7 @@ function FeedbackDraftDialog({
                         disabled={!!busy}
                         onClick={() => void retryAttachments()}
                       >
-                        {busy === 'repairing' ? 'Retrying…' : 'Retry attachments'}
+                        {busy === 'repairing' ? 'Nouvel essai…' : 'Réessayer les pièces jointes'}
                       </button>
                     )}
                     <button
@@ -1021,7 +1027,7 @@ function FeedbackDraftDialog({
                       disabled={!!busy}
                       onClick={complete}
                     >
-                      Finish without attachments
+                      Terminer sans pièces jointes
                     </button>
                   </>
                 )}
@@ -1043,7 +1049,7 @@ function FeedbackDraftDialog({
                     disabled={(!!busy && busy !== 'checking') || discarding}
                     onClick={() => setConfirmDiscard(true)}
                   >
-                    Discard draft
+                    Supprimer le brouillon
                   </Button>
                 )}
               </div>
@@ -1057,7 +1063,7 @@ function FeedbackDraftDialog({
                 }
               >
                 <Send size={16} aria-hidden="true" />
-                {busy === 'sending' ? 'Sending…' : 'Send feedback'}
+                {busy === 'sending' ? 'Envoi…' : 'Envoyer le retour'}
               </Button>
             </footer>
           </form>
@@ -1066,7 +1072,7 @@ function FeedbackDraftDialog({
       {toast && (
         <div className="feedback-toast" role="status" aria-live="polite">
           <Check size={16} aria-hidden="true" />
-          <span>Thanks for your feedback!</span>
+          <span>Merci pour votre retour !</span>
           <button type="button" aria-label="Dismiss notification" onClick={() => setToast(false)}>
             <X size={16} aria-hidden="true" />
           </button>

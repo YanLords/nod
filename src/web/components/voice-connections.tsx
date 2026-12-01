@@ -122,7 +122,7 @@ export function VoiceConnections({
     <div className="voice-connections">
       {!models.data && models.loading && !available ? (
         <p className="field-hint" role="status">
-          Loading connection…
+          Chargement de la connexion…
         </p>
       ) : (
         (models.data || available) && (
@@ -130,10 +130,10 @@ export function VoiceConnections({
             {!connected && (
               <p className="field-hint">
                 {provider === 'elevenlabs'
-                  ? 'Connect your ElevenLabs account to use its voices.'
+                  ? 'Connectez votre compte ElevenLabs pour utiliser ses voix.'
                   : provider === 'openrouter'
-                    ? 'ElevenLabs and more, using your OpenRouter credits.'
-                    : 'Connect with an OpenAI API key. Separate from a ChatGPT plan.'}
+                    ? 'ElevenLabs et d’autres, avec vos crédits OpenRouter.'
+                    : 'Connectez-vous avec une clé API OpenAI. Distinct d’une offre ChatGPT.'}
               </p>
             )}
             {connected && keyProvider !== provider && (
@@ -193,12 +193,12 @@ export function VoiceConnections({
                     {flow.pending && !flow.signIn ? (
                       <>
                         <LoaderCircle size={14} className="voice-preview-loading" />
-                        Opening sign-in…
+                        Ouverture de la connexion…
                       </>
                     ) : connected ? (
-                      'Connect another account'
+                      'Connecter un autre compte'
                     ) : (
-                      'Sign in with OpenRouter'
+                      'Se connecter avec OpenRouter'
                     )}
                   </Button>
                 )}
@@ -213,7 +213,7 @@ export function VoiceConnections({
                     ? 'Use API key'
                     : connected
                       ? 'Add API key'
-                      : 'Connect'}
+                      : 'Connecter'}
                 </Button>
               </div>
             )}
@@ -224,7 +224,7 @@ export function VoiceConnections({
                     <span className="voice-connection-identity" data-analytics-private>
                       <span>
                         {connection.managed
-                          ? 'Set up on this device'
+                          ? 'Configurer sur cet appareil'
                           : connection.method === 'oauth'
                             ? connection.label
                             : connection.keyEnding
@@ -233,9 +233,9 @@ export function VoiceConnections({
                       </span>
                       <small>
                         {connection.status === 'reconnect'
-                          ? 'Reconnect to continue'
+                          ? 'Reconnectez-vous pour continuer'
                           : connection.status === 'loading'
-                            ? 'Loading connection…'
+                            ? 'Chargement de la connexion…'
                             : connection.id === selectedConnection?.id
                               ? 'Selected model connection'
                               : 'Connected'}
@@ -272,7 +272,7 @@ export function VoiceConnections({
                 {ambiguous && (
                   <p className="field-hint">
                     {provider === 'elevenlabs' ? (
-                      'Keep one ElevenLabs connection to use its voices.'
+                      'Gardez une connexion ElevenLabs pour utiliser ses voix.'
                     ) : (
                       <>
                         Choose a {modelProviderNames[provider]} model connection in{' '}
@@ -326,13 +326,13 @@ export function VoiceConnections({
                 <ModelKeyHelp provider={provider} />
                 {provider === 'elevenlabs' && (
                   <p className="field-hint">
-                    Allow Text to Speech, Speech to Text and Voices read. You can set a credit
-                    limit.
+                    Autorisez la lecture Synthèse vocale, Reconnaissance vocale et Voix. Vous pouvez
+                    définir une limite de crédit.
                   </p>
                 )}
                 <div className="voice-connect-actions">
                   <Button type="submit" size="sm" disabled={disabled || busy || !key.trim()}>
-                    {models.busy ? 'Connecting…' : 'Connect'}
+                    {models.busy ? 'Connecting…' : 'Connecter'}
                   </Button>
                   <Button
                     type="button"
@@ -352,7 +352,7 @@ export function VoiceConnections({
             )}
             {flow.signIn?.provider === provider && (
               <div className="voice-connect-form">
-                <p role="status">Finish signing in with OpenRouter, then return here.</p>
+                <p role="status">Terminez la connexion avec OpenRouter, puis revenez ici.</p>
                 <div className="voice-connect-actions">
                   <Button
                     type="button"
@@ -373,13 +373,14 @@ export function VoiceConnections({
                       void flow.cancel();
                     }}
                   >
-                    Cancel sign-in
+                    Annuler la connexion
                   </Button>
                 </div>
                 <details>
                   <summary>Having trouble?</summary>
                   <p className="field-hint">
-                    If the browser finishes on a page that won’t load, paste its full address.
+                    Si le navigateur termine sur une page qui ne se charge pas, collez son adresse
+                    complète.
                   </p>
                   <form
                     onSubmit={(event) => {
@@ -427,7 +428,7 @@ export function VoiceConnections({
                 void models.refresh();
               }}
             >
-              Try again
+              Réessayer
             </Button>
           )}
         </Notice>
@@ -441,7 +442,7 @@ export function VoiceConnections({
         <DialogContent aria-describedby={undefined}>
           <DialogTitle>Disconnect {modelProviderNames[provider]}?</DialogTitle>
           <p className="field-hint">
-            Voices and models using this connection will need another account.
+            Les voix et les modèles utilisant cette connexion nécessiteront un autre compte.
           </p>
           {models.error && <Notice>{models.error}</Notice>}
           <div className="dialog-actions">

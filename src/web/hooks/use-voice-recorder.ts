@@ -94,12 +94,12 @@ async function waveRecording(file: File, context: AudioContext) {
 function microphoneError(error: unknown) {
   if (error instanceof DOMException) {
     if (error.name === 'NotAllowedError' || error.name === 'SecurityError')
-      return 'Allow microphone access in your browser or system settings, then try again.';
-    if (error.name === 'NotFoundError') return 'Connect a microphone, then try again.';
+      return 'Autorisez l’accès au micro dans les réglages de votre navigateur ou du système, puis réessayez.';
+    if (error.name === 'NotFoundError') return 'Connectez un micro, puis réessayez.';
     if (error.name === 'NotReadableError')
-      return 'Your microphone is unavailable. Check that another app is not using it, then try again.';
+      return 'Votre micro est indisponible. Vérifiez qu’une autre application ne l’utilise pas, puis réessayez.';
   }
-  return 'The recording could not start. Check your microphone and try again.';
+  return 'L’enregistrement n’a pas pu démarrer. Vérifiez votre micro et réessayez.';
 }
 
 export function useVoiceRecorder(scope?: string, targetFormat?: 'wav', enabled = true) {
@@ -175,7 +175,7 @@ export function useVoiceRecorder(scope?: string, targetFormat?: 'wav', enabled =
       setMicrophoneFailure('');
     } catch {
       if (operation === discoveryGeneration.current && enumeration === enumerationVersion.current)
-        setMicrophoneFailure('Microphones could not be listed. Try again.');
+        setMicrophoneFailure('Les micros n’ont pas pu être listés. Réessayez.');
     }
   }
 
@@ -268,7 +268,7 @@ export function useVoiceRecorder(scope?: string, targetFormat?: 'wav', enabled =
     } catch {
       if (operation === generation.current) {
         setError(
-          'Your recording could not be prepared. Send to try again, or record a new message.',
+          'Votre enregistrement n’a pas pu être préparé. Envoyez pour réessayer, ou enregistrez un nouveau message.',
         );
         changePhase('preview');
       }
@@ -290,7 +290,7 @@ export function useVoiceRecorder(scope?: string, targetFormat?: 'wav', enabled =
       capture.recorder.stop();
       closeInput(capture);
     } catch {
-      fail('The recording could not be saved. Try recording it again.');
+      fail('L’enregistrement n’a pas pu être enregistré. Essayez de le refaire.');
     }
   }
 
@@ -321,7 +321,7 @@ export function useVoiceRecorder(scope?: string, targetFormat?: 'wav', enabled =
     if (!currentEnabled.current) return;
     if (phaseRef.current !== 'idle' && phaseRef.current !== 'preview') return;
     if (!supported) {
-      setError('This browser cannot record audio. Try another browser.');
+      setError('Ce navigateur ne peut pas enregistrer de son. Essayez un autre navigateur.');
       return;
     }
     const operation = ++generation.current;
@@ -383,14 +383,14 @@ export function useVoiceRecorder(scope?: string, targetFormat?: 'wav', enabled =
         if (active.current !== capture || !event.data.size) return;
         capture.bytes += event.data.size;
         if (capture.bytes > byteLimit) {
-          fail('The recording is too large. Try a shorter message.');
+          fail('L’enregistrement est trop volumineux. Essayez un message plus court.');
           return;
         }
         capture.chunks.push(event.data);
       };
       recorder.onerror = () => {
         if (active.current === capture)
-          fail('Recording stopped unexpectedly. Try recording it again.');
+          fail('L’enregistrement s’est arrêté de façon inattendue. Essayez de le refaire.');
       };
       recorder.onstop = async () => {
         if (active.current !== capture || operation !== generation.current) return;
@@ -401,7 +401,7 @@ export function useVoiceRecorder(scope?: string, targetFormat?: 'wav', enabled =
         closeInput(capture);
         active.current = null;
         if (!capture.bytes) {
-          fail('No audio was recorded. Check your microphone and try again.');
+          fail('Aucun son n’a été enregistré. Vérifiez votre micro et réessayez.');
           return;
         }
         const type = recorder.mimeType || capture.chunks[0]?.type || mimeType || 'audio/webm';

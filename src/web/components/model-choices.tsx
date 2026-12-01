@@ -61,7 +61,10 @@ function laneTarget(
 ): ModelTarget {
   const value = data.routes?.[lane] ?? null;
   return {
-    title: lane === 'schedule' ? 'Model for schedules' : 'Model for work Nod starts on its own',
+    title:
+      lane === 'schedule'
+        ? 'Modèle pour les planifications'
+        : 'Modèle pour les tâches lancées par Nod',
     value: value === 'light' ? value : kept(data, value),
     defaults: [
       { value: null, label: 'The same model', model: data.selection },
@@ -193,10 +196,10 @@ export function ModelSentences() {
           target={laneTarget(data, kind, usage.data?.lanes[kind])}
           label={
             light
-              ? 'the light model'
+              ? 'le modèle léger'
               : own
                 ? (modelOf(data, own)?.name ?? unavailableLabel)
-                : 'the same model'
+                : 'le même modèle'
           }
         />
         {light ? `, ${light.name}` : ''}
@@ -256,7 +259,7 @@ export function ModelSentences() {
                       label={`${modelOf(data, choice)?.name ?? unavailableLabel}${
                         choice.connectionId === data.selection?.connectionId &&
                         choice.modelId === data.selection?.modelId
-                          ? ' (already your chat model)'
+                          ? ' (déjà votre modèle de discussion)'
                           : ''
                       }`}
                     />

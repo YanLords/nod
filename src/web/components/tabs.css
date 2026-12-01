@@ -13,7 +13,7 @@
   min-height: var(--control-height);
   padding: 8px 16px;
   border: 0;
-  border-radius: var(--radius-full);
+  border-radius: var(--radius);
   background: transparent;
   color: var(--muted-foreground);
   font: inherit;
@@ -42,7 +42,7 @@
 .tabs-count {
   min-width: 20px;
   padding: 0 4px;
-  border-radius: var(--radius-full);
+  border-radius: var(--radius);
   background: var(--control);
   color: var(--muted-foreground);
   font-size: 10px;

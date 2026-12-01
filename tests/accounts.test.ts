@@ -7017,7 +7017,7 @@ test('unread chat boundary crosses the badge cap and keeps equal-time visual rep
       async () => ({ messages: initial, hasMore: true }),
       new AbortController().signal,
     ),
-    /did not advance/,
+    /n’a pas avancé/,
   );
   const controller = new AbortController();
   await assert.rejects(

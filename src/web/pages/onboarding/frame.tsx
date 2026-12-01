@@ -5,13 +5,13 @@ import { NodGlyph } from '../../components/motion';
 import { Button } from '../../components/ui';
 
 const stepNames: Record<OnboardingStep, string> = {
-  welcome: 'Welcome to Nod',
-  about: 'About you',
-  email: 'Connect your email',
-  brain: 'Connect an AI provider',
+  welcome: 'Bienvenue dans Nod',
+  about: 'Vous',
+  email: 'Connecter votre e-mail',
+  brain: 'Connecter un fournisseur d’IA',
   notifications: 'Notifications',
-  privacy: 'Help improve Nod',
-  join: 'Stay up to date',
+  privacy: 'Aider à améliorer Nod',
+  join: 'Rester informé',
 };
 
 export function OnboardingFrame({
@@ -60,7 +60,7 @@ export function OnboardingFrame({
                 size="sm"
                 className="ob-feedback"
                 onClick={onFeedback}
-                aria-label="Report bug"
+                aria-label="Signaler un bug"
               >
                 <Bug size={16} aria-hidden="true" />
                 <span className="ob-header-label">Report bug</span>

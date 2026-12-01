@@ -58,7 +58,7 @@ export function DeletePlan({ id, title }: { id: string; title: string }) {
     setRetryable(canRetry);
     setError(
       canRetry
-        ? 'The deletion may still finish. The schedule is still present. Check again or try deleting it again.'
+        ? 'La suppression peut encore aboutir. La planification existe toujours. Vérifiez à nouveau ou réessayez de la supprimer.'
         : 'The deletion may still finish. Check schedule status before trying again.',
     );
   }
@@ -125,8 +125,8 @@ export function DeletePlan({ id, title }: { id: string; title: string }) {
         <Button
           variant="ghost"
           size="icon"
-          aria-label={`Delete schedule ${title}`}
-          title="Delete"
+          aria-label={`Supprimer la planification ${title}`}
+          title="Supprimer"
           onClick={() => !uncertain && setError('')}
         >
           <Trash2 size={16} aria-hidden="true" />
@@ -139,30 +139,32 @@ export function DeletePlan({ id, title }: { id: string; title: string }) {
           document.querySelector<HTMLButtonElement>('[data-keep-plan]')?.focus();
         }}
       >
-        <DialogTitle>Delete schedule?</DialogTitle>
+        <DialogTitle>Supprimer la planification ?</DialogTitle>
         <DialogDescription>
           {title}
-          <span>Future runs will stop. Past activity stays in Usage.</span>
+          <span>
+            Les exécutions futures s’arrêteront. L’activité passée reste dans Utilisation.
+          </span>
         </DialogDescription>
         {error && <Notice kind={uncertain ? 'info' : 'error'}>{error}</Notice>}
         <div className="delete-plan-actions">
           <Button variant="ghost" data-keep-plan disabled={busy} onClick={close}>
-            {uncertain ? 'Close' : 'Keep schedule'}
+            {uncertain ? 'Fermer' : 'Garder la planification'}
           </Button>
           {uncertain && (
             <>
               <Button variant="outline" disabled={busy} onClick={() => void check()}>
-                Check status
+                Vérifier l’état
               </Button>
               {retryable && (
                 <Button variant="destructive" disabled={busy} onClick={retry}>
-                  Try deleting again
+                  Réessayer la suppression
                 </Button>
               )}
             </>
           )}
           <Button variant="destructive" disabled={busy || uncertain} onClick={() => void remove()}>
-            {busy ? 'Deleting…' : 'Delete schedule'}
+            {busy ? 'Suppression…' : 'Supprimer la planification'}
           </Button>
         </div>
       </DialogContent>

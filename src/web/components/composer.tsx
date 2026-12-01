@@ -183,7 +183,7 @@ export const Composer = forwardRef<ComposerHandle, ComposerProps>(function Compo
     submit: () => {},
     upload: (_files: File[], _method: 'paste') => {},
   });
-  const placeholder = busy ? 'Send another message to Nod…' : 'Message Nod…';
+  const placeholder = busy ? 'Envoyez un autre message à Nod…' : 'Écrire à Nod…';
   const currentPlaceholder = useRef(placeholder);
   currentPlaceholder.current = placeholder;
   const extensions = useMemo(
@@ -203,7 +203,7 @@ export const Composer = forwardRef<ComposerHandle, ComposerProps>(function Compo
     editorProps: {
       attributes: {
         role: 'textbox',
-        'aria-label': 'Message Nod',
+        'aria-label': 'Écrire à Nod',
         'aria-multiline': 'true',
         'aria-describedby': 'composer-keyboard-hint',
         class: 'composer-editor message-text',
@@ -437,7 +437,7 @@ export const Composer = forwardRef<ComposerHandle, ComposerProps>(function Compo
             const artifact = available.get(value.artifact!.id);
             return artifact
               ? { ...value, artifact, state: 'ready', error: undefined }
-              : { ...value, state: 'failed', error: 'An attachment is unavailable.' };
+              : { ...value, state: 'failed', error: 'Une pièce jointe est indisponible.' };
           }),
         );
     } catch (cause) {
@@ -475,7 +475,7 @@ export const Composer = forwardRef<ComposerHandle, ComposerProps>(function Compo
         );
         try {
           const body = new FormData();
-          if (!item.file) throw new Error('Choose this file again.');
+          if (!item.file) throw new Error('Choisissez à nouveau ce fichier.');
           body.append('file', item.file);
           const artifact = await api<Artifact>('/api/uploads', {
             method: 'POST',
@@ -875,30 +875,30 @@ export const Composer = forwardRef<ComposerHandle, ComposerProps>(function Compo
       ? undefined
       : Math.max(0, Math.min(100, Math.round(speech.localInput.progress)));
   const microphoneLabel = !recorder.supported
-    ? 'This browser cannot record audio'
+    ? 'Ce navigateur ne peut pas enregistrer de l’audio'
     : audioFailure
-      ? 'Audio needs attention'
+      ? 'L’audio demande une vérification'
       : recorder.phase === 'recording'
-        ? 'Stop and preview recording'
+        ? 'Arrêter et écouter l’enregistrement'
         : recorder.phase === 'preview'
-          ? 'Record again'
+          ? 'Enregistrer à nouveau'
           : recorder.phase === 'requesting'
-            ? 'Waiting for microphone'
+            ? 'En attente du micro'
             : recorder.phase === 'finishing'
-              ? 'Preparing recording'
-              : 'Record an audio message';
+              ? 'Préparation de l’enregistrement'
+              : 'Enregistrer un message vocal';
   const microphoneTitle =
     audioFailure ||
     (hasRecording
       ? microphoneLabel
       : canRecord && !hasRecording
-        ? 'Press and hold to record\nRight-click for microphone settings'
+        ? 'Maintenez pour enregistrer\nClic droit pour les réglages du micro'
         : `${microphoneLabel}\nRight-click for microphone settings`);
   const sendLabel = sendingAudio
-    ? 'Sending audio'
+    ? 'Envoi de l’audio'
     : hasRecording
-      ? 'Send audio message'
-      : 'Send message';
+      ? 'Envoyer le message vocal'
+      : 'Envoyer le message';
   const sendDisabled =
     !ready ||
     Boolean(lengthError) ||
@@ -927,15 +927,15 @@ export const Composer = forwardRef<ComposerHandle, ComposerProps>(function Compo
             <span role="status">Checking reply availability…</span>
           ) : retryReplyPreview ? (
             <>
-              <span role="status">Couldn’t check this reply.</span>
+              <span role="status">Impossible de vérifier cette réponse.</span>
               <Button
                 type="button"
                 variant="ghost"
                 size="sm"
                 onClick={retryReplyPreview}
-                aria-label="Retry reply availability"
+                aria-label="Réessayer la disponibilité de la réponse"
               >
-                Try again
+                Réessayer
               </Button>
             </>
           ) : (
@@ -946,8 +946,8 @@ export const Composer = forwardRef<ComposerHandle, ComposerProps>(function Compo
             variant="ghost"
             size="icon"
             onClick={clearReply}
-            aria-label="Cancel reply"
-            title="Cancel reply"
+            aria-label="Annuler la réponse"
+            title="Annuler la réponse"
           >
             <X size={16} />
           </Button>
@@ -1006,22 +1006,22 @@ export const Composer = forwardRef<ComposerHandle, ComposerProps>(function Compo
         {attachments.length > 0 && (
           <div
             className="pending-attachments composer-attachments"
-            aria-label="Message attachments"
+            aria-label="Pièces jointes du message"
           >
             {attachments.map((item) => {
               const preview = images.some((image) => image.id === item.id);
               const uploading = item.state === 'uploading' || item.state === 'queued';
               const status =
                 item.state === 'checking'
-                  ? 'Checking…'
+                  ? 'Vérification…'
                   : item.state === 'uploading'
-                    ? 'Uploading…'
+                    ? 'Envoi…'
                     : item.state === 'queued'
-                      ? 'Waiting…'
+                      ? 'En attente…'
                       : item.state === 'failed'
                         ? item.artifact
-                          ? 'Check failed'
-                          : 'Upload failed'
+                          ? 'Échec de la vérification'
+                          : 'Échec de l’envoi'
                         : item.size < 1024
                           ? `${item.size} B`
                           : fileSize(item.size);
@@ -1087,7 +1087,7 @@ export const Composer = forwardRef<ComposerHandle, ComposerProps>(function Compo
                     <span
                       className={`composer-file-progress${item.state === 'queued' ? ' is-queued' : ''}`}
                       role="progressbar"
-                      aria-label={`${item.state === 'queued' ? 'Waiting to upload' : 'Uploading'} ${item.name}`}
+                      aria-label={`${item.state === 'queued' ? 'En attente d’envoi' : 'Envoi en cours'} ${item.name}`}
                     >
                       <span />
                     </span>
@@ -1102,7 +1102,7 @@ export const Composer = forwardRef<ComposerHandle, ComposerProps>(function Compo
         <span className="sr-only" id="composer-keyboard-hint">
           {touch
             ? `Return for a new line or list item. Use the send button${mac ? ', or Command plus Return,' : ''} to send.`
-            : 'Enter to send. Shift or Alt plus Enter for a new line or list item.'}
+            : 'Entrée pour envoyer. Maj ou Alt + Entrée pour un saut de ligne ou un élément de liste.'}
         </span>
         <div className="composer-tools">
           <div className="composer-left">
@@ -1126,7 +1126,7 @@ export const Composer = forwardRef<ComposerHandle, ComposerProps>(function Compo
               tabIndex={-1}
               multiple
               className="sr-only"
-              aria-label="Choose files"
+              aria-label="Choisir des fichiers"
               onChange={(event) => void upload(Array.from(event.target.files ?? []), 'picker')}
             />
           </div>
@@ -1136,8 +1136,8 @@ export const Composer = forwardRef<ComposerHandle, ComposerProps>(function Compo
                 type="button"
                 variant="ghost"
                 size="icon"
-                aria-label="Attach files"
-                title="Attach files or paste an image"
+                aria-label="Joindre des fichiers"
+                title="Joindre des fichiers ou coller une image"
                 shortcut={shortcutLabel('u', mac)}
                 aria-keyshortcuts={mac ? 'Meta+U' : 'Control+U'}
                 onClick={() => fileInput.current?.click()}
@@ -1236,8 +1236,8 @@ export const Composer = forwardRef<ComposerHandle, ComposerProps>(function Compo
                   variant="ghost"
                   size="icon"
                   className="stop-button"
-                  aria-label="Stop all work"
-                  title="Stop all work"
+                  aria-label="Arrêter tout le travail"
+                  title="Arrêter tout le travail"
                   disabled={stopping}
                   onClick={onStop}
                 >

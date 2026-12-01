@@ -173,7 +173,7 @@
   gap: 8px;
   max-width: 100%;
   padding-block: 2px;
-  border-radius: var(--control-radius);
+  border-radius: var(--radius);
   vertical-align: top;
 }
 
@@ -242,7 +242,7 @@
   display: inline-flex;
   margin-right: 8px;
   padding: 2px;
-  border-radius: var(--radius-full);
+  border-radius: var(--radius);
   background: var(--control);
 }
 
@@ -253,7 +253,7 @@
   height: 28px;
   padding: 0;
   border: 0;
-  border-radius: var(--radius-full);
+  border-radius: var(--radius);
   background: transparent;
   color: var(--muted-foreground);
   font: inherit;
@@ -332,9 +332,7 @@
   max-height: 100%;
   border-radius: 4px;
   object-fit: contain;
-  box-shadow:
-    0 1px 2px var(--shadow-color),
-    0 8px 24px var(--shadow-color);
+  box-shadow: none;
 }
 
 .artifact-stage.is-zoomable img {
@@ -551,7 +549,7 @@
 
 .artifact-prose :not(pre) > code {
   padding: 2px 6px;
-  border-radius: 6px;
+  border-radius: var(--radius);
   background: var(--surface-subtle);
   font-size: 0.875em;
 }
@@ -567,7 +565,7 @@
   margin: 16px 0;
   padding: 12px 0;
   border: 1px solid var(--border);
-  border-radius: var(--control-radius);
+  border-radius: var(--radius);
   background: var(--surface-subtle);
 }
 
@@ -579,7 +577,7 @@
   margin: 16px 0;
   overflow-x: auto;
   border: 1px solid var(--border);
-  border-radius: var(--control-radius);
+  border-radius: var(--radius);
 }
 
 .artifact-prose table {
@@ -761,7 +759,7 @@
   position: relative;
   width: 100%;
   overflow: hidden;
-  border-radius: 6px;
+  border-radius: var(--radius);
   container-type: inline-size;
   box-shadow:
     0 0 0 1px var(--border),
@@ -848,7 +846,7 @@
   gap: 2px;
   padding: 4px;
   border: 1px solid var(--border);
-  border-radius: var(--radius-full);
+  border-radius: var(--radius);
   background: var(--surface-overlay);
   box-shadow: var(--shadow-menu);
   transform: translateX(-50%);

@@ -86,7 +86,7 @@ export function PreviewUnavailable({
 
 export function PreviewLoading() {
   return (
-    <div className="artifact-loading" role="status" aria-label="Loading preview">
+    <div className="artifact-loading" role="status" aria-label="Chargement de l’aperçu">
       {[72, 88, 64, 80, 46].map((width) => (
         <Skeleton key={width} style={{ width: `${width}%` }} />
       ))}
@@ -271,7 +271,7 @@ function SheetView({ sheets, onDetail }: { sheets: Sheet[]; onDetail(detail: str
           aria-labelledby={multiple ? `${tabsId}-${selected}` : undefined}
           tabIndex={multiple ? 0 : undefined}
         >
-          <span role="status">This sheet is empty.</span>
+          <span role="status">Cette feuille est vide.</span>
         </div>
       )}
       {multiple && (
@@ -617,9 +617,9 @@ export default function AttachmentData({
         item={item}
         message={
           left
-            ? 'This page tried to open a website'
+            ? 'Cette page a tenté d’ouvrir un site web'
             : item.size > limits[kind]
-              ? 'This file is too large to preview'
+              ? 'Ce fichier est trop volumineux pour être prévisualisé'
               : undefined
         }
       />
@@ -642,14 +642,14 @@ export default function AttachmentData({
     return content.entries.length ? (
       <ArchiveView entries={content.entries} />
     ) : (
-      <PreviewUnavailable item={item} message="This archive is empty" />
+      <PreviewUnavailable item={item} message="Cette archive est vide" />
     );
   if (source === null) return <PreviewLoading />;
   if (!source.trim())
     return (
       <div className="artifact-empty" role="status">
         <FileText size={32} aria-hidden="true" />
-        This file is empty.
+        Ce fichier est vide.
       </div>
     );
   if (kind === 'n8n-workflow' && mode === 'preview')

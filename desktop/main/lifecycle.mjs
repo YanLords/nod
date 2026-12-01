@@ -42,7 +42,7 @@ export function createDesktopLifecycle({
   const controllers = new Set();
 
   function checkOpen(signal) {
-    if (closed || signal?.aborted) throw new Error('Nod is closing.');
+    if (closed || signal?.aborted) throw new Error('Nod se ferme.');
   }
 
   function controlled() {
@@ -53,7 +53,7 @@ export function createDesktopLifecycle({
 
   function aborted(signal) {
     return new Promise((_, reject) =>
-      signal.addEventListener('abort', () => reject(new Error('Nod is closing.')), { once: true }),
+      signal.addEventListener('abort', () => reject(new Error('Nod se ferme.')), { once: true }),
     );
   }
 
@@ -120,7 +120,7 @@ export function createDesktopLifecycle({
       .then(async () => {
         const value = await storage(controller.signal);
         checkOpen(controller.signal);
-        report({ message: 'Setting up Nod on this computer…' });
+        report({ message: 'Configuration de Nod sur cet ordinateur…' });
         const prepared = await prepareRuntime({
           signal: controller.signal,
           database: value,
@@ -135,7 +135,7 @@ export function createDesktopLifecycle({
         });
         runtime = prepared;
         checkOpen(controller.signal);
-        report({ phase: 'ready', stage: 'ready', message: 'Your private computer is ready.' });
+        report({ phase: 'ready', stage: 'ready', message: 'Votre ordinateur privé est prêt.' });
         onRuntime?.({ environment: prepared.environment });
         return prepared;
       })
@@ -163,7 +163,7 @@ export function createDesktopLifecycle({
         if (value.pendingMove) {
           const waiting = new Promise((resolve) => movedWaiters.push(resolve));
           await Promise.race([waiting, computer(options), aborted(controller.signal)]);
-          if (value.pendingMove) throw failure ?? new Error('Nod could not move your saved data.');
+          if (value.pendingMove) throw failure ?? new Error('Nod n’a pas pu déplacer vos données enregistrées.');
         }
         await Promise.race([chosen, aborted(controller.signal)]);
         checkOpen(controller.signal);
@@ -192,12 +192,12 @@ export function createDesktopLifecycle({
   function install(installer, { warmup: prepare = true } = {}) {
     checkOpen();
     if (warming || installing || runtime)
-      throw new Error('Wait for Nod to finish its current setup step.');
+      throw new Error('Attendez que Nod termine l’étape de configuration en cours.');
     const controller = controlled();
     installing = Promise.resolve()
       .then(async () => {
         checkOpen(controller.signal);
-        report({ message: 'Setting up Nod on this computer…' });
+        report({ message: 'Configuration de Nod sur cet ordinateur…' });
         await installer({ signal: controller.signal, onStatus: report });
         checkOpen(controller.signal);
         failure = undefined;

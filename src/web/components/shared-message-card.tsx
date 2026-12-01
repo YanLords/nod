@@ -75,7 +75,7 @@ export function SharedMessageCard({
             <button type="button" className="shared-location-preview" onClick={() => setMap(true)}>
               <MapPin size={32} aria-hidden="true" />
               <span>View map</span>
-              <small>Load from OpenStreetMap</small>
+              <small>Charger depuis OpenStreetMap</small>
             </button>
           )}
           <div className="shared-location-details">
@@ -115,7 +115,7 @@ export function SharedMessageCard({
           </div>
         ))
       ) : (
-        <p role="status">{failed ? 'Preview unavailable' : 'Loading…'}</p>
+        <p role="status">{failed ? 'Aperçu indisponible' : 'Chargement…'}</p>
       )}
       {content && 'contacts' in content && content.contacts.length > 3 && (
         <p>{content.contacts.length - 3} more contacts in the file</p>
@@ -123,7 +123,7 @@ export function SharedMessageCard({
       <Button variant="ghost" size="sm" className="shared-message-download" asChild>
         <a href={item.url} download={item.name}>
           <Download size={14} aria-hidden="true" />
-          {locationFile ? 'Location file' : 'Save contact'}
+          {locationFile ? 'Fichier de position' : 'Enregistrer le contact'}
         </a>
       </Button>
     </div>

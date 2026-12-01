@@ -35,10 +35,10 @@ const EmojiCatalog = lazy(async () => {
           searchPlaceholder="Search emoji"
           previewConfig={{ showPreview: false }}
           categories={[
-            { category: Categories.SMILEYS_PEOPLE, name: 'Smileys and people' },
-            { category: Categories.ANIMALS_NATURE, name: 'Animals and nature' },
-            { category: Categories.FOOD_DRINK, name: 'Food and drink' },
-            { category: Categories.TRAVEL_PLACES, name: 'Travel and places' },
+            { category: Categories.SMILEYS_PEOPLE, name: 'Émoticônes et personnes' },
+            { category: Categories.ANIMALS_NATURE, name: 'Animaux et nature' },
+            { category: Categories.FOOD_DRINK, name: 'Nourriture et boissons' },
+            { category: Categories.TRAVEL_PLACES, name: 'Voyages et lieux' },
             { category: Categories.ACTIVITIES, name: 'Activities' },
             { category: Categories.OBJECTS, name: 'Objects' },
             { category: Categories.SYMBOLS, name: 'Symbols' },
@@ -76,7 +76,7 @@ export default function ReactionPicker({
   }, [expanded]);
   if (expanded)
     return (
-      <Suspense fallback={<Loading label="Loading emoji…" />}>
+      <Suspense fallback={<Loading label="Chargement des émojis…" />}>
         <EmojiCatalog onSelect={onSelect} />
       </Suspense>
     );

@@ -154,7 +154,7 @@ export function PdfPage({
     >
       {loading && visible && (
         <span className="attachment-pdf-loading" role="status">
-          Loading page…
+          Chargement de la page…
         </span>
       )}
       <canvas
@@ -251,7 +251,7 @@ export default function PdfPreview({
           <FileText size={32} aria-hidden="true" />
           <span>PDF preview unavailable</span>
           <Button variant="outline" size="sm" onClick={() => setAttempt((value) => value + 1)}>
-            Try again
+            Réessayer
           </Button>
         </div>
       ) : document ? (

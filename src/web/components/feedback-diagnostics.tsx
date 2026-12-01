@@ -42,7 +42,7 @@ function Status({ value }: { value: unknown }) {
   const status = typeof value === 'string' || typeof value === 'number' ? String(value) : 'unknown';
   return (
     <span className="feedback-diagnostics-status" data-status={status}>
-      {status === 'succeeded' ? 'Completed' : label(status, 'Unknown')}
+      {status === 'succeeded' ? 'Terminé' : label(status, 'Inconnu')}
     </span>
   );
 }
@@ -284,7 +284,7 @@ export function FeedbackDiagnostics({
             disabled={loading || frozen}
             onClick={onRefresh}
           >
-            Try again
+            Réessayer
           </Button>
           <Button
             type="button"
@@ -293,7 +293,7 @@ export function FeedbackDiagnostics({
             disabled={frozen}
             onClick={onToggleIncluded}
           >
-            Continue without report
+            Continuer sans rapport
           </Button>
         </div>
       )}
@@ -314,8 +314,8 @@ export function FeedbackDiagnostics({
               {(unavailable || coverage?.redaction === 'unavailable') && (
                 <p className="feedback-diagnostics-snapshot">
                   {coverage?.redaction === 'unavailable'
-                    ? 'Message content and logs were omitted because redaction was unavailable.'
-                    : 'Some diagnostics are unavailable.'}
+                    ? 'Le contenu des messages et les journaux ont été omis, car l’anonymisation n’était pas disponible.'
+                    : 'Certains diagnostics sont indisponibles.'}
                 </p>
               )}
               <div
@@ -348,7 +348,7 @@ export function FeedbackDiagnostics({
                     ))}
                     {!messages.length && (
                       <p className="feedback-diagnostics-empty">
-                        No message content in this report.
+                        Aucun contenu de message dans ce rapport.
                       </p>
                     )}
                   </div>
@@ -371,7 +371,7 @@ export function FeedbackDiagnostics({
                     )}
                     {!!logs.length && (
                       <section>
-                        <h3>Tools and logs</h3>
+                        <h3>Outils et journaux</h3>
                         {logs.map((entry, index) => {
                           const details = record(entry.data) ?? entry;
                           return (
@@ -441,7 +441,7 @@ export function FeedbackDiagnostics({
                     )}
                     {!turns.length && !logs.length && !execution.length && !activity.length && (
                       <p className="feedback-diagnostics-empty">
-                        No recent activity in this report.
+                        Aucune activité récente dans ce rapport.
                       </p>
                     )}
                   </div>
@@ -480,17 +480,18 @@ export function FeedbackDiagnostics({
                   variant="ghost"
                   size="sm"
                   className="feedback-diagnostics-download"
-                  aria-label="Download report"
-                  title="Download report"
+                  aria-label="Télécharger le rapport"
+                  title="Télécharger le rapport"
                   onClick={download}
                 >
-                  <Download size={16} /> <span>Download</span>
+                  <Download size={16} /> <span>Télécharger</span>
                 </Button>
               </div>
             </>
           ) : (
             <p className="feedback-diagnostics-snapshot" role="alert">
-              This report cannot be shared safely. Refresh it or continue without a report.
+              Ce rapport ne peut pas être partagé en toute sécurité. Actualisez-le ou continuez sans
+              rapport.
             </p>
           )}
         </div>

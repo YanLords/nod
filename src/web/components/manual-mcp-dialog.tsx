@@ -73,8 +73,10 @@ export function ManualMcpDialog({
             <Link2 size={24} aria-hidden="true" />
           </span>
           <div>
-            <DialogTitle>Connect an MCP server</DialogTitle>
-            <DialogDescription>Add a server to use its tools in Nod.</DialogDescription>
+            <DialogTitle>Connecter un serveur MCP</DialogTitle>
+            <DialogDescription>
+              Ajoutez un serveur pour utiliser ses outils dans Nod.
+            </DialogDescription>
           </div>
         </div>
         <form onSubmit={(event) => void submit(event)} autoComplete="off">
@@ -105,7 +107,7 @@ export function ManualMcpDialog({
               onChange={(event) => setAuth(event.target.value)}
               disabled={saving}
             >
-              <option value="oauth">Sign in through your browser</option>
+              <option value="oauth">Se connecter via votre navigateur</option>
               <option value="bearer">Access token</option>
               <option value="x-api-key">API key</option>
             </select>
@@ -122,7 +124,7 @@ export function ManualMcpDialog({
           )}
           {error && <Notice>{error}</Notice>}
           <Button type="submit" disabled={saving}>
-            {saving ? 'Checking server…' : 'Continue'}
+            {saving ? 'Vérification du serveur…' : 'Continuer'}
           </Button>
         </form>
       </DialogContent>

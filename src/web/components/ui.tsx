@@ -175,7 +175,7 @@ export function SearchField({
   className,
   inputRef,
   onClear,
-  clearLabel = 'Clear search',
+  clearLabel = 'Effacer la recherche',
   ...props
 }: React.InputHTMLAttributes<HTMLInputElement> & {
   inputRef?: React.Ref<HTMLInputElement>;
@@ -254,7 +254,7 @@ export function Notice({
   );
 }
 
-export function Loading({ label = 'Loading…' }: { label?: string }) {
+export function Loading({ label = 'Chargement…' }: { label?: string }) {
   const element = React.useRef<HTMLDivElement>(null);
   React.useLayoutEffect(() => {
     const page = element.current?.closest<HTMLElement>('.secondary-page');

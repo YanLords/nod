@@ -42,7 +42,7 @@ function database() {
     const fail = () => {
       settled = true;
       clearTimeout(timer);
-      reject(new Error('Draft storage is unavailable.'));
+      reject(new Error('Le stockage des brouillons n’est pas disponible.'));
     };
     const timer = setTimeout(fail, 5000);
     request.onupgradeneeded = () => request.result.createObjectStore('drafts');
@@ -67,7 +67,7 @@ async function transaction(
   operation: (store: IDBObjectStore) => IDBRequest,
   consume: (value: unknown, store: IDBObjectStore) => unknown = (value) => value,
 ) {
-  if (!ownerId) throw new Error('A draft owner is required.');
+  if (!ownerId) throw new Error('Un propriétaire de brouillon est requis.');
   const db = await database();
   return new Promise<unknown>((resolve, reject) => {
     let tx: IDBTransaction;
@@ -85,7 +85,7 @@ async function transaction(
     };
     tx.onabort = tx.onerror = () => {
       finish();
-      reject(new Error('Draft storage is unavailable.'));
+      reject(new Error('Le stockage des brouillons n’est pas disponible.'));
     };
     try {
       const store = tx.objectStore('drafts');
@@ -142,7 +142,7 @@ function restoredFile(value: unknown) {
 function decode(value: unknown, ownerId: string): FeedbackDraft | null {
   if (value === undefined) return null;
   const fail = () => {
-    throw new Error('The saved draft could not be restored.');
+    throw new Error('Le brouillon enregistré n’a pas pu être restauré.');
   };
   if (!value || typeof value !== 'object') return fail();
   const saved = value as Record<string, unknown>;

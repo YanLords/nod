@@ -36,15 +36,15 @@ export function DesktopUpdateToast() {
   if (!status || (!failure && (!version || version === status.dismissedVersion))) return null;
   const title = failure
     ? {
-        checking: 'Nod could not check for updates',
-        preparing: 'Nod could not prepare the update',
-        downloading: 'Nod could not download the update',
-        restart: 'Nod could not restart to update',
+        checking: 'Nod n’a pas pu rechercher les mises à jour',
+        preparing: 'Nod n’a pas pu préparer la mise à jour',
+        downloading: 'Nod n’a pas pu télécharger la mise à jour',
+        restart: 'Nod n’a pas pu redémarrer pour la mise à jour',
       }[failure.phase]
-    : `Nod ${version} is ready`;
+    : `Nod ${version} est prêt`;
 
   return (
-    <aside className="desktop-update-toast" role="status" aria-label="Nod update">
+    <aside className="desktop-update-toast" role="status" aria-label="Mise à jour de Nod">
       <span className="desktop-update-toast-icon" aria-hidden="true">
         <ArrowUp size={14} />
       </span>
@@ -53,7 +53,7 @@ export function DesktopUpdateToast() {
         {failure ? (
           <>
             <p role="alert">{failure.message}</p>
-            <p>You can keep using Nod.</p>
+            <p>Vous pouvez continuer à utiliser Nod.</p>
           </>
         ) : (
           <p>
@@ -82,12 +82,12 @@ export function DesktopUpdateToast() {
             }}
           >
             {restarting
-              ? 'Please wait…'
+              ? 'Patientez…'
               : failure
                 ? failure.phase === 'restart'
-                  ? 'Retry restart'
-                  : 'Try again'
-                : 'Restart to update'}
+                  ? 'Réessayer le redémarrage'
+                  : 'Réessayer'
+                : 'Redémarrer pour mettre à jour'}
           </Button>
           {failure && (
             <Button asChild variant="outline" size="sm">
@@ -102,7 +102,7 @@ export function DesktopUpdateToast() {
                   );
                 }}
               >
-                Download Nod
+                Télécharger Nod
               </a>
             </Button>
           )}
@@ -118,7 +118,7 @@ export function DesktopUpdateToast() {
               );
             }}
           >
-            {failure ? 'Dismiss' : 'Later'}
+            {failure ? 'Ignorer' : 'Plus tard'}
           </Button>
         </div>
       </div>

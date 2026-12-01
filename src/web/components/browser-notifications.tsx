@@ -121,14 +121,14 @@ export function BrowserNotificationSettings({ ownerId }: { ownerId: string }) {
       </div>
       <p className="field-hint">
         {!choice.available
-          ? 'Notifications need a supported browser and a secure connection.'
+          ? 'Les notifications nécessitent un navigateur compatible et une connexion sécurisée.'
           : choice.permission === 'denied'
-            ? 'Blocked by your browser. Allow notifications for this site in your browser settings.'
+            ? 'Bloqué par votre navigateur. Autorisez les notifications pour ce site dans ses réglages.'
             : choice.permission === 'default'
-              ? 'Allow notifications for new replies.'
+              ? 'Autorisez les notifications pour les nouvelles réponses.'
               : choice.enabled
-                ? 'New replies appear while you’re away. Keep this tab open.'
-                : 'Get notified about new replies. Keep this tab open.'}
+                ? 'Les nouvelles réponses apparaissent pendant votre absence. Gardez cet onglet ouvert.'
+                : 'Soyez averti des nouvelles réponses. Gardez cet onglet ouvert.'}
       </p>
       {choice.enabled && (
         <div className="account-settings-actions">
@@ -138,7 +138,7 @@ export function BrowserNotificationSettings({ ownerId }: { ownerId: string }) {
             disabled={choice.busy}
             onClick={() => void choice.change(true)}
           >
-            Send test notification
+            Envoyer une notification de test
           </Button>
         </div>
       )}

@@ -96,7 +96,11 @@ function Player({ item, selected = false, onDuration }: AudioPlayerProps) {
     setCurrent(element.currentTime);
   };
   const progress = duration ? Math.min(1, current / duration) : 0;
-  const playLabel = failed ? 'Retry audio' : playing ? 'Pause audio' : 'Play audio';
+  const playLabel = failed
+    ? 'Réessayer l’audio'
+    : playing
+      ? 'Mettre l’audio en pause'
+      : 'Lire l’audio';
   const bars = peaks ? (
     peaks.map((peak, index) => (
       <rect key={index} x={index * 5} y={24 - peak * 16} width="3" height={peak * 32} rx="1.5" />
@@ -235,7 +239,7 @@ function Player({ item, selected = false, onDuration }: AudioPlayerProps) {
           variant="ghost"
           size="icon"
           className="audio-player-download"
-          title="Download audio"
+          title="Télécharger l’audio"
           asChild
         >
           <a href={item.url} download={item.name} aria-label={`Download ${item.name}`}>
@@ -245,7 +249,7 @@ function Player({ item, selected = false, onDuration }: AudioPlayerProps) {
       </div>
       {failed && (
         <p className="audio-player-error" role="status">
-          Audio unavailable. Retry or download the file.
+          Audio indisponible. Réessayez ou téléchargez le fichier.
         </p>
       )}
     </div>

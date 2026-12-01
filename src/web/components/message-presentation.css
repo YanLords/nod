@@ -7,7 +7,7 @@
   margin: 14px 0 6px;
   overflow: hidden;
   border: 1px solid var(--border);
-  border-radius: 22px;
+  border-radius: var(--radius);
   color: var(--foreground);
   background: var(--surface);
   font-size: var(--text-body);
@@ -33,7 +33,7 @@
   width: fit-content;
   max-width: 100%;
   padding: 8px 16px;
-  border-radius: 22px;
+  border-radius: var(--radius);
   background: var(--message-background);
 }
 @media (max-width: 640px) {
@@ -58,7 +58,7 @@
   width: 32px;
   height: 32px;
   border: 1px solid var(--border);
-  border-radius: var(--radius-full);
+  border-radius: var(--radius);
   background: var(--surface);
   box-shadow: var(--shadow-sm);
   transition: opacity 120ms var(--ease-enter);
@@ -122,7 +122,7 @@
   min-height: 32px;
   margin-inline-start: -8px;
   padding: 4px 8px;
-  border-radius: var(--radius-full);
+  border-radius: var(--radius);
   cursor: pointer;
   list-style: none;
 }
@@ -165,7 +165,7 @@
   display: inline-flex;
   width: fit-content;
   align-items: center;
-  border-radius: var(--radius-full);
+  border-radius: var(--radius);
   padding: 3px 7px;
   font-size: 11px;
   font-weight: 550;
@@ -239,7 +239,7 @@
   padding: 8px 10px;
   overflow: hidden;
   border: 1px solid var(--border);
-  border-radius: var(--control-radius);
+  border-radius: var(--radius);
   color: var(--foreground);
   background: var(--surface);
   cursor: pointer;
@@ -280,7 +280,7 @@
   overflow: hidden;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
-  border-radius: 6px;
+  border-radius: var(--radius);
   color: var(--muted-foreground);
   background: var(--surface-subtle);
   font-size: 11px;

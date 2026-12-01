@@ -35,7 +35,7 @@ export function connectionUrl(value: string, origin: string, instance?: string) 
       !(url.protocol === 'http:' && (url.origin === origin || sameInstance(url, instance))) &&
       !isConnectionBridge(url))
   )
-    throw new Error('The sign-in address could not be verified.');
+    throw new Error('L’adresse de connexion n’a pas pu être vérifiée.');
   return url.href;
 }
 

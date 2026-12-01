@@ -65,7 +65,7 @@ export function ChatSkeleton({
           ) : (
             <div className="welcome ghost-welcome">
               <BrandMark />
-              <h2>What’s on your mind?</h2>
+              <h2>À quoi pensez-vous ?</h2>
             </div>
           )}
         </div>
@@ -82,7 +82,7 @@ export function ChatSkeleton({
           )}
         </p>
         <div className="composer ghost-composer" aria-hidden="true">
-          <p>Message Nod…</p>
+          <p>Écrire à Nod…</p>
           <div className="composer-tools">
             <div className="composer-left" />
             <div className="composer-right">

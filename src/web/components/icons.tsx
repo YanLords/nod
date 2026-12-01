@@ -1,34 +1,6 @@
-import type { JSX, SVGProps } from 'react';
-import {
-  CreditCard as LucideCreditCard,
-  FileAudio as LucideFileAudio,
-  FileImage as LucideFileImage,
-  FileSpreadsheet as LucideFileSpreadsheet,
-  FileVideo as LucideFileVideo,
-  Gamepad2 as LucideGamepad2,
-  Hand as LucideHand,
-  Heart as LucideHeart,
-  Highlighter as LucideHighlighter,
-  KeyRound as LucideKeyRound,
-  Leaf as LucideLeaf,
-  Merge as LucideMerge,
-  ListOrdered as LucideListOrdered,
-  MapPin as LucideMapPin,
-  Monitor as LucideMonitor,
-  Moon as LucideMoon,
-  Pause as LucidePause,
-  Plane as LucidePlane,
-  Presentation as LucidePresentation,
-  Repeat as LucideRepeat,
-  Route as LucideRoute,
-  Scan as LucideScan,
-  Users as LucideUsers,
-  Utensils as LucideUtensils,
-  Webhook as LucideWebhook,
-  type LucideIcon,
-} from 'lucide-react';
+import { createElement, type JSX, type SVGProps } from 'react';
 import { cn } from '../lib/utils';
-import { iconDrawings, type IconDrawing } from './icon-drawings';
+import { solarIcons, solarLinearDefaults, type SolarNode } from './solar-icons';
 
 export type IconProps = Omit<SVGProps<SVGSVGElement>, 'ref'> & {
   size?: number;
@@ -38,166 +10,174 @@ export type IconProps = Omit<SVGProps<SVGSVGElement>, 'ref'> & {
 
 export type IconComponent = (props: IconProps) => JSX.Element;
 
-function n8n(slug: keyof typeof iconDrawings): IconComponent {
-  const drawing: IconDrawing = iconDrawings[slug];
+const camel = (name: string) =>
+  name.replace(/-([a-z])/g, (_, letter: string) => letter.toUpperCase());
+
+function render(nodes: SolarNode[]): JSX.Element[] {
+  return nodes.map((node, index) =>
+    createElement(
+      node.t,
+      {
+        key: index,
+        ...Object.fromEntries(Object.entries(node.a).map(([key, value]) => [camel(key), value])),
+      },
+      ...render(node.c),
+    ),
+  );
+}
+
+function solar(name: keyof typeof solarIcons): IconComponent {
+  const icon = solarIcons[name]!;
   return function Icon({ size = 16, solid = false, strokeWidth, className, ...props }) {
-    void strokeWidth;
-    const small = size <= 14 ? (solid ? drawing.solid12 : drawing.outline12) : undefined;
-    const path = small ?? (solid ? drawing.solid16 : drawing.outline16);
-    const grid = small ? 12 : 16;
-    const pixels = small ? 12 : size <= 18 ? 16 : size;
     const labelled = Boolean(props['aria-label'] || props['aria-labelledby'] || props.role);
     return (
       <svg
         xmlns="http://www.w3.org/2000/svg"
-        width={pixels}
-        height={pixels}
-        viewBox={typeof path === 'string' ? `0 0 ${grid} ${grid}` : path.viewBox}
-        fill="currentColor"
+        width={size}
+        height={size}
+        viewBox="0 0 24 24"
+        fill={solid ? 'currentColor' : 'none'}
+        stroke={solid ? 'none' : 'currentColor'}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth={solid ? undefined : (strokeWidth ?? solarLinearDefaults['stroke-width'])}
         aria-hidden={labelled ? undefined : true}
         className={cn('icon', className)}
         {...props}
       >
-        <path d={typeof path === 'string' ? path : path.d} />
+        {render(solid ? icon.bold : icon.linear)}
       </svg>
     );
   };
 }
 
-function lucide(Component: LucideIcon): IconComponent {
-  return function Icon({ solid, ...props }) {
-    void solid;
-    return <Component {...props} />;
-  };
-}
-
-export const AlertCircle = n8n('exclamation-circle');
-export const ArrowDown = n8n('arrow-down');
-export const ArrowLeft = n8n('arrow-left');
-export const ArrowRight = n8n('arrow-right');
-export const ArrowUp = n8n('arrow-up');
-export const ArrowUpRight = n8n('arrow-up-right');
-export const Bell = n8n('bell');
-export const Blocks = n8n('blocks');
-export const Bold = n8n('text-b');
-export const Bot = n8n('robot');
-export const Brain = n8n('brain');
-export const Bug = n8n('bug');
-export const CalendarClock = n8n('calendar');
-export const ChartColumn = n8n('chart-bars');
-export const Check = n8n('check');
-export const ChevronDown = n8n('chevron-down');
-export const ChevronLeft = n8n('chevron-left');
-export const ChevronRight = n8n('chevron-right');
-export const Circle = n8n('circle');
-export const CircleAlert = n8n('exclamation-circle');
-export const CircleCheck = n8n('check-circle');
-export const CircleDashed = n8n('circle-dashed');
-export const CircleHelp = n8n('question-circle');
-export const CircleSlash = n8n('slash-circle');
-export const Clock = n8n('clock');
-export const Clock3 = n8n('clock');
-export const Code = n8n('brackets-curly');
-export const CodeXml = n8n('brackets-curly');
-export const Copy = n8n('copy');
-export const CornerUpLeft = n8n('arrow-u-up-left');
-export const Database = n8n('database');
-export const Download = n8n('arrow-circle-down');
-export const Envelope = n8n('envelope');
-export const Ellipsis = n8n('dots-horizontal');
-export const ExternalLink = n8n('arrow-square-out');
-export const Eye = n8n('eyes');
-export const EyeOff = n8n('eyes-slash');
-export const File = n8n('file');
-export const FileArchive = n8n('archive');
-export const FileCode = n8n('file-code');
-export const FileJson = n8n('file-code');
-export const FileText = n8n('file-text');
-export const Filter = n8n('filter');
-export const Flag = n8n('flag');
-export const Folder = n8n('folder');
-export const Gauge = n8n('gauge');
-export const Globe = n8n('globe');
-export const Globe2 = n8n('globe');
-export const Hash = n8n('hash');
-export const Hourglass = n8n('hourglass');
-export const Import = n8n('arrow-block-down');
-export const Italic = n8n('text-italics');
-export const LayoutGrid = n8n('grid');
-export const Lightbulb = n8n('lightbulb');
-export const Link2 = n8n('link');
-export const List = n8n('list-bullets');
-export const ListChecks = n8n('list-checks');
-export const ListFilter = n8n('filter');
-export const LoaderCircle = n8n('spinner');
-export const LockKeyhole = n8n('lock-locked');
-export const Maximize2 = n8n('arrows-out');
-export const MessageCircle = n8n('chat-bubble');
-export const MessageSquare = n8n('chat-bubble');
-export const MessageSquareText = n8n('chat-bubble');
-export const Mic = n8n('microphone');
-export const Minimize2 = n8n('arrows-in');
-export const Minus = n8n('minus');
-export const MousePointer2 = n8n('mouse-pointer');
-export const MousePointerClick = n8n('mouse-pointer');
-export const PanelLeftClose = n8n('sidebar-left');
-export const PanelLeftOpen = n8n('sidebar-left');
-export const Paperclip = n8n('paperclip');
-export const PenLine = n8n('pencil');
-export const Pencil = n8n('pencil');
-export const Play = n8n('play');
-export const Plus = n8n('plus');
-export const Power = n8n('power');
-export const Redo2 = n8n('arrow-u-up-right');
-export const RefreshCw = n8n('arrows-cw');
-export const RotateCcw = n8n('arrows-ccw');
-export const RotateCw = n8n('arrows-cw');
-export const ScanSearch = n8n('binoculars');
-export const Search = n8n('magnifying-glass');
-export const Send = n8n('paperplane');
-export const Server = n8n('hard-drive');
-export const Settings = n8n('gear');
-export const ShieldCheck = n8n('shield');
-export const SlidersHorizontal = n8n('toggles');
-export const Smile = n8n('smiley-square');
-export const SmilePlus = n8n('smiley-square');
-export const Sparkles = n8n('sparkle');
-export const Split = n8n('arrows-split');
-export const Square = n8n('square');
-export const Sun = n8n('sun');
-export const Trash2 = n8n('trash');
-export const Underline = n8n('text-underline');
-export const Undo2 = n8n('arrow-u-up-left');
-export const Unlink = n8n('link-slash');
-export const UserRound = n8n('person');
-export const Vault = n8n('vault');
-export const Workflow = n8n('workflow');
-export const Wrench = n8n('wrench');
-export const X = n8n('x');
-export const Zap = n8n('lightning');
-
-export const CreditCard = lucide(LucideCreditCard);
-export const FileAudio = lucide(LucideFileAudio);
-export const FileImage = lucide(LucideFileImage);
-export const FileSpreadsheet = lucide(LucideFileSpreadsheet);
-export const FileVideo = lucide(LucideFileVideo);
-export const Gamepad2 = lucide(LucideGamepad2);
-export const Hand = lucide(LucideHand);
-export const Heart = lucide(LucideHeart);
-export const Highlighter = lucide(LucideHighlighter);
-export const KeyRound = lucide(LucideKeyRound);
-export const Leaf = lucide(LucideLeaf);
-export const ListOrdered = lucide(LucideListOrdered);
-export const MapPin = lucide(LucideMapPin);
-export const Merge = lucide(LucideMerge);
-export const Monitor = lucide(LucideMonitor);
-export const Moon = lucide(LucideMoon);
-export const Pause = lucide(LucidePause);
-export const Plane = lucide(LucidePlane);
-export const Presentation = lucide(LucidePresentation);
-export const Repeat = lucide(LucideRepeat);
-export const Route = lucide(LucideRoute);
-export const Scan = lucide(LucideScan);
-export const Users = lucide(LucideUsers);
-export const Utensils = lucide(LucideUtensils);
-export const Webhook = lucide(LucideWebhook);
+export const AlertCircle = solar('AlertCircle');
+export const ArrowDown = solar('ArrowDown');
+export const ArrowLeft = solar('ArrowLeft');
+export const ArrowRight = solar('ArrowRight');
+export const ArrowUp = solar('ArrowUp');
+export const ArrowUpRight = solar('ArrowUpRight');
+export const Bell = solar('Bell');
+export const Blocks = solar('Blocks');
+export const Bold = solar('Bold');
+export const Bot = solar('Bot');
+export const Brain = solar('Brain');
+export const Bug = solar('Bug');
+export const CalendarClock = solar('CalendarClock');
+export const ChartColumn = solar('ChartColumn');
+export const Check = solar('Check');
+export const ChevronDown = solar('ChevronDown');
+export const ChevronLeft = solar('ChevronLeft');
+export const ChevronRight = solar('ChevronRight');
+export const ChevronUp = solar('ChevronUp');
+export const Circle = solar('Circle');
+export const CircleAlert = solar('CircleAlert');
+export const CircleCheck = solar('CircleCheck');
+export const CircleDashed = solar('CircleDashed');
+export const CircleHelp = solar('CircleHelp');
+export const CircleSlash = solar('CircleSlash');
+export const Clock = solar('Clock');
+export const Clock3 = solar('Clock3');
+export const Code = solar('Code');
+export const CodeXml = solar('CodeXml');
+export const Copy = solar('Copy');
+export const CornerUpLeft = solar('CornerUpLeft');
+export const Database = solar('Database');
+export const Download = solar('Download');
+export const Envelope = solar('Envelope');
+export const Ellipsis = solar('Ellipsis');
+export const ExternalLink = solar('ExternalLink');
+export const Eye = solar('Eye');
+export const EyeOff = solar('EyeOff');
+export const File = solar('File');
+export const FileArchive = solar('FileArchive');
+export const FileCode = solar('FileCode');
+export const FileJson = solar('FileJson');
+export const FileText = solar('FileText');
+export const Filter = solar('Filter');
+export const Flag = solar('Flag');
+export const Folder = solar('Folder');
+export const Gauge = solar('Gauge');
+export const Globe = solar('Globe');
+export const Globe2 = solar('Globe2');
+export const Hash = solar('Hash');
+export const Hourglass = solar('Hourglass');
+export const Import = solar('Import');
+export const Italic = solar('Italic');
+export const LayoutGrid = solar('LayoutGrid');
+export const Lightbulb = solar('Lightbulb');
+export const Link2 = solar('Link2');
+export const List = solar('List');
+export const ListChecks = solar('ListChecks');
+export const ListFilter = solar('ListFilter');
+export const LoaderCircle = solar('LoaderCircle');
+export const LockKeyhole = solar('LockKeyhole');
+export const Maximize2 = solar('Maximize2');
+export const MessageCircle = solar('MessageCircle');
+export const MessageSquare = solar('MessageSquare');
+export const MessageSquareText = solar('MessageSquareText');
+export const Mic = solar('Mic');
+export const Minimize2 = solar('Minimize2');
+export const Minus = solar('Minus');
+export const MousePointer2 = solar('MousePointer2');
+export const MousePointerClick = solar('MousePointerClick');
+export const PanelLeftClose = solar('PanelLeftClose');
+export const PanelLeftOpen = solar('PanelLeftOpen');
+export const Paperclip = solar('Paperclip');
+export const PenLine = solar('PenLine');
+export const Pencil = solar('Pencil');
+export const Play = solar('Play');
+export const Plus = solar('Plus');
+export const Power = solar('Power');
+export const Redo2 = solar('Redo2');
+export const RefreshCw = solar('RefreshCw');
+export const RotateCcw = solar('RotateCcw');
+export const RotateCw = solar('RotateCw');
+export const ScanSearch = solar('ScanSearch');
+export const Search = solar('Search');
+export const Send = solar('Send');
+export const Server = solar('Server');
+export const Settings = solar('Settings');
+export const ShieldCheck = solar('ShieldCheck');
+export const SlidersHorizontal = solar('SlidersHorizontal');
+export const Smile = solar('Smile');
+export const SmilePlus = solar('SmilePlus');
+export const Sparkles = solar('Sparkles');
+export const Split = solar('Split');
+export const Square = solar('Square');
+export const Sun = solar('Sun');
+export const Trash2 = solar('Trash2');
+export const Underline = solar('Underline');
+export const Undo2 = solar('Undo2');
+export const Unlink = solar('Unlink');
+export const UserRound = solar('UserRound');
+export const Vault = solar('Vault');
+export const Workflow = solar('Workflow');
+export const Wrench = solar('Wrench');
+export const X = solar('X');
+export const Zap = solar('Zap');
+export const CreditCard = solar('CreditCard');
+export const FileAudio = solar('FileAudio');
+export const FileImage = solar('FileImage');
+export const FileSpreadsheet = solar('FileSpreadsheet');
+export const FileVideo = solar('FileVideo');
+export const Gamepad2 = solar('Gamepad2');
+export const Hand = solar('Hand');
+export const Heart = solar('Heart');
+export const Highlighter = solar('Highlighter');
+export const KeyRound = solar('KeyRound');
+export const Leaf = solar('Leaf');
+export const ListOrdered = solar('ListOrdered');
+export const MapPin = solar('MapPin');
+export const Merge = solar('Merge');
+export const Monitor = solar('Monitor');
+export const Moon = solar('Moon');
+export const Pause = solar('Pause');
+export const Plane = solar('Plane');
+export const Presentation = solar('Presentation');
+export const Repeat = solar('Repeat');
+export const Route = solar('Route');
+export const Scan = solar('Scan');
+export const Users = solar('Users');
+export const Utensils = solar('Utensils');
+export const Webhook = solar('Webhook');

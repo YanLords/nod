@@ -37,10 +37,10 @@ export function ComputerNotice() {
   const [label, action] = runtime.needsWsl
     ? ['Install WSL', installDesktopWsl]
     : runtime.needsStorage
-      ? ['Choose folder', chooseDesktopComputerFolder]
+      ? ['Choisir un dossier', chooseDesktopComputerFolder]
       : runtime.needsRuntimeArchive
-        ? ['Choose Runtime pack', importDesktopRuntime]
-        : ['Try again', retryDesktopComputer];
+        ? ['Choisir le pack d’exécution', importDesktopRuntime]
+        : ['Réessayer', retryDesktopComputer];
 
   const act = (action: () => Promise<unknown>) => {
     setBusy(true);
@@ -53,13 +53,13 @@ export function ComputerNotice() {
   return (
     <aside className="desktop-update-toast" role="status" aria-label="Private computer">
       <div className="desktop-update-toast-content">
-        <strong>Nod’s browser and workspace aren’t available</strong>
+        <strong>Le navigateur et l’espace de travail de Nod ne sont pas disponibles</strong>
         <p role="alert">{message}</p>
-        <p>Chat, your apps and schedules keep working.</p>
+        <p>La discussion, vos applications et vos planifications continuent de fonctionner.</p>
         {failed && <p role="alert">{failed}</p>}
         <div className="desktop-update-toast-actions">
           <Button type="button" size="sm" disabled={busy} onClick={() => act(action)}>
-            {busy ? 'Please wait…' : label}
+            {busy ? 'Patientez…' : label}
           </Button>
           <Button
             type="button"
@@ -68,7 +68,7 @@ export function ComputerNotice() {
             disabled={busy}
             onClick={() => setDismissed(message)}
           >
-            Not now
+            Pas maintenant
           </Button>
         </div>
       </div>

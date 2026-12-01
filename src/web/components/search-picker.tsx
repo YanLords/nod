@@ -351,7 +351,7 @@ export function SearchPicker(props: SearchPickerProps) {
                   search.current?.focus({ preventScroll: true });
                 }}
               >
-                Clear all
+                Tout effacer
               </Button>
               <Popover.Close asChild>
                 <Button type="button" variant="secondary" size="sm">

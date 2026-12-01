@@ -183,7 +183,7 @@
   max-height: calc(100% - 24px);
   overflow: hidden;
   border: 1px solid var(--border);
-  border-radius: var(--card-radius);
+  border-radius: var(--radius);
   background: var(--surface);
   box-shadow: var(--shadow-menu);
 }

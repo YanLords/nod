@@ -45,8 +45,10 @@ function NewPaymentCard({ onClose }: { onClose(): void }) {
             <Check size={24} />
           </div>
           <h2>Card saved</h2>
-          <p>Return to chat to continue. Each payment still needs your approval.</p>
-          <Button onClick={onClose}>Back to chat</Button>
+          <p>
+            Revenez à la discussion pour continuer. Chaque paiement doit toujours être approuvé.
+          </p>
+          <Button onClick={onClose}>Retour à la discussion</Button>
         </div>
       ) : (
         <VaultItemForm

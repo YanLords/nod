@@ -7,10 +7,10 @@
   max-width: calc(100vw - 32px);
   padding: 18px;
   border: 1px solid var(--border);
-  border-radius: 14px;
+  border-radius: var(--radius);
   color: var(--foreground);
   background: var(--surface);
-  box-shadow: 0 5px 20px var(--shadow-overlay);
+  box-shadow: none;
   animation: survey-card-in 220ms ease-out both;
 }
 
@@ -42,7 +42,7 @@
   height: 26px;
   padding: 0;
   border: 0;
-  border-radius: 6px;
+  border-radius: var(--radius);
   color: var(--muted-foreground);
   background: transparent;
   cursor: pointer;
@@ -110,7 +110,7 @@
   height: 32px;
   padding: 0;
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--radius);
   color: var(--control-foreground);
   background: var(--control);
   font: inherit;

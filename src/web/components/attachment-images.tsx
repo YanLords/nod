@@ -151,7 +151,7 @@ export function ImageGallery({ images }: { images: ImagePreview[] }) {
                   variant="ghost"
                   size="icon"
                   aria-label={`Open ${image.name} in gallery`}
-                  title="Open in gallery"
+                  title="Ouvrir dans la galerie"
                   onClick={(event) =>
                     drawer.open(image.id, {
                       element: event.currentTarget,

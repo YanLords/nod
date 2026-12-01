@@ -403,7 +403,7 @@ function FormattingMenu({
             <button
               type="button"
               className="editor-format-tool"
-              aria-label="Remove link"
+              aria-label="Supprimer le lien"
               onClick={() => {
                 editor.chain().focus().extendMarkRange('link').unsetLink().run();
                 closePanel();
@@ -424,14 +424,14 @@ function FormattingMenu({
           <button
             type="button"
             className="editor-format-tool"
-            aria-label="Cancel link"
+            aria-label="Annuler le lien"
             onClick={closePanel}
           >
             <X size={15} />
           </button>
           {linkError && (
             <div id={`${id}-link-error`} className="editor-link-error" role="alert">
-              Enter a valid website link.
+              Saisissez un lien de site web valide.
             </div>
           )}
         </div>

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { ArrowDown, Check, ChevronDown, ChevronLeft, ChevronUp } from 'lucide-react';
+import { ArrowDown, Check, ChevronDown, ChevronLeft, ChevronUp } from './icons';
 import { captureAnalytics } from '../lib/analytics';
 import { errorMessage, post } from '../lib/api';
 import type { Activity, Task } from '../../shared/contracts';
@@ -9,7 +9,7 @@ import { MessageText } from './message';
 const started = (task: Task) => task.status === 'queued' || task.status === 'working';
 
 function progress(task: Task, finishing: boolean) {
-  if (task.status === 'needs_you') return 'Needs you';
+  if (task.status === 'needs_you') return 'Votre réponse est attendue';
   if (finishing) return 'Finishing';
   const steps = task.steps?.length ?? 0;
   return steps ? `${Math.min((task.stepIndex ?? 0) + 1, steps)}/${steps}` : 'Working';
@@ -184,7 +184,9 @@ export function TaskLine({
         <span className="task-line-text" ref={text}>
           {needs === count ? (
             <span className="task-line-needs">
-              {count === 1 ? '1 task needs you' : `${count} tasks need you`}
+              {count === 1
+                ? '1 tâche attend votre réponse'
+                : `${count} tâches attendent votre réponse`}
             </span>
           ) : (
             <>
@@ -275,7 +277,7 @@ export function TaskStackCard({
         <button
           type="button"
           className="task-stack-close"
-          aria-label="Close task"
+          aria-label="Fermer la tâche"
           onClick={onClose}
         >
           <ChevronDown size={16} aria-hidden="true" />
@@ -342,7 +344,7 @@ export function TaskStackCard({
                 onClose();
               }}
             >
-              Open browser
+              Ouvrir le navigateur
             </button>
           ) : (
             onReply && (
@@ -406,7 +408,7 @@ export function TaskChip({
           : 'idle';
   const kicker =
     task.status === 'needs_you'
-      ? 'Needs you'
+      ? 'Votre réponse est attendue'
       : inStack
         ? started(task)
           ? 'Task started'

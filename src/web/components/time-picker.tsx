@@ -159,9 +159,9 @@ export function TimePicker({
     setAnnouncement(
       fullTime
         ? twelveHour
-          ? 'Enter a valid 12-hour time, such as 9:30 AM.'
-          : 'Enter a valid 24-hour time, such as 09:30.'
-        : `${segment === 'hours' ? (twelveHour ? 'Hours must be from 1 to 12' : 'Hours must be from 00 to 23') : 'Minutes must be from 00 to 59'}. Your time is unchanged.`,
+          ? 'Saisissez une heure valide sur 12 heures, par exemple 9:30 AM.'
+          : 'Saisissez une heure valide sur 24 heures, par exemple 09:30.'
+        : `${segment === 'hours' ? (twelveHour ? 'Les heures doivent être comprises entre 1 et 12' : 'Les heures doivent être comprises entre 00 et 23') : 'Les minutes doivent être comprises entre 00 et 59'}. Votre heure est inchangée.`,
     );
     selectAfterRender(segment);
   }
@@ -256,7 +256,7 @@ export function TimePicker({
         spellCheck={false}
         disabled={disabled}
         value={draft[segment]}
-        aria-label={`${label} ${segment}`}
+        aria-label={`${label} ${segment === 'hours' ? 'heures' : 'minutes'}`}
         aria-valuemin={segment === 'hours' && twelveHour ? 1 : 0}
         aria-valuemax={segment === 'hours' ? (twelveHour ? 12 : 23) : 59}
         aria-valuenow={
@@ -328,7 +328,7 @@ export function TimePicker({
             size="sm"
             className="settings-time-period"
             disabled={disabled}
-            aria-label={`${label} period: ${shownPeriod}. Switch to ${shownNextPeriod}`}
+            aria-label={`${label} période : ${shownPeriod}. Passer à ${shownNextPeriod}`}
             title={`Switch to ${shownNextPeriod}`}
             onClick={() => accept(nextPeriodTime)}
           >
@@ -373,8 +373,8 @@ export function TimePicker({
       </div>
       <span className="sr-only" id={hintId}>
         {twelveHour
-          ? '12-hour time. Type hours and minutes, then choose AM or PM. '
-          : '24-hour time. Type hours and minutes. '}
+          ? 'Heure sur 12 heures. Saisissez les heures et les minutes, puis choisissez AM ou PM. '
+          : 'Heure sur 24 heures. Saisissez les heures et les minutes. '}
         Up and down change the value; left and right move between hours and minutes.
       </span>
       <span className="sr-only" role="status" aria-live="polite">

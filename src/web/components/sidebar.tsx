@@ -1,6 +1,7 @@
 import { type Ref, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { LayoutGrid, Moon, Settings, Sun } from './icons';
-import { BrandMark } from './brand';
+import { BrandLogo, BrandMark } from './brand';
+import { productName } from '../../shared/brand.ts';
 import { Tooltip } from './tooltip';
 import { desktopSettingsAvailable } from '../lib/desktop';
 import type { AccountControls } from './account-menu';
@@ -35,16 +36,16 @@ export function Sidebar({
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const unreadLabel =
     unreadCount > 99
-      ? 'More than 99 unread messages'
+      ? 'Plus de 99 messages non lus'
       : unreadPending
         ? unreadCount
-          ? `${unreadCount} or more unread messages`
-          : 'Checking unread messages'
-        : `${unreadCount} unread ${unreadCount === 1 ? 'message' : 'messages'}`;
+          ? `${unreadCount} messages non lus ou plus`
+          : 'Vérification des messages non lus'
+        : `${unreadCount} ${unreadCount === 1 ? 'message non lu' : 'messages non lus'}`;
   const chatLabel = [
-    'Chat',
+    'Discussion',
     unreadCount || unreadPending ? unreadLabel : null,
-    presence === 'waiting' ? 'waiting for you' : presence === 'working' ? 'Nod is working' : null,
+    presence === 'waiting' ? 'en attente de vous' : presence === 'working' ? 'Nod travaille' : null,
   ]
     .filter(Boolean)
     .join(', ');
@@ -67,7 +68,7 @@ export function Sidebar({
   const mobileSheet = useRef<HTMLDialogElement>(null);
   const theme = useSyncExternalStore(subscribeTheme, currentTheme, () => 'light');
   const ThemeIcon = theme === 'dark' ? Sun : Moon;
-  const themeLabel = theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme';
+  const themeLabel = theme === 'dark' ? 'Passer au thème clair' : 'Passer au thème sombre';
   const toggleTheme = () => setTheme(theme === 'dark' ? 'light' : 'dark');
   const mac = /Mac|iPhone|iPad/.test(navigator.platform);
   const desktop = desktopSettingsAvailable();
@@ -199,23 +200,22 @@ export function Sidebar({
     };
   }, [mac, desktop]);
   return (
-    <aside className="sidebar" aria-label="Sidebar">
+    <aside className="sidebar" aria-label="Barre latérale">
       <div className="sidebar-header">
         <a
           href="/"
           className="brand"
-          aria-label="Nod"
+          aria-label={productName}
           onClick={(event) => {
             if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
             event.preventDefault();
             onNavigate('/');
           }}
         >
-          <BrandMark />
-          <span>Nod</span>
+          <BrandLogo />
         </a>
       </div>
-      <nav className="main-nav" aria-label="Main navigation" id="sidebar-navigation">
+      <nav className="main-nav" aria-label="Navigation principale" id="sidebar-navigation">
         <ul
           onKeyDown={(event) => {
             if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
@@ -307,7 +307,7 @@ export function Sidebar({
           type="button"
           ref={mobileTrigger}
           className="mobile-menu-trigger"
-          aria-label="Navigation menu"
+          aria-label="Menu de navigation"
           aria-haspopup="dialog"
           aria-expanded={mobileMenuOpen}
           onClick={() => setMobileMenuOpen(true)}
@@ -317,7 +317,7 @@ export function Sidebar({
         <dialog
           ref={mobileSheet}
           className="mobile-sheet"
-          aria-label="Navigation menu"
+          aria-label="Menu de navigation"
           onClose={closeMobileMenu}
           onClick={(event) => {
             if (event.target === event.currentTarget) closeMobileMenu();
@@ -369,7 +369,7 @@ export function Sidebar({
                   }}
                 >
                   <Settings size={20} aria-hidden="true" />
-                  <span>Settings</span>
+                  <span>Réglages</span>
                 </button>
               </div>
             )}
@@ -386,13 +386,13 @@ export function Sidebar({
               onClick={toggleTheme}
             >
               <ThemeIcon size={20} aria-hidden="true" />
-              <span className="nav-label">{theme === 'dark' ? 'Light theme' : 'Dark theme'}</span>
+              <span className="nav-label">{theme === 'dark' ? 'Thème clair' : 'Thème sombre'}</span>
             </button>
           </Tooltip>
         )}
         {account && (
           <Tooltip
-            content="Settings"
+            content="Réglages"
             shortcut={desktop ? shortcutLabel(',', mac) : undefined}
             side="right"
             forceOpen={hints}
@@ -400,13 +400,13 @@ export function Sidebar({
             <button
               type="button"
               className={`nav-link ${path.startsWith('/settings') ? 'nav-link-active' : ''}`}
-              aria-label="Settings"
+              aria-label="Réglages"
               aria-current={path.startsWith('/settings') ? 'page' : undefined}
               aria-keyshortcuts={desktop ? `${mac ? 'Meta' : 'Control'}+,` : undefined}
               onClick={(event) => account.onSettings('General', event.currentTarget)}
             >
               <Settings size={20} solid={path.startsWith('/settings')} aria-hidden="true" />
-              <span className="nav-label">Settings</span>
+              <span className="nav-label">Réglages</span>
             </button>
           </Tooltip>
         )}

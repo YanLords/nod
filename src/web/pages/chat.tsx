@@ -1,4 +1,5 @@
 import { Tooltip } from '../components/tooltip';
+import { productName } from '../../shared/brand.ts';
 import { ResetChat } from '../components/reset-chat';
 import {
   Fragment,
@@ -89,10 +90,10 @@ function verificationFailure(
   ambiguous: boolean,
 ) {
   if (ambiguous)
-    return 'More than one payment needs a security code. Reply to the payment request you want to complete.';
+    return 'Plusieurs paiements demandent un code de sécurité. Répondez à la demande de paiement que vous voulez finaliser.';
   if (status === 'unavailable')
-    return 'The result could not be confirmed. Check the payment before trying again.';
-  return 'The security code could not be confirmed. Check the payment request and try again.';
+    return 'Le résultat n’a pas pu être confirmé. Vérifiez le paiement avant de réessayer.';
+  return 'Le code de sécurité n’a pas pu être confirmé. Vérifiez la demande de paiement et réessayez.';
 }
 function scrollBehavior(): ScrollBehavior {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
@@ -130,7 +131,7 @@ function Welcome() {
   return (
     <div className="welcome">
       <BrandMark />
-      <h2>What’s on your mind?</h2>
+      <h2>À quoi pensez-vous ?</h2>
     </div>
   );
 }
@@ -153,7 +154,7 @@ function Working({
   const chat = found?.doing === 'queued' ? undefined : found;
   const thinking = !writing && (Boolean(found) || sending);
   const receipt = items.some((item) => !item.background && !item.taskId && item.received)
-    ? 'Got your message. I’ll read it after this step.'
+    ? 'Message reçu. Je le lirai après cette étape.'
     : null;
   if (!thinking && !label && !receipt && routed)
     return (
@@ -283,16 +284,16 @@ function TaskCards({
     const connection = connections.find((entry) => entry.slug === task.source);
     const label =
       state === 'working'
-        ? 'On it…'
+        ? 'Je m’en occupe…'
         : state === 'needs_you'
-          ? 'Waiting for you'
+          ? 'En attente de vous'
           : state === 'waiting'
-            ? 'Waiting'
+            ? 'En attente'
             : state === 'sent'
-              ? 'Request sent'
+              ? 'Demande envoyée'
               : task.kind === 'ongoing'
-                ? 'Set up'
-                : 'Done';
+                ? 'À configurer'
+                : 'Terminé';
     return (
       <Rise key={task.id} show={shown} index={index} className="task-card-rise">
         <button
@@ -366,7 +367,7 @@ function TaskCards({
   return (
     <article
       className={`message message-assistant${grouped ? ' message-grouped' : ''}`}
-      aria-label="Nod"
+      aria-label={productName}
       data-message-id={id}
       tabIndex={-1}
     >
@@ -462,8 +463,8 @@ export function Chat({
       <BrandMark />
       <h2>
         {state.configuration.modelReconnect
-          ? 'Reconnect your model to keep chatting'
-          : 'Choose a model to start chatting'}
+          ? 'Reconnectez votre modèle pour poursuivre la discussion'
+          : 'Choisissez un modèle pour commencer la discussion'}
       </h2>
       <Button variant="outline" asChild>
         <a href="/settings/models">Open {appPages['/settings/models']}</a>
@@ -1292,8 +1293,8 @@ export function Chat({
               outcome === 'connected'
                 ? `${name} connected.`
                 : outcome === 'cancelled'
-                  ? `${name} connection cancelled. Try again in chat.`
-                  : `${name} could not connect. Try again in chat.`,
+                  ? `${name} connection cancelled. Réessayer in chat.`
+                  : `${name} could not connect. Réessayer in chat.`,
             kind: outcome === 'connected' ? 'success' : 'error',
           },
     );
@@ -1407,7 +1408,7 @@ export function Chat({
       return;
     }
     setFocusTarget(null);
-    setError('Could not find that message in this chat.');
+    setError('Ce message est introuvable dans cette discussion.');
   }, [focusTarget, loadingHistory, historyPage, hasEarlier, historyError, visible]);
   async function recover(selection?: ModelSelection) {
     setRecovering(true);
@@ -1448,7 +1449,7 @@ export function Chat({
   ): Promise<ComposerSendResult & { error?: string; questionUnavailable?: true }> {
     if (welcoming) return { sent: false, restoreText: true };
     if (value.trim().toLowerCase() === '/clear' && (attachments.length || recording)) {
-      setError('Send /clear as a text message without attachments or a recording.');
+      setError('Envoyez /clear sous forme de message texte, sans pièce jointe ni enregistrement.');
       return { sent: false, restoreText: true, restoreRecording: true };
     }
     unreadPositioned.current = currentUnreadVisit.current;
@@ -1486,7 +1487,7 @@ export function Chat({
         ? verificationRequests[0].id
         : undefined;
     let verificationStatus: SubmitMessageResponse['verificationStatus'];
-    const masked = 'Security code sent securely.';
+    const masked = 'Code de sécurité envoyé en toute sécurité.';
     const recordingKey = recording && recordingSource(recording);
     if (recordingKey && !recordingIds.current.has(recordingKey))
       recordingIds.current.set(recordingKey, crypto.randomUUID());
@@ -1521,7 +1522,7 @@ export function Chat({
       else {
         retry.current = { ...unresolvedReply, warned: true };
         setError(
-          'The previous reply may have been sent. Check this chat before sending a new message.',
+          'La réponse précédente a peut-être été envoyée. Vérifiez cette discussion avant d’envoyer un nouveau message.',
         );
         return { sent: false, restoreText: true, restoreRecording: true };
       }
@@ -1616,7 +1617,7 @@ export function Chat({
         retry.current = null;
         if (recordingKey) recordingIds.current.delete(recordingKey);
         setOptimistic((current) => current.filter((item) => item.message.id !== id));
-        setError('This message was cancelled when the chat was cleared.');
+        setError('Ce message a été annulé lorsque la discussion a été effacée.');
         return { sent: false, restoreText: true, restoreRecording: true };
       }
       if (replyId && (hiddenMessageIds.current.has(replyId) || replyRetired())) {
@@ -1625,7 +1626,7 @@ export function Chat({
           ? { ...previousAttempt, replyId: undefined, body: undefined, retired: true }
           : null;
         setOptimistic((current) => current.filter((item) => item.message.id !== id));
-        setError('The reply is unavailable in this conversation.');
+        setError('Cette réponse n’est pas disponible dans cette conversation.');
         return {
           sent: false,
           restoreText: !privateVerification || !explicitVerification,
@@ -1643,7 +1644,7 @@ export function Chat({
           if (hiddenHistory.current.epoch !== expectedEpoch) {
             failed = true;
             setOptimistic((current) => current.filter((item) => item.message.id !== id));
-            setError('The reply changed while sending. Try again.');
+            setError('La réponse a changé pendant l’envoi. Réessayez.');
             return { sent: false, restoreText: true, restoreRecording: true };
           }
           if (!nearby.some((message) => message.id === replyId)) {
@@ -1658,13 +1659,14 @@ export function Chat({
           } else setError(errorMessage(cause));
           failed = true;
           setOptimistic((current) => current.filter((item) => item.message.id !== id));
-          if (replyUnavailable) setError('The reply is unavailable in this conversation.');
+          if (replyUnavailable)
+            setError('Cette réponse n’est pas disponible dans cette conversation.');
           return { sent: false, restoreText: true, restoreRecording: true };
         }
         if (replyUnavailable) {
           failed = true;
           setOptimistic((current) => current.filter((item) => item.message.id !== id));
-          setError('The reply is unavailable in this conversation.');
+          setError('Cette réponse n’est pas disponible dans cette conversation.');
           return { sent: false, restoreText: true, restoreRecording: true };
         }
       }
@@ -1720,7 +1722,7 @@ export function Chat({
           Boolean(replyId) &&
           (response.status === 404 ||
             (response.status === 400 &&
-              result.error === 'The reply is unavailable in this conversation.'));
+              result.error === 'Cette réponse n’est pas disponible dans cette conversation.'));
         questionUnavailable =
           response.status === 409 &&
           (result.code === 'question_unavailable' || result.code === 'approval_unavailable') &&
@@ -1732,7 +1734,7 @@ export function Chat({
       }
       if (threadRef.current !== sentThread) return { sent: true };
       if (result.messageId !== id || typeof result.turnId !== 'string')
-        throw new Error('The message could not be confirmed. Try sending it again.');
+        throw new Error('Le message n’a pas pu être confirmé. Essayez de le renvoyer.');
       const turnId = result.turnId;
       if (!privateVerification)
         captureAnalytics('chat_message_sent', {
@@ -1846,7 +1848,7 @@ export function Chat({
       setOptimistic((current) => current.filter((item) => item.message.id !== id));
       const failure = privateVerification
         ? attachments.length
-          ? 'Send the security code by itself, without attachments.'
+          ? 'Envoyez le code de sécurité seul, sans pièce jointe.'
           : verificationFailure(verificationStatus, verificationRequests.length > 1)
         : errorMessage(cause);
       if (!directAnswer) setError(failure);
@@ -2346,11 +2348,11 @@ export function Chat({
     <>
       <ChatTools files={files} tasks={state.tasks} />
       {turnTraces && (
-        <Tooltip content={tracing ? 'Hide trace' : 'Show trace'}>
+        <Tooltip content={tracing ? 'Masquer la trace' : 'Afficher la trace'}>
           <Button
             variant="ghost"
             size="icon"
-            aria-label={tracing ? 'Hide trace' : 'Show trace'}
+            aria-label={tracing ? 'Masquer la trace' : 'Afficher la trace'}
             aria-pressed={tracing}
             onClick={() => toggleTrace(!tracing)}
           >
@@ -2431,7 +2433,7 @@ export function Chat({
               <div className="history-control">
                 <Tooltip content={unreadError}>
                   <span className="history-error" role="alert">
-                    Could not find the first unread message.
+                    Le premier message non lu est introuvable.
                   </span>
                 </Tooltip>
                 <Button
@@ -2449,7 +2451,7 @@ export function Chat({
             {unreadPending && !unreadError && readCursor && (
               <div className="history-control" role="status">
                 <LoaderCircle size={16} className="spin" aria-hidden="true" />
-                Finding new messages
+                Recherche des nouveaux messages
               </div>
             )}
             {persistedMessages.length > 0 && (hasEarlier || loadingHistory || historyError) && (
@@ -2468,7 +2470,7 @@ export function Chat({
                 ) : loadingHistory ? (
                   <span className="history-loading" role="status">
                     <LoaderCircle size={16} className="spin" aria-hidden="true" />
-                    Loading earlier messages
+                    Chargement des messages précédents
                   </span>
                 ) : null}
               </div>
@@ -2509,9 +2511,9 @@ export function Chat({
                       className="unread-divider"
                       ref={unreadDivider}
                       role="separator"
-                      aria-label="New messages"
+                      aria-label="Nouveaux messages"
                     >
-                      <span aria-hidden="true">New messages</span>
+                      <span aria-hidden="true">Nouveaux messages</span>
                     </div>
                   )}
                   {message.suggestions ? (
@@ -2569,7 +2571,7 @@ export function Chat({
                         state.configuration.llmReady
                           ? () => {
                               void send(
-                                'Continue',
+                                'Continuer',
                                 [],
                                 { id: message.id, role: 'assistant', text: message.text },
                                 'composer',
@@ -2589,7 +2591,7 @@ export function Chat({
                               if (replying(replyTo?.id) && composer.current?.hasDraft()) {
                                 composer.current.focus();
                                 throw new Error(
-                                  'Send your answer from the composer to include your edits.',
+                                  'Envoyez votre réponse depuis la zone de saisie pour inclure vos modifications.',
                                 );
                               }
                               const result = await send(
@@ -2615,7 +2617,7 @@ export function Chat({
                         if (replying(replyTo?.id) && composer.current?.hasDraft()) {
                           composer.current.focus();
                           throw new Error(
-                            'Send your answer from the composer to include your edits.',
+                            'Envoyez votre réponse depuis la zone de saisie pour inclure vos modifications.',
                           );
                         }
                         if (
@@ -2779,7 +2781,7 @@ export function Chat({
                 <Working
                   label={
                     connected
-                      ? state.planningStep || 'Pulling together a few ideas to get started'
+                      ? state.planningStep || 'Je rassemble quelques idées pour commencer'
                       : undefined
                   }
                 />
@@ -2839,7 +2841,7 @@ export function Chat({
                   }}
                 >
                   <CornerUpLeft size={16} />
-                  Back to Memory
+                  Retour à la mémoire
                 </Button>
               )}
               {canReturn && !onReturnToMemory && (
@@ -2856,7 +2858,7 @@ export function Chat({
                   }}
                 >
                   <CornerUpLeft size={16} />
-                  Return to previous position
+                  Revenir à la position précédente
                 </Button>
               )}
               {away && (
@@ -2867,7 +2869,7 @@ export function Chat({
                   aria-label={
                     unseen
                       ? `Back to latest, ${unseen} new ${unseen === 1 ? 'reply' : 'replies'}`
-                      : 'Back to latest'
+                      : 'Revenir aux derniers messages'
                   }
                   onClick={() => {
                     unreadPositioned.current = currentUnreadVisit.current;
@@ -2880,7 +2882,7 @@ export function Chat({
                   <ArrowDown size={16} />
                   {unseen
                     ? `${unseen > 99 ? '99+' : unseen} new ${unseen === 1 ? 'reply' : 'replies'}`
-                    : 'Back to latest'}
+                    : 'Revenir aux derniers messages'}
                 </Button>
               )}
             </div>
@@ -2898,7 +2900,9 @@ export function Chat({
           {state.chatRecovery && (
             <Notice kind="info">
               <div className="chat-recovery">
-                <span>This chat needs a restart. Your messages, files and tasks stay.</span>
+                <span>
+                  Cette discussion doit redémarrer. Vos messages, fichiers et tâches sont conservés.
+                </span>
                 <Button
                   variant="outline"
                   size="sm"
@@ -2915,7 +2919,7 @@ export function Chat({
                       await refresh();
                       if (threadRef.current === expectedThread) {
                         setReplyTo(null);
-                        setReplyNotice('Chat restarted. Send your request again.');
+                        setReplyNotice('Discussion redémarrée. Envoyez à nouveau votre demande.');
                         composer.current?.focus();
                       }
                     } catch (cause) {
@@ -2925,7 +2929,7 @@ export function Chat({
                     }
                   }}
                 >
-                  {recovering ? 'Restarting…' : 'Restart chat'}
+                  {recovering ? 'Redémarrage…' : 'Redémarrer la discussion'}
                 </Button>
               </div>
             </Notice>
@@ -2941,7 +2945,7 @@ export function Chat({
             !state.configuration.modelIssue && (
               <div className="chat-model-check" role="status">
                 <LoaderCircle size={14} className="spin" aria-hidden="true" />
-                Checking your model connection…
+                Vérification de la connexion au modèle…
               </div>
             )}
           {state.configuration.llmReady &&
@@ -2959,7 +2963,7 @@ export function Chat({
                     ? issueSummary
                       ? `Your model connection needs attention: ${issueSummary.title}.`
                       : `Your model connection needs attention: ${state.configuration.modelIssue.reason.replace(/(?<![.!?])$/, '.')}`
-                    : 'Your model’s last request failed.'}
+                    : 'La dernière demande de votre modèle a échoué.'}
                   <span className="notice-actions">
                     {modelAdvice && state.configuration.modelAlternative && (
                       <Button
@@ -2980,7 +2984,7 @@ export function Chat({
                         disabled={recovering || working || sending}
                         onClick={() => void recover()}
                       >
-                        Try again
+                        Réessayer
                       </Button>
                     )}
                     {modelAdvice && <a href="/settings/models">{appPages['/settings/models']}</a>}

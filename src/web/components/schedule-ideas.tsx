@@ -7,22 +7,30 @@ import { ServiceLogo } from './service-logo';
 type Idea = { title: string; when: string; app?: string };
 
 const ideas: Idea[] = [
-  { title: 'Remind me to plan my week', when: 'Fridays' },
-  { title: 'Recap what we worked on this week', when: 'Fridays' },
-  { title: 'Send me a short news brief on my industry', when: 'Weekdays' },
-  { title: 'Watch a product’s price and tell me when it drops', when: 'Every day' },
-  { title: 'Remind me to send my invoices', when: 'Every month' },
-  { title: 'Check my competitors’ websites for news', when: 'Every week' },
+  { title: 'Rappelez-moi de planifier ma semaine', when: 'Le vendredi' },
+  { title: 'Récapitulez le travail de la semaine', when: 'Le vendredi' },
+  { title: 'Envoyez-moi un court briefing d’actualité de mon secteur', when: 'Jours ouvrés' },
+  { title: 'Surveillez le prix d’un produit et prévenez-moi de la baisse', when: 'Chaque jour' },
+  { title: 'Rappelez-moi d’envoyer mes factures', when: 'Chaque mois' },
+  { title: 'Vérifiez les sites de mes concurrents pour les actualités', when: 'Chaque semaine' },
   { title: 'Brief me on my day', when: 'Weekday mornings', app: 'googlecalendar' },
   { title: 'Brief me on tomorrow’s meetings', when: 'Every evening', app: 'googlecalendar' },
-  { title: 'Show me my week and my free time', when: 'Mondays', app: 'googlecalendar' },
-  { title: 'Prepare me for my next meeting', when: 'Every hour', app: 'googlecalendar' },
-  { title: 'List the emails that need my reply', when: 'Weekdays', app: 'gmail' },
+  { title: 'Montrez-moi ma semaine et mon temps libre', when: 'Le lundi', app: 'googlecalendar' },
+  {
+    title: 'Préparez-moi pour mon prochain rendez-vous',
+    when: 'Chaque heure',
+    app: 'googlecalendar',
+  },
+  { title: 'Listez les e-mails qui attendent ma réponse', when: 'Jours ouvrés', app: 'gmail' },
   { title: 'Summarize today’s important email', when: 'Every evening', app: 'gmail' },
-  { title: 'Summarize the Slack threads that mention me', when: 'Every evening', app: 'slack' },
+  { title: 'Résumez les fils Slack qui me mentionnent', when: 'Chaque soir', app: 'slack' },
   { title: 'Remind me what’s still open in Notion', when: 'Fridays', app: 'notion' },
   { title: 'Sum up what moved in my Linear issues', when: 'Weekdays', app: 'linear' },
-  { title: 'List the Outlook emails that need my reply', when: 'Weekdays', app: 'outlook' },
+  {
+    title: 'Listez les e-mails Outlook qui attendent ma réponse',
+    when: 'Jours ouvrés',
+    app: 'outlook',
+  },
 ];
 const invitations = ['googlecalendar', 'gmail', 'slack', 'notion', 'linear'];
 
@@ -65,7 +73,7 @@ export function ScheduleIdeas({ first, onAsk }: { first: boolean; onAsk(text: st
   return (
     <section className="schedule-ideas" aria-labelledby="schedule-ideas-title">
       <h2 id="schedule-ideas-title">
-        {first ? 'Or start from an idea' : 'Ideas for another schedule'}
+        {first ? 'Ou partez d’une idée' : 'Idées pour une autre planification'}
       </h2>
       <div className="task-cards">
         {shown.map((idea) => {
@@ -78,7 +86,7 @@ export function ScheduleIdeas({ first, onAsk }: { first: boolean; onAsk(text: st
               className="task-card"
               onClick={() =>
                 onAsk(
-                  `${app ? `Help me connect ${name} and schedule this` : 'Help me schedule this'}: ${idea.title}, ${idea.when.toLowerCase()}. Ask me one question at a time for anything you need.`,
+                  `${app ? `Aidez-moi à connecter ${name} et à planifier ceci` : 'Aidez-moi à planifier ceci'} : ${idea.title}, ${idea.when.toLowerCase()}. Posez-moi une question à la fois pour tout ce dont vous avez besoin.`,
                 )
               }
             >

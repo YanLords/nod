@@ -18,14 +18,14 @@ export function scheduleExpression(
 ) {
   if (frequency === 'custom') {
     if (original) return original;
-    throw new Error('Choose how often this schedule repeats.');
+    throw new Error('Choisissez la fréquence de répétition de cette planification.');
   }
   const match = /^(\d{2}):(\d{2})$/.exec(time);
   if (!match || Number(match[1]) > 23 || Number(match[2]) > 59)
-    throw new Error('Choose a valid time.');
+    throw new Error('Choisissez une heure valide.');
   if (frequency === 'weekly' && !/^[0-6]$/.test(day)) throw new Error('Choose a day of the week.');
   if (frequency === 'monthly' && !/^([1-9]|[12]\d|3[01])$/.test(day))
-    throw new Error('Choose a day of the month.');
+    throw new Error('Choisissez un jour du mois.');
   const weekday =
     frequency === 'weekly'
       ? day
@@ -61,11 +61,11 @@ export function scheduleLocalTime(value: string, timeZone: string) {
 
 export function scheduleRunAt(date: string, time: string, timeZone: string) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !/^\d{2}:\d{2}$/.test(time))
-    throw new Error('Choose a date and time.');
+    throw new Error('Choisissez une date et une heure.');
   const wallTime = `${date}T${time}:00.000Z`;
   const reference = Date.parse(wallTime);
   if (!Number.isFinite(reference) || new Date(reference).toISOString() !== wallTime)
-    throw new Error('Choose a valid date and time.');
+    throw new Error('Choisissez une date et une heure valides.');
   const offsets = new Set<number>();
   for (const hours of [-36, 0, 36]) {
     const instant = reference + hours * 3_600_000;
@@ -81,8 +81,8 @@ export function scheduleRunAt(date: string, time: string, timeZone: string) {
   if (matches.length !== 1)
     throw new Error(
       matches.length
-        ? 'This time occurs twice because the clocks change. Choose another time.'
-        : 'This time does not exist because the clocks change. Choose another time.',
+        ? 'Cette heure existe deux fois à cause du changement d’heure. Choisissez une autre heure.'
+        : 'Cette heure n’existe pas à cause du changement d’heure. Choisissez une autre heure.',
     );
   return matches[0];
 }

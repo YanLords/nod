@@ -66,11 +66,11 @@ export function ConnectApps({
                   <Button
                     variant="secondary"
                     size="sm"
-                    aria-label={`${mine && signIn.error ? 'Try again' : 'Connect'} ${name(slug)}`}
+                    aria-label={`${mine && signIn.error ? 'Réessayer' : 'Connecter'} ${name(slug)}`}
                     disabled={Boolean(signIn.pending)}
                     onClick={() => start(slug)}
                   >
-                    {mine && signIn.error ? 'Try again' : 'Connect'}
+                    {mine && signIn.error ? 'Réessayer' : 'Connecter'}
                   </Button>
                 )
               }
@@ -89,7 +89,7 @@ export function ConnectApps({
               void catalog.refresh();
             }}
           >
-            Try again
+            Réessayer
           </Button>
         </Notice>
       )}
@@ -97,7 +97,7 @@ export function ConnectApps({
         <Notice kind="info">
           Open Apps to see the available connections.{' '}
           <Button variant="ghost" onClick={() => navigate('/apps')}>
-            Open Apps
+            Ouvrir les applications
           </Button>
         </Notice>
       )}

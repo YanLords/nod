@@ -51,7 +51,7 @@ export function registerArtifactFileHandlers({ isEngine, origin, headers, window
     temporary: app.getPath('temp'),
     downloads: app.getPath('downloads'),
     fetchArtifact: (id, signal) => {
-      if (!window() || !origin()) throw new Error('The workspace is unavailable.');
+      if (!window() || !origin()) throw new Error('L’espace de travail n’est pas disponible.');
       return fetch(`${origin()}/api/artifacts/${id}`, {
         redirect: 'error',
         headers: headers(),
@@ -61,26 +61,26 @@ export function registerArtifactFileHandlers({ isEngine, origin, headers, window
   });
   ipcMain.handle('nod:file:action', async (event, id, action) => {
     if (!isEngine(event) || !['prepare', 'drag', 'save', 'open', 'show'].includes(action))
-      throw new Error('This action is unavailable.');
+      throw new Error('Cette action n’est pas disponible.');
     if (
       typeof id !== 'string' ||
       !/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(id)
     )
-      throw new Error('This file is unavailable.');
+      throw new Error('Ce fichier n’est pas disponible.');
     const access = await fetch(`${origin()}/api/artifacts/${id}/metadata`, {
       redirect: 'error',
       headers: headers(),
       signal: AbortSignal.timeout(10000),
     });
     await access.arrayBuffer();
-    if (!access.ok || !isEngine(event)) throw new Error('This file is no longer available.');
+    if (!access.ok || !isEngine(event)) throw new Error('Ce fichier n’est plus disponible.');
     if (action === 'save') return artifactFiles.save(id);
     if (action === 'prepare') {
       await artifactFiles.prepare(id);
       return;
     }
     const file = await artifactFiles.path(id);
-    if (!isEngine(event)) throw new Error('This action is unavailable.');
+    if (!isEngine(event)) throw new Error('Cette action n’est pas disponible.');
     if (action === 'drag')
       event.sender.startDrag({
         file: file.path,
@@ -88,9 +88,9 @@ export function registerArtifactFileHandlers({ isEngine, origin, headers, window
       });
     if (action === 'show') shell.showItemInFolder(file.path);
     if (action === 'open') {
-      if (!canOpenArtifact(file)) throw new Error('Save this file and open it from Downloads.');
+      if (!canOpenArtifact(file)) throw new Error('Enregistrez ce fichier et ouvrez-le depuis Téléchargements.');
       const failure = await shell.openPath(file.path);
-      if (failure) throw new Error('The file could not be opened.');
+      if (failure) throw new Error('Le fichier n’a pas pu être ouvert.');
     }
   });
   ipcMain.handle('nod:file:menu', (event, id, image) => {
@@ -100,7 +100,7 @@ export function registerArtifactFileHandlers({ isEngine, origin, headers, window
       !/^[a-f0-9-]{36}$/i.test(id) ||
       typeof image !== 'boolean'
     )
-      throw new Error('This action is unavailable.');
+      throw new Error('Cette action n’est pas disponible.');
     return new Promise((resolve) => {
       let chosen = null;
       const entries = [

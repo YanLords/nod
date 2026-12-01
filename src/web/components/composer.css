@@ -13,7 +13,7 @@
   min-height: 36px;
   overflow: hidden;
   border: 1px solid transparent;
-  border-radius: var(--control-radius);
+  border-radius: var(--radius);
   background: var(--surface-subtle);
   color: var(--foreground);
 }
@@ -77,7 +77,7 @@
   margin-right: 3px;
   padding: 4px;
   border: 0;
-  border-radius: var(--control-radius);
+  border-radius: var(--radius);
   background: none;
   color: var(--muted-foreground);
 }

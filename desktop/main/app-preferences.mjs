@@ -14,11 +14,11 @@ const fields = Object.keys(defaults);
 
 function validate(input, complete = false) {
   if (!input || typeof input !== 'object' || Array.isArray(input))
-    throw new Error('Check your preferences and try again.');
+    throw new Error('Vérifiez vos préférences et réessayez.');
   if (Object.keys(input).some((field) => !fields.includes(field)))
-    throw new Error('These preferences are not supported.');
+    throw new Error('Ces préférences ne sont pas prises en charge.');
   if (complete && fields.some((field) => !Object.hasOwn(input, field)))
-    throw new Error('Nod could not read your preferences.');
+    throw new Error('Nod n’a pas pu lire vos préférences.');
   const result = { ...input };
   if (Object.hasOwn(result, 'locale') && result.locale !== null) {
     try {
@@ -27,7 +27,7 @@ function validate(input, complete = false) {
       if (!locale || !Intl.DateTimeFormat.supportedLocalesOf(locale).length) throw new Error();
       result.locale = locale;
     } catch {
-      throw new Error('Choose a valid region.');
+      throw new Error('Choisissez une région valide.');
     }
   }
   if (Object.hasOwn(result, 'timeZone') && result.timeZone !== null) {
@@ -40,25 +40,25 @@ function validate(input, complete = false) {
         throw new Error();
       new Intl.DateTimeFormat('en', { timeZone: result.timeZone });
     } catch {
-      throw new Error('Choose a valid time zone.');
+      throw new Error('Choisissez un fuseau horaire valide.');
     }
   }
   if (Object.hasOwn(result, 'hourCycle') && !['auto', 'h12', 'h23'].includes(result.hourCycle))
-    throw new Error('Choose a supported clock format.');
+    throw new Error('Choisissez un format d’horloge pris en charge.');
   if (Object.hasOwn(result, 'quietHoursEnabled') && typeof result.quietHoursEnabled !== 'boolean')
-    throw new Error('Choose whether quiet hours are enabled.');
+    throw new Error('Choisissez si les heures calmes sont activées.');
   for (const field of ['quietStart', 'quietEnd'])
     if (
       Object.hasOwn(result, field) &&
       (typeof result[field] !== 'string' || !/^([01]\d|2[0-3]):[0-5]\d$/.test(result[field]))
     )
-      throw new Error('Choose a valid quiet-hours time.');
+      throw new Error('Choisissez une heure valide pour les heures calmes.');
   return result;
 }
 
 function fromServer(value) {
   if (!value || typeof value !== 'object' || Array.isArray(value))
-    throw new Error('Nod could not read your preferences.');
+    throw new Error('Nod n’a pas pu lire vos préférences.');
   return validate(
     Object.fromEntries(
       fields.filter((field) => Object.hasOwn(value, field)).map((field) => [field, value[field]]),
@@ -86,7 +86,7 @@ export function createAppPreferencesStore(path, { request, isReady }) {
         pending: validate(value.pending),
       };
     } catch (error) {
-      if (error.code !== 'ENOENT') throw new Error('Nod could not open its saved preferences.');
+      if (error.code !== 'ENOENT') throw new Error('Nod n’a pas pu ouvrir ses préférences enregistrées.');
       state = { version: 1, cached: null, pending: {} };
     }
   }
@@ -105,7 +105,7 @@ export function createAppPreferencesStore(path, { request, isReady }) {
   }
   async function synchronize() {
     const response = await request('/api/preferences', { method: 'GET', redirect: 'error' });
-    if (!response.ok) throw new Error('Nod could not read your preferences.');
+    if (!response.ok) throw new Error('Nod n’a pas pu lire vos préférences.');
     const cached = fromServer(await response.json());
     if (JSON.stringify(cached) !== JSON.stringify(state.cached)) await write({ ...state, cached });
     if (!Object.keys(state.pending).length) return;
@@ -115,7 +115,7 @@ export function createAppPreferencesStore(path, { request, isReady }) {
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify(state.pending),
     });
-    if (!saved.ok) throw new Error('Nod could not apply your saved preferences.');
+    if (!saved.ok) throw new Error('Nod n’a pas pu appliquer vos préférences enregistrées.');
     await write({ version: 1, cached: fromServer(await saved.json()), pending: {} });
   }
   return {
@@ -144,7 +144,7 @@ export function createAppPreferencesStore(path, { request, isReady }) {
         } catch {
           if (Object.keys(state.pending).length)
             throw Object.assign(
-              new Error('Nod could not apply your saved preferences. Try again.'),
+              new Error('Nod n’a pas pu appliquer vos préférences enregistrées. Réessayez.'),
               {
                 code: 'PREFERENCES_SYNC_REQUIRED',
               },

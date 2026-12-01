@@ -12,7 +12,7 @@
   width: 100%;
   min-height: 58px;
   padding: 8px 12px;
-  border-radius: var(--control-radius);
+  border-radius: var(--radius);
   text-align: left;
   white-space: normal;
 }
@@ -71,7 +71,7 @@
   min-height: 112px;
   padding: 20px;
   border: 1px solid var(--border);
-  border-radius: var(--dialog-radius);
+  border-radius: var(--radius);
   background: var(--surface);
   color: var(--foreground);
   font: inherit;
@@ -111,7 +111,7 @@
   width: 40px;
   height: 40px;
   flex: none;
-  border-radius: var(--card-radius);
+  border-radius: var(--radius);
   background: var(--control);
 }
 @media (max-width: 640px) {
@@ -377,7 +377,7 @@
   display: inline-flex;
   gap: 2px;
   padding: 3px;
-  border-radius: 10px;
+  border-radius: var(--radius);
   background: var(--control);
 }
 .vault-seg > button {
@@ -387,7 +387,7 @@
   height: 30px;
   padding: 0 12px;
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--radius);
   background: transparent;
   color: var(--muted-foreground);
   font-size: var(--text-control);
@@ -425,7 +425,7 @@
   width: 100%;
   padding: 8px 12px;
   border: 0;
-  border-radius: 12px;
+  border-radius: var(--radius);
   background: transparent;
   color: inherit;
   font: inherit;
@@ -482,7 +482,7 @@ button.vault-use:focus-visible {
 }
 .vault-pill {
   padding: 2px 10px;
-  border-radius: var(--radius-full);
+  border-radius: var(--radius);
   background: var(--control);
   color: var(--muted-foreground);
   font-size: 12px;

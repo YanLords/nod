@@ -89,7 +89,7 @@
   max-width: min(260px, calc(100% - 24px));
   padding: 10px 12px;
   border: 1px solid var(--border);
-  border-radius: var(--card-radius);
+  border-radius: var(--radius);
   background: var(--surface);
   box-shadow: var(--shadow-sm);
   pointer-events: none;

@@ -182,7 +182,8 @@ const ArtifactView = memo(function ArtifactView({
         <SharedMessageCard item={item} />
       </div>
     );
-  if (!kind) return <PreviewUnavailable item={item} message="No preview for this file type" />;
+  if (!kind)
+    return <PreviewUnavailable item={item} message="Aucun aperçu pour ce type de fichier" />;
   if (kind === 'sticker')
     return (
       <div className="artifact-stage is-sticker">
@@ -512,7 +513,7 @@ function ArtifactDrawer({
                   <ChevronDown size={12} aria-hidden="true" />
                   <Tooltip content={current.name}>
                     <select
-                      aria-label="Choose a file"
+                      aria-label="Choisir un fichier"
                       value={current.id}
                       onChange={(event) => onSelect(event.target.value)}
                     >
@@ -582,8 +583,8 @@ function ArtifactDrawer({
               <Button
                 variant="ghost"
                 size="icon"
-                aria-label={copied ? 'Copied' : 'Copy contents'}
-                title={copied ? 'Copied' : 'Copy contents'}
+                aria-label={copied ? 'Copié' : 'Copier le contenu'}
+                title={copied ? 'Copié' : 'Copier le contenu'}
                 onClick={() => void copy()}
               >
                 {copied ? <Check size={16} /> : <Copy size={16} />}
@@ -594,9 +595,9 @@ function ArtifactDrawer({
               variant="ghost"
               size="icon"
               className="artifact-drawer-expand"
-              aria-label={expanded ? 'Show chat' : 'Full width'}
+              aria-label={expanded ? 'Afficher la discussion' : 'Pleine largeur'}
               aria-pressed={expanded}
-              title={expanded ? 'Show chat' : 'Full width'}
+              title={expanded ? 'Afficher la discussion' : 'Pleine largeur'}
               onClick={() => setExpanded((value) => !value)}
             >
               {expanded ? <Minimize2 size={16} /> : <Maximize2 size={16} />}
@@ -604,7 +605,7 @@ function ArtifactDrawer({
             <Button
               variant="ghost"
               size="icon"
-              aria-label="Close preview"
+              aria-label="Fermer l’aperçu"
               title="Close"
               shortcut="Esc"
               onClick={close}

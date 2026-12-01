@@ -7,7 +7,7 @@
   min-height: 92px;
   padding: 20px;
   border: 1px solid var(--border);
-  border-radius: var(--dialog-radius);
+  border-radius: var(--radius);
   background: var(--surface);
 }
 .integration-card-logo {

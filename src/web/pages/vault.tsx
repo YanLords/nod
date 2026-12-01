@@ -18,7 +18,7 @@ import { Loading, Notice, SearchField } from '../components/ui';
 function subtitle(item: VaultListEntry) {
   if (item.kind === 'card')
     return `${item.brand} •••• ${item.last4} · ${formatCardExpiry(item.expiryMonth, item.expiryYear)}`;
-  if (item.unreadable) return 'Can’t be opened';
+  if (item.unreadable) return 'Impossible à ouvrir';
   return item.username || originLabel(item.origin);
 }
 
@@ -186,7 +186,7 @@ export function Vault({ hidden = false }: { hidden?: boolean }) {
   const detail = adding ? (
     <VaultSurface
       key={`new-${adding}`}
-      label={adding === 'card' ? 'New payment card' : 'New login'}
+      label={adding === 'card' ? 'Nouvelle carte de paiement' : 'Nouvel identifiant'}
       autoFocus={false}
       onClose={closeAdd}
     >
@@ -208,7 +208,7 @@ export function Vault({ hidden = false }: { hidden?: boolean }) {
       entry={selected}
       visible={!hidden}
       autoFocus={chosen && selectedId === selected.id}
-      backLabel={backToUsage ? 'Usage' : 'Vault'}
+      backLabel={backToUsage ? 'Utilisation' : 'Coffre'}
       onClose={closeDetail}
       onSaved={(entry) => {
         save(entry);
@@ -239,7 +239,7 @@ export function Vault({ hidden = false }: { hidden?: boolean }) {
           <PageTitle path="/vault" />
           <div className="secondary-heading-actions">
             <ActionMenu
-              label="Add to Vault"
+              label="Ajouter au coffre"
               open={menu}
               onOpenChange={setMenu}
               contentClassName="vault-new-menu"
@@ -251,17 +251,17 @@ export function Vault({ hidden = false }: { hidden?: boolean }) {
               trigger={
                 <button ref={newTrigger} type="button" className="button button-primary button-sm">
                   <Plus size={16} aria-hidden="true" />
-                  Add
+                  Ajouter
                 </button>
               }
             >
               <ActionMenuItem onClick={() => start('login')}>
                 <Globe size={16} aria-hidden="true" />
-                Login
+                Identifiant
               </ActionMenuItem>
               <ActionMenuItem onClick={() => start('card')}>
                 <CreditCard size={16} aria-hidden="true" />
-                Payment card
+                Carte de paiement
               </ActionMenuItem>
               <ActionMenuItem
                 onClick={() => {
@@ -272,7 +272,7 @@ export function Vault({ hidden = false }: { hidden?: boolean }) {
                 }}
               >
                 <Import size={16} aria-hidden="true" />
-                Import passwords
+                Importer des mots de passe
               </ActionMenuItem>
             </ActionMenu>
           </div>
@@ -283,26 +283,26 @@ export function Vault({ hidden = false }: { hidden?: boolean }) {
         {!pageMode && empty && (
           <div className="statement vault-start">
             <p className="statement-summary">
-              Nod has <b>no logins</b> and <b>no cards</b> yet.
+              Nod n’a encore <b>aucun identifiant</b> ni <b>aucune carte</b>.
             </p>
             <div className="vault-doors">
               {[
                 {
                   icon: Import,
-                  label: 'Import passwords',
-                  detail: 'From Chrome, 1Password or another manager',
+                  label: 'Importer des mots de passe',
+                  detail: 'Depuis Chrome, 1Password ou un autre gestionnaire',
                   run: () => setImporting(true),
                 },
                 {
                   icon: KeyRound,
-                  label: 'Add a login',
-                  detail: 'Nod signs in when a task needs it',
+                  label: 'Ajouter un identifiant',
+                  detail: 'Nod se connecte lorsqu’une tâche en a besoin',
                   run: () => start('login'),
                 },
                 {
                   icon: CreditCard,
-                  label: 'Add a card',
-                  detail: 'You approve each payment with its security code',
+                  label: 'Ajouter une carte',
+                  detail: 'Vous approuvez chaque paiement avec son code de sécurité',
                   run: () => start('card'),
                 },
               ].map(({ icon: Icon, label, detail, run }) => (
@@ -326,11 +326,11 @@ export function Vault({ hidden = false }: { hidden?: boolean }) {
               type="search"
               value={query}
               placeholder="Search"
-              aria-label="Search logins and cards"
+              aria-label="Rechercher des identifiants et des cartes"
               onChange={(event) => setQuery(event.target.value)}
             />
             {!entries ? (
-              loading && <Loading label="Opening logins and cards…" />
+              loading && <Loading label="Ouverture des identifiants et cartes…" />
             ) : visible.length ? (
               <div className="vault-items">{visible.map(row)}</div>
             ) : (

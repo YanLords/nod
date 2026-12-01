@@ -46,7 +46,7 @@ function BackToChat({ onClose }: { onClose?(): void }) {
           } else returnToChat(event);
         }}
       >
-        Back to chat
+        Retour à la discussion
       </a>
     </Button>
   );
@@ -94,7 +94,9 @@ function PaymentForm({ id, embedded, onClose }: PrivateFormProps) {
         }
       } catch {
         if (!controller.signal.aborted && version === updates.current)
-          setError('This payment request is unavailable. Ask Nod to check the checkout.');
+          setError(
+            'Cette demande de paiement n’est pas disponible. Demandez à Nod de vérifier le paiement.',
+          );
       }
     };
     void refresh();
@@ -133,12 +135,14 @@ function PaymentForm({ id, embedded, onClose }: PrivateFormProps) {
         cache: 'no-store',
         signal: controller.signal,
       });
-      if (result.ok !== true) throw new Error('Unconfirmed payment submission');
+      if (result.ok !== true) throw new Error('Envoi du paiement non confirmé');
       if (!controller.signal.aborted) setStatus('submitted');
     } catch {
       if (!controller.signal.aborted) {
         setStatus('uncertain');
-        setError('The result is not confirmed. Ask Nod to check the order before another attempt.');
+        setError(
+          'Le résultat n’est pas confirmé. Demandez à Nod de vérifier la commande avant une nouvelle tentative.',
+        );
         try {
           const result = await api<{ status: PaymentStatus; notEntered?: boolean }>(
             `${path}/status`,
@@ -171,37 +175,40 @@ function PaymentForm({ id, embedded, onClose }: PrivateFormProps) {
       >
         <h1>
           {notEntered
-            ? 'Stopped before entry'
+            ? 'Arrêté avant la saisie'
             : status === 'submitted'
-              ? 'Card submitted'
+              ? 'Carte envoyée'
               : status === 'uncertain'
-                ? 'The result is unknown.'
+                ? 'Le résultat est inconnu.'
                 : status === 'expired'
-                  ? 'This payment request has expired.'
-                  : 'Approve payment'}
+                  ? 'Cette demande de paiement a expiré.'
+                  : 'Approuver le paiement'}
         </h1>
         {saving || status === 'entering' ? (
-          <Loading label="Submitting your card…" />
+          <Loading label="Envoi de votre carte…" />
         ) : status === 'submitted' ? (
-          <p>Nod will check the result and continue your task in the same conversation.</p>
+          <p>Nod vérifiera le résultat et poursuivra votre tâche dans la même conversation.</p>
         ) : notEntered ? (
           <p>
-            No values were entered in this step. Return to chat if you want to start a new payment.
+            Aucune valeur n’a été saisie à cette étape. Revenez à la discussion si vous voulez
+            lancer un nouveau paiement.
           </p>
         ) : status === 'uncertain' ? (
           <p>
-            The card may have reached the website. Ask Nod to check the order before another
-            attempt.
+            La carte a peut-être été transmise au site. Demandez à Nod de vérifier la commande avant
+            une autre tentative.
           </p>
         ) : status === 'expired' ? (
-          <p>Return to chat to check the checkout and request a new approval.</p>
+          <p>
+            Revenez à la discussion pour vérifier le paiement et demander une nouvelle approbation.
+          </p>
         ) : request && status === 'pending' ? (
           <form className="form-stack" autoComplete="off" onSubmit={(event) => void submit(event)}>
             <p>
               {request.amount} at {originLabel(request.origin)} with {request.card}
             </p>
             <p>Card details go to {request.destinations.map(originLabel).join(' and ')}.</p>
-            <Field label="Security code">
+            <Field label="Code de sécurité">
               <Input
                 name="code"
                 type="password"
@@ -220,7 +227,7 @@ function PaymentForm({ id, embedded, onClose }: PrivateFormProps) {
             </Button>
           </form>
         ) : (
-          !error && <Loading label="Opening secure payment…" />
+          !error && <Loading label="Ouverture du paiement sécurisé…" />
         )}
         {error && <Notice>{error}</Notice>}
         <BackToChat onClose={onClose} />

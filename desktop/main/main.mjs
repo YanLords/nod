@@ -313,11 +313,11 @@ let status = {
   unlockingKeys: false,
   phase: 'idle',
   stage: 'computer',
-  message: 'Set up Nod on your computer.',
+  message: 'Configurez Nod sur votre ordinateur.',
   runtime: {
     phase: 'idle',
     stage: 'computer',
-    message: 'Your computer will prepare in the background.',
+    message: 'Votre ordinateur se prépare en arrière-plan.',
     needsRuntimeArchive: false,
   },
 };
@@ -514,7 +514,7 @@ async function installWslOnce() {
       runtime: {
         ...status.runtime,
         message:
-          'Restart your PC to finish installing WSL. Nod’s browser and workspace start after that.',
+          'Redémarrez votre PC pour terminer l’installation de WSL. Le navigateur et l’espace de travail de Nod démarrent ensuite.',
         needsWsl: false,
       },
     });
@@ -557,7 +557,7 @@ const readinessNotice = createReadinessNotice({
     if (!Notification.isSupported() || isQuietTime(saved.preferences)) return true;
     const notification = new Notification({
       silent: !preferences.notificationSound,
-      title: 'Nod is ready',
+      title: 'Nod est prêt',
       icon: notificationIcon,
       body: onboardingCompleted ? 'You can chat with Nod now.' : 'Come back to finish setup.',
     });
@@ -599,7 +599,7 @@ function updateReadinessNotice() {
 }
 
 function bounded(value, limit = 2000) {
-  let message = String(value || 'The operation could not be completed.');
+  let message = String(value || 'L’opération n’a pas pu être terminée.');
   const mask = createLiteralMasker([
     [profileRoot, '<profile>'],
     [profileRoot.replaceAll('\\', '/'), '<profile>'],
@@ -630,7 +630,8 @@ function update(value) {
     delete status.details;
   for (const window of [setupWindow, engineWindow])
     if (window && !window.isDestroyed()) window.webContents.send('nod:status', status);
-  if (tray) tray.setToolTip(`Nod — ${status.phase === 'ready' ? 'Running' : status.message}`);
+  if (tray)
+    tray.setToolTip(`Nod — ${status.phase === 'ready' ? 'En cours d’exécution' : status.message}`);
   refreshTray();
   showDownloadProgress();
   updateReadinessNotice();
@@ -1040,11 +1041,11 @@ function saveEngineDownload(event, item, sender, frame) {
     onError: async (recoveryPath) => {
       const { response } = await dialog.showMessageBox({
         type: 'warning',
-        message: 'Nod could not save the file to Downloads.',
+        message: 'Nod n’a pas pu enregistrer le fichier dans Téléchargements.',
         detail: recoveryPath
           ? 'The downloaded file is available in a temporary folder.'
           : 'Try downloading the file again.',
-        buttons: recoveryPath ? ['Show file', 'Close'] : ['OK'],
+        buttons: recoveryPath ? ['Afficher le fichier', 'Fermer'] : ['OK'],
         cancelId: recoveryPath ? 1 : 0,
         noLink: true,
       });
@@ -1072,12 +1073,12 @@ function trustedAppURL(value) {
 }
 
 function allowSetup(event) {
-  if (!isSetup(event)) throw new Error('This action is unavailable.');
+  if (!isSetup(event)) throw new Error('Cette action n’est pas disponible.');
 }
 
 function allowLocalRuntime(event) {
   if (!isSetup(event) && !(isEngine(event) && !remoteConnection))
-    throw new Error('This action is unavailable.');
+    throw new Error('Cette action n’est pas disponible.');
 }
 
 async function openExternal(value) {
@@ -1085,10 +1086,10 @@ async function openExternal(value) {
   try {
     url = new URL(value);
   } catch {
-    throw new Error('This link is unavailable.');
+    throw new Error('Ce lien n’est pas disponible.');
   }
   if (!['https:', 'http:'].includes(url.protocol) || url.username || url.password)
-    throw new Error('This link is unavailable.');
+    throw new Error('Ce lien n’est pas disponible.');
   const bot = /^\/([A-Za-z0-9_]{1,64})$/.exec(url.pathname)?.[1];
   const start = url.searchParams.get('start');
   if (
@@ -1243,8 +1244,8 @@ function showSettings(section = 'general', loading = false) {
     update({ windowError: 'Nod could not open setup. Try again.' });
     void dialog.showMessageBox({
       type: 'error',
-      message: 'Nod could not open setup.',
-      detail: 'Close and reopen Nod to try again. Your progress is saved.',
+      message: 'Nod n’a pas pu ouvrir la configuration.',
+      detail: 'Fermez et rouvrez Nod pour réessayer. Votre progression est enregistrée.',
       buttons: ['OK'],
     });
   };
@@ -1995,7 +1996,7 @@ async function checkRemoteConnection(connection) {
 }
 
 async function startRemote(connection) {
-  update({ remote: true, phase: 'starting', message: 'Connecting to your server.' });
+  update({ remote: true, phase: 'starting', message: 'Connexion à votre serveur.' });
   const connected = await checkRemoteConnection(connection);
   if (quitting) return;
   remoteConnection = { url: connected.url, token: connected.token, owner: connected.owner };
@@ -2022,10 +2023,10 @@ async function startRemote(connection) {
   });
   update({
     phase: 'ready',
-    message: 'Connected to your server.',
+    message: 'Connecté à votre serveur.',
     needsServerConnection: false,
     engineReady: true,
-    runtime: { phase: 'ready', message: 'Your server is ready.' },
+    runtime: { phase: 'ready', message: 'Votre serveur est prêt.' },
   });
   synchronizeNotifications();
   if (!openedInBackground || openWindow()) showEngine();
@@ -2057,7 +2058,7 @@ async function startRemote(connection) {
 }
 
 async function saveConnection(input) {
-  if (quitting) throw new Error('Nod is closing.');
+  if (quitting) throw new Error('Nod se ferme.');
   if (input !== null) {
     if (!input || typeof input !== 'object' || Array.isArray(input))
       throw new Error('Enter your server address and authentication token.');
@@ -2187,9 +2188,9 @@ async function turnOff() {
   if (stopping) {
     const { response } = await dialog.showMessageBox({
       type: 'warning',
-      message: 'Turn off Nod?',
+      message: 'Éteindre Nod ?',
       detail: stopping,
-      buttons: ['Turn Off', 'Cancel'],
+      buttons: ['Éteindre', 'Annuler'],
       defaultId: 0,
       cancelId: 1,
       noLink: true,
@@ -2230,7 +2231,7 @@ async function showKeptOnNotice() {
     return;
   await settings.saveKeptOnNotice();
   const notification = new Notification({
-    title: 'Nod is still on',
+    title: 'Nod est toujours allumé',
     icon: notificationIcon,
     body: `Open it or turn it off from the ${process.platform === 'darwin' ? 'menu bar' : 'tray'}.`,
     silent: !preferences.notificationSound,
@@ -2328,7 +2329,7 @@ async function transferWelcome() {
     if (computerState?.error?.code === 'NOD_WSL_REQUIRED') void installWslOnce();
     update({
       phase: engineReady ? 'ready' : 'preparing',
-      message: engineReady ? 'Nod is running on your computer.' : status.runtime.message,
+      message: engineReady ? 'Nod fonctionne sur votre ordinateur.' : status.runtime.message,
       error: undefined,
     });
     if (pendingFeedback || foregroundWindow()) showEngine();
@@ -2346,8 +2347,8 @@ async function transferWelcome() {
 }
 
 async function saveRendererSettings(event, value) {
-  if (!isSetup(event) && !isEngine(event)) throw new Error('This action is unavailable.');
-  if (quitting) throw new Error('Nod is closing.');
+  if (!isSetup(event) && !isEngine(event)) throw new Error('Cette action n’est pas disponible.');
+  if (quitting) throw new Error('Nod se ferme.');
   const allowed = ['theme', 'notifications', 'notificationSound', 'launchAtLogin', 'keepAwake'];
   if (isEngine(event) && value?.onboardingCompleted === true && Object.keys(value).length === 1) {
     if (!remoteConnection) await reconcileLocalSetup(true);
@@ -2406,7 +2407,7 @@ async function saveRendererSettings(event, value) {
   applyPreferences(saved);
   if (confirmNotifications) showNotificationConfirmation();
   for (const window of engineWindows) deliverAppLink(window);
-  if (!['preparing', 'starting', 'error'].includes(status.phase)) update({ message: 'Ready.' });
+  if (!['preparing', 'starting', 'error'].includes(status.phase)) update({ message: 'Prêt.' });
   return readDesktopSettings();
 }
 
@@ -2421,7 +2422,7 @@ async function accountSetupComplete() {
 
 async function reconcileLocalSetup(required = false) {
   if (remoteConnection || !engine || !enginePreferencesReady || quitting)
-    throw new Error('Local setup is unavailable.');
+    throw new Error('La configuration locale n’est pas disponible.');
   const activeEngine = engine;
   const completed = await accountSetupComplete();
   const saved = await settings.get();
@@ -2445,16 +2446,16 @@ async function reconcileLocalSetup(required = false) {
 
 async function finishEnginePreparation() {
   await appPreferences.sync();
-  if (quitting || !engine) throw new Error(engineFailure || 'Nod is closing.');
+  if (quitting || !engine) throw new Error(engineFailure || 'Nod se ferme.');
   await reconcileLocalSetup();
-  if (quitting || !engine) throw new Error(engineFailure || 'Nod is closing.');
+  if (quitting || !engine) throw new Error(engineFailure || 'Nod se ferme.');
   engineReady = true;
   sendComputerState();
   if (computerState?.error?.code === 'NOD_WSL_REQUIRED') void installWslOnce();
   update({
     phase: 'ready',
     stage: 'ready',
-    message: 'Nod is running on your computer.',
+    message: 'Nod fonctionne sur votre ordinateur.',
     progress: undefined,
     secondsLeft: undefined,
     engineReady: true,
@@ -2510,7 +2511,7 @@ function updateFailureDetails(error) {
     current = current.cause
   ) {
     seen.add(current);
-    let text = String(current.message || 'The update operation failed.').slice(0, 8000);
+    let text = String(current.message || 'L’opération de mise à jour a échoué.').slice(0, 8000);
     const start = text.indexOf('{');
     let details;
     if (start >= 0) {
@@ -2596,9 +2597,9 @@ async function openUpdateDownload() {
       await updateEvent('download-page-failed', { message: detail });
       const { response } = await dialog.showMessageBox({
         type: 'info',
-        message: 'Nod could not open the download page.',
+        message: 'Nod n’a pas pu ouvrir la page de téléchargement.',
         detail: `${detail}\n\nhttps://nod.n8n.io/docs/get-started/install-desktop/`,
-        buttons: ['Try again', quitting ? 'Quit Nod' : 'Not now'],
+        buttons: ['Réessayer', quitting ? 'Quitter Nod' : 'Pas maintenant'],
         defaultId: 1,
         cancelId: 1,
         noLink: true,
@@ -2641,18 +2642,21 @@ function waitForMacInstaller() {
 
 function updateMenuLabel() {
   return macInstallerBusy
-    ? 'Waiting for update installer…'
+    ? 'En attente de l’installateur de mise à jour…'
     : updatePhase === 'downloading' && updateProgress !== undefined
       ? `Downloading update… ${updateProgress}%`
       : {
           checking: 'Checking for updates…',
           preparing: 'Preparing update…',
           downloading: 'Downloading update…',
-        }[updatePhase] || (updateFailure ? 'Update Failed. Try Again…' : 'Check for Updates…');
+        }[updatePhase] ||
+        (updateFailure ? 'Échec de la mise à jour. Réessayer…' : 'Rechercher des mises à jour…');
 }
 
 function restartMenuLabel() {
-  return updates?.ready ? `Restart to update to ${updates.ready.version}…` : 'Restart to update…';
+  return updates?.ready
+    ? `Redémarrer pour mettre à jour vers ${updates.ready.version}…`
+    : 'Redémarrer pour mettre à jour…';
 }
 
 function trayStatus() {
@@ -2676,9 +2680,9 @@ function refreshTray() {
         ]
       : []),
     { type: 'separator' },
-    { label: 'Open Nod', click: showEngine },
-    { label: 'Settings…', click: () => showSettings() },
-    { label: 'Report bug…', click: showFeedback },
+    { label: 'Ouvrir Nod', click: showEngine },
+    { label: 'Réglages…', click: () => showSettings() },
+    { label: 'Signaler un bug…', click: showFeedback },
     {
       label: updateMenuLabel(),
       enabled: Boolean(updates) && !checkingUpdates && !macInstallerBusy,
@@ -2691,10 +2695,10 @@ function refreshTray() {
       click: () => void checkForUpdates(true, true),
     },
     ...(process.platform === 'win32'
-      ? [{ label: 'Replay onboarding…', click: replayOnboarding }]
+      ? [{ label: 'Rejouer l’intégration…', click: replayOnboarding }]
       : []),
     { type: 'separator' },
-    { label: 'Turn Off Nod', click: () => void turnOff() },
+    { label: 'Éteindre Nod', click: () => void turnOff() },
   ];
   const key = JSON.stringify(items.map(({ label, enabled, visible }) => [label, enabled, visible]));
   if (key === trayKey) return;
@@ -2779,7 +2783,7 @@ async function checkForUpdates(manual = true, restartReady = false, confirmed = 
         if (quitting) return;
         if (!candidate) {
           if (updateRequestedManually)
-            await dialog.showMessageBox({ message: 'Nod is up to date.', buttons: ['OK'] });
+            await dialog.showMessageBox({ message: 'Nod est à jour.', buttons: ['OK'] });
           return;
         }
         if (candidate.command) {
@@ -2793,7 +2797,7 @@ async function checkForUpdates(manual = true, restartReady = false, confirmed = 
         if (!updateRestartConfirmed) {
           const { response } = await dialog.showMessageBox({
             message: `Nod ${candidate.version} is ready.`,
-            buttons: ['Restart', 'Later'],
+            buttons: ['Redémarrer', 'Plus tard'],
             defaultId: 1,
             cancelId: 1,
             noLink: true,
@@ -2826,9 +2830,13 @@ async function checkForUpdates(manual = true, restartReady = false, confirmed = 
         if (!updateRequestedManually && !restarting) throw error;
         const { response } = await dialog.showMessageBox({
           type: 'info',
-          message: restarting ? 'Couldn’t restart Nod' : 'Couldn’t update Nod',
+          message: restarting ? 'Impossible de redémarrer Nod' : 'Impossible de mettre à jour Nod',
           detail: `${message}\n\nYou can keep using Nod.`,
-          buttons: [restarting ? 'Retry restart' : 'Try again', 'Download Nod', 'Not now'],
+          buttons: [
+            restarting ? 'Réessayer le redémarrage' : 'Réessayer',
+            'Télécharger Nod',
+            'Pas maintenant',
+          ],
           defaultId: 2,
           cancelId: 2,
           noLink: true,
@@ -2850,7 +2858,7 @@ async function announcePackageUpdate(candidate) {
     const { response } = await dialog.showMessageBox({
       message: `Nod ${candidate.version} is available.`,
       detail: `Update Nod from a terminal:\n\n${candidate.command}`,
-      buttons: ['Copy command', 'OK'],
+      buttons: ['Copier la commande', 'OK'],
       defaultId: 1,
       cancelId: 1,
       noLink: true,
@@ -2921,7 +2929,7 @@ async function restartForUpdate() {
   if (quitting) return;
   void updateEvent('restart-requested', { version: updates?.ready?.version });
   if (!(await confirmRestart())) return updateEvent('restart-deferred');
-  update({ phase: 'updating', message: 'Updating…' });
+  update({ phase: 'updating', message: 'Mise à jour…' });
   const window = [engineWindow, setupWindow].find((item) => item && !item.isDestroyed());
   if (engineWindow && !engineWindow.isDestroyed()) engineWindow.show();
   else await showSettings('general', true);
@@ -3001,11 +3009,13 @@ async function confirmRestart() {
   const work = Array.isArray(running) ? workNames(running) : [];
   const { response } = await dialog.showMessageBox({
     type: 'warning',
-    message: work.length ? 'Nod is still working.' : 'Nod could not check its current work.',
+    message: work.length
+      ? 'Nod travaille encore.'
+      : 'Nod n’a pas pu vérifier son travail en cours.',
     detail: work.length
       ? `Restarting now stops ${new Intl.ListFormat('en').format(work)}. You can ask Nod to continue afterwards.`
       : 'Restarting now may stop a task in progress.',
-    buttons: ['Restart now', 'Later'],
+    buttons: ['Redémarrer maintenant', 'Plus tard'],
     defaultId: 1,
     cancelId: 1,
     noLink: true,
@@ -3103,10 +3113,10 @@ async function removeAllData() {
   if (remoteConnection) return replayOnboarding();
   const { response } = await dialog.showMessageBox({
     type: 'warning',
-    message: 'Remove all data and start over?',
+    message: 'Supprimer toutes les données et recommencer ?',
     detail:
       'This permanently deletes your conversations, unsent drafts, files, memory, saved logins, cards, model and app connections, and settings from this computer. You cannot undo this.\n\nNod stays installed and restarts automatically. You will need to complete setup again.',
-    buttons: ['Remove all data', 'Cancel'],
+    buttons: ['Supprimer toutes les données', 'Annuler'],
     defaultId: 1,
     cancelId: 1,
     noLink: true,
@@ -3140,11 +3150,11 @@ async function finishQuit(complete, failure, update = false) {
       await writeDiagnostic(detail).catch(() => {});
       const { response } = await dialog.showMessageBox({
         type: 'warning',
-        message: installing ? 'Nod could not install the update.' : failure,
-        detail: `${detail}\n\n${installing ? 'Nod has stopped. Try the installation again or download Nod.' : 'Try again to finish quitting.'}`,
+        message: installing ? 'Nod n’a pas pu installer la mise à jour.' : failure,
+        detail: `${detail}\n\n${installing ? 'Nod s’est arrêté. Relancez l’installation ou téléchargez Nod.' : 'Réessayez pour terminer la fermeture.'}`,
         buttons: installing
-          ? ['Retry installation', 'Download Nod', 'Quit without updating']
-          : ['Try again', 'Quit anyway'],
+          ? ['Réessayer l’installation', 'Télécharger Nod', 'Quitter sans mettre à jour']
+          : ['Réessayer', 'Quitter quand même'],
         defaultId: installing ? 2 : 0,
         cancelId: installing ? 2 : 0,
         noLink: true,
@@ -3164,7 +3174,7 @@ async function finishQuit(complete, failure, update = false) {
 
 async function validateStart() {
   await settings.get();
-  if (quitting) throw new Error('Nod is closing.');
+  if (quitting) throw new Error('Nod se ferme.');
 }
 
 async function startEngine({ database, signal }) {
@@ -3180,14 +3190,14 @@ async function startEngine({ database, signal }) {
       });
     await stopEngine();
   }
-  if (quitting) throw new Error('Nod is closing.');
+  if (quitting) throw new Error('Nod se ferme.');
   const startup = setupWindow;
   if (startup && pendingRenderers.has(startup)) await setupWindowLoaded;
-  if (quitting || signal.aborted) throw new Error('Nod is closing.');
+  if (quitting || signal.aborted) throw new Error('Nod se ferme.');
   if (startup?.isDestroyed() || status.windowError)
     throw new Error('Nod could not open setup. Reopen the window, then try again.');
   const port = await availablePort(resumePort).catch(() => availablePort());
-  if (quitting || signal.aborted) throw new Error('Nod is closing.');
+  if (quitting || signal.aborted) throw new Error('Nod se ferme.');
   engineBound = false;
   authToken = randomBytes(32).toString('base64url');
   knownSecrets.add(authToken);
@@ -3195,11 +3205,11 @@ async function startEngine({ database, signal }) {
   update({
     phase: 'starting',
     stage: 'storage',
-    message: 'Unlocking your saved API keys…',
+    message: 'Déverrouillage de vos clés API enregistrées…',
     unlockingKeys: true,
   });
   await new Promise((accept) => setTimeout(accept, 50));
-  if (quitting || signal.aborted) throw new Error('Nod is closing.');
+  if (quitting || signal.aborted) throw new Error('Nod se ferme.');
   const providerEnvironment = await settings.environment();
   const owner = await profileOwner();
   if (providerEnvironment.NOD_VAULT_KEY) knownSecrets.add(providerEnvironment.NOD_VAULT_KEY);
@@ -3241,10 +3251,10 @@ async function startEngine({ database, signal }) {
     ...(tracesToken ? { NOD_TRACES_TOKEN: tracesToken } : {}),
     PI_CODING_AGENT_DIR: join(profileRoot, 'pi'),
   };
-  if (quitting || signal.aborted) throw new Error('Nod is closing.');
+  if (quitting || signal.aborted) throw new Error('Nod se ferme.');
   update({
     phase: 'starting',
-    message: 'Starting Nod.',
+    message: 'Démarrage de Nod.',
     needsRuntimeArchive: false,
     unlockingKeys: false,
   });
@@ -3355,7 +3365,7 @@ async function startEngine({ database, signal }) {
   while (Date.now() < deadline && engine === child && !signal.aborted) {
     if (!slow && Date.now() - started > 20_000) {
       slow = true;
-      update({ message: 'Starting Nod. This can take a few minutes.' });
+      update({ message: 'Démarrage de Nod. Cela peut prendre quelques minutes.' });
     }
     try {
       const response = await engineRequest('/api/health');
@@ -3400,7 +3410,7 @@ function restartEngine(shown) {
   engineRestarts = engineRestarts.filter((at) => now - at < 10 * 60_000);
   if (engineRestarts.length >= 3) return false;
   engineRestarts.push(now);
-  update({ phase: 'starting', message: 'Nod stopped unexpectedly. Restarting…' });
+  update({ phase: 'starting', message: 'Nod s’est arrêté de façon inattendue. Redémarrage…' });
   if (shown) showSettings('general', true);
   const timer = setTimeout(
     () => {
@@ -3429,7 +3439,7 @@ async function prepare(options = {}) {
       update({
         phase: 'starting',
         unlockingKeys: true,
-        message: 'Unlocking your saved server token…',
+        message: 'Déverrouillage du jeton de serveur enregistré…',
       });
     const connection = await settings.connection();
     if (quitting) return status;
@@ -3498,9 +3508,9 @@ function replayOnboarding() {
 
 async function chooseComputerDirectory(parent = setupWindow) {
   if (process.platform !== 'win32' || lifecycle.busy || quitting || !status.runtime.needsStorage)
-    throw new Error('This setup action is unavailable.');
+    throw new Error('Cette action de configuration n’est pas disponible.');
   const chosen = await dialog.showOpenDialog(parent, {
-    title: 'Choose a folder for Nod’s private computer',
+    title: 'Choisir un dossier pour l’ordinateur privé de Nod',
     buttonLabel: 'Use this folder',
     properties: ['openDirectory', 'createDirectory'],
   });
@@ -3518,15 +3528,17 @@ async function chooseComputerDirectory(parent = setupWindow) {
 }
 
 async function importRuntime(parent = setupWindow) {
-  if (lifecycle.busy || quitting) throw new Error('Wait for Nod to finish its current setup step.');
+  if (lifecycle.busy || quitting)
+    throw new Error('Attendez que Nod termine l’étape de configuration en cours.');
   const chosen = await dialog.showOpenDialog(parent, {
-    title: 'Choose the Nod Runtime pack',
+    title: 'Choisir le pack d’exécution de Nod',
     buttonLabel: 'Install runtime',
     properties: ['openFile'],
     filters: [{ name: 'Nod Runtime pack', extensions: ['gz', 'tgz'] }],
   });
   if (chosen.canceled || !chosen.filePaths[0] || quitting) return status;
-  if (lifecycle.busy) throw new Error('Wait for Nod to finish its current setup step.');
+  if (lifecycle.busy)
+    throw new Error('Attendez que Nod termine l’étape de configuration en cours.');
   try {
     await lifecycle.install(async ({ signal, onStatus }) => {
       const { installRuntimeArchive } = await import(
@@ -3606,9 +3618,9 @@ else {
         !app.isInApplicationsFolder()
       ) {
         const { response } = await dialog.showMessageBox({
-          message: 'Move Nod to your Applications folder?',
-          detail: 'Nod can update itself only from Applications.',
-          buttons: ['Move to Applications', 'Not Now'],
+          message: 'Déplacer Nod dans le dossier Applications ?',
+          detail: 'Nod ne peut se mettre à jour que depuis le dossier Applications.',
+          buttons: ['Déplacer dans Applications', 'Pas maintenant'],
           defaultId: 0,
           cancelId: 1,
           noLink: true,
@@ -3776,17 +3788,17 @@ else {
             label: 'Nod',
             submenu: [
               { role: 'about' },
-              { label: 'Settings…', accelerator: 'CmdOrCtrl+,', click: () => showSettings() },
-              { label: 'Report bug…', click: showFeedback },
+              { label: 'Réglages…', accelerator: 'CmdOrCtrl+,', click: () => showSettings() },
+              { label: 'Signaler un bug…', click: showFeedback },
               {
                 id: 'desktop-update',
-                label: 'Check for Updates…',
+                label: 'Rechercher des mises à jour…',
                 enabled: Boolean(updates) && !macInstallerBusy,
                 click: () => void checkForUpdates(),
               },
               {
                 id: 'desktop-restart',
-                label: 'Restart to update…',
+                label: 'Redémarrer pour mettre à jour…',
                 visible: false,
                 enabled: Boolean(updates?.ready) && !macInstallerBusy,
                 click: () => void checkForUpdates(true, true),
@@ -3794,7 +3806,7 @@ else {
               { label: 'Replay onboarding…', click: replayOnboarding },
               {
                 id: 'remove-local-data',
-                label: 'Remove all data…',
+                label: 'Supprimer toutes les données…',
                 click: () => void removeAllData(),
               },
               { type: 'separator' },
@@ -3802,13 +3814,13 @@ else {
               { role: 'hideOthers' },
               { role: 'unhide' },
               { type: 'separator' },
-              { label: 'Turn Off Nod', click: () => void turnOff() },
-              { label: 'Close Nod', accelerator: 'CmdOrCtrl+Q', click: closeApp },
+              { label: 'Éteindre Nod', click: () => void turnOff() },
+              { label: 'Fermer Nod', accelerator: 'CmdOrCtrl+Q', click: closeApp },
             ],
           },
           { role: 'editMenu' },
           {
-            label: 'View',
+            label: 'Présentation',
             submenu: [
               { role: 'reload' },
               ...(!app.isPackaged ? [{ role: 'forceReload' }, { role: 'toggleDevTools' }] : []),
@@ -3837,25 +3849,26 @@ else {
           : isEngine(event)
             ? [...engineWindows].find((candidate) => candidate.webContents === event.sender)
             : undefined;
-        if (!window) throw new Error('This action is unavailable.');
+        if (!window) throw new Error('Cette action n’est pas disponible.');
         const present = pendingRenderers.get(window);
         pendingRenderers.delete(window);
         present?.();
       });
       ipcMain.handle('nod:status', (event) => {
-        if (!isSetup(event) && !isEngine(event)) throw new Error('This action is unavailable.');
+        if (!isSetup(event) && !isEngine(event))
+          throw new Error('Cette action n’est pas disponible.');
         return status;
       });
       ipcMain.handle('nod:updates:status', (event) => {
-        if (!isEngine(event)) throw new Error('This action is unavailable.');
+        if (!isEngine(event)) throw new Error('Cette action n’est pas disponible.');
         return publicUpdateStatus();
       });
       ipcMain.handle('nod:updates:download', (event) => {
-        if (!isEngine(event)) throw new Error('This action is unavailable.');
+        if (!isEngine(event)) throw new Error('Cette action n’est pas disponible.');
         return openUpdateDownload();
       });
       ipcMain.handle('nod:updates:dismiss', (event, version) => {
-        if (!isEngine(event)) throw new Error('This action is unavailable.');
+        if (!isEngine(event)) throw new Error('Cette action n’est pas disponible.');
         if (typeof version === 'number' && updateFailure?.id === version) {
           updateFailure = { ...updateFailure, dismissed: true };
           publishUpdateStatus();
@@ -3866,34 +3879,35 @@ else {
         publishUpdateStatus();
       });
       ipcMain.handle('nod:updates:retry', async (event, id) => {
-        if (!isEngine(event)) throw new Error('This action is unavailable.');
+        if (!isEngine(event)) throw new Error('Cette action n’est pas disponible.');
         if (!updateFailure || updateFailure.id !== id || checkingUpdates || quitting)
-          throw new Error('The update failure has changed. Check the update notice.');
+          throw new Error('L’échec de la mise à jour a changé. Consultez l’avis de mise à jour.');
         const restart = updateFailure.phase === 'restart';
         await checkForUpdates(true, restart, restart);
       });
       ipcMain.handle('nod:updates:restart', async (event) => {
-        if (!isEngine(event)) throw new Error('This action is unavailable.');
+        if (!isEngine(event)) throw new Error('Cette action n’est pas disponible.');
         if ((!updates?.ready && !checkingUpdates) || quitting)
-          throw new Error('No desktop update is ready.');
+          throw new Error('Aucune mise à jour du bureau n’est prête.');
         await checkForUpdates(true, true, true);
       });
       ipcMain.handle('nod:settings:get', (event) => {
-        if (!isSetup(event) && !isEngine(event)) throw new Error('This action is unavailable.');
+        if (!isSetup(event) && !isEngine(event))
+          throw new Error('Cette action n’est pas disponible.');
         return readDesktopSettings();
       });
       ipcMain.handle('nod:zoom:get', async (event) => {
-        if (!isEngine(event)) throw new Error('This action is unavailable.');
+        if (!isEngine(event)) throw new Error('Cette action n’est pas disponible.');
         await zoomStates.get(event.sender)?.loaded;
-        if (!isEngine(event)) throw new Error('This action is unavailable.');
+        if (!isEngine(event)) throw new Error('Cette action n’est pas disponible.');
         return event.sender.getZoomFactor();
       });
       ipcMain.handle('nod:zoom:set', async (event, factor) => {
-        if (!isEngine(event)) throw new Error('This action is unavailable.');
+        if (!isEngine(event)) throw new Error('Cette action n’est pas disponible.');
         if (!Number.isFinite(factor) || factor < 0.5 || factor > 3)
-          throw new Error('Choose a zoom level between 50% and 300%.');
+          throw new Error('Choisissez un niveau de zoom entre 50 % et 300 %.');
         await zoomStates.get(event.sender)?.loaded;
-        if (!isEngine(event)) throw new Error('This action is unavailable.');
+        if (!isEngine(event)) throw new Error('Cette action n’est pas disponible.');
         event.sender.setZoomFactor(factor);
         await persistZoomFactor(event.sender);
         return event.sender.getZoomFactor();
@@ -3920,13 +3934,14 @@ else {
       });
       ipcMain.handle('nod:onboarding:continue', (event) => {
         allowSetup(event);
-        if (!onboardingSetupOpen) throw new Error('This setup action is unavailable.');
+        if (!onboardingSetupOpen)
+          throw new Error('Cette action de configuration n’est pas disponible.');
         setupWindow.destroy();
         replayingProductOnboarding = onboardingCompleted;
         showEngine();
       });
       ipcMain.handle('nod:feedback:context', (event) => {
-        if (!isEngine(event)) throw new Error('This action is unavailable.');
+        if (!isEngine(event)) throw new Error('Cette action n’est pas disponible.');
         return feedbackContext();
       });
       ipcMain.handle('nod:startup-feedback:open', (event) => {
@@ -3944,7 +3959,7 @@ else {
           !startupFeedbackOpen ||
           !['context', 'review', 'send', 'status', 'repair', 'recover'].includes(action)
         )
-          throw new Error('This report action is unavailable.');
+          throw new Error('Cette action de rapport n’est pas disponible.');
         return (async () => {
           if (action === 'review') {
             await startupFeedback.request('snapshot', {
@@ -3956,7 +3971,7 @@ else {
         })();
       });
       ipcMain.handle('nod:feedback:capture', (event) => {
-        if (!isEngine(event)) throw new Error('This action is unavailable.');
+        if (!isEngine(event)) throw new Error('Cette action n’est pas disponible.');
         return captureFeedbackScreenshot(event).catch(() => null);
       });
       ipcMain.handle('nod:analytics:opening', async (event, consented, distinctId) => {
@@ -3965,7 +3980,7 @@ else {
           event.sender !== engineWindow?.webContents ||
           typeof consented !== 'boolean'
         )
-          throw new Error('This action is unavailable.');
+          throw new Error('Cette action n’est pas disponible.');
         if (!consented) {
           deferAppOpening();
           return null;
@@ -3976,7 +3991,7 @@ else {
             distinctId,
           )
         )
-          throw new Error('The analytics installation ID is invalid.');
+          throw new Error('L’identifiant d’installation des statistiques est invalide.');
         const consentVersion = appOpeningConsentVersion;
         await freshAppOpenCapture;
         if (consentVersion !== appOpeningConsentVersion) return null;
@@ -4000,28 +4015,29 @@ else {
         return opening;
       });
       ipcMain.handle('nod:preferences:get', (event) => {
-        if (!isSetup(event) && !isEngine(event)) throw new Error('This action is unavailable.');
+        if (!isSetup(event) && !isEngine(event))
+          throw new Error('Cette action n’est pas disponible.');
         return publicPreferences();
       });
       ipcMain.handle('nod:startup-log:show', async (event) => {
-        if (!isSetup(event)) throw new Error('This action is unavailable.');
+        if (!isSetup(event)) throw new Error('Cette action n’est pas disponible.');
         await writeDiagnostic(
           [status.error || status.runtime.message || status.message, status.details]
             .filter(Boolean)
             .join('\n'),
         );
-        if (!isSetup(event)) throw new Error('This action is unavailable.');
+        if (!isSetup(event)) throw new Error('Cette action n’est pas disponible.');
         shell.showItemInFolder(join(profileRoot, 'logs', 'startup.log'));
       });
       ipcMain.handle('nod:preferences:theme', async (event, theme) => {
-        if (!isEngine(event)) throw new Error('This action is unavailable.');
-        if (quitting) throw new Error('Nod is closing.');
+        if (!isEngine(event)) throw new Error('Cette action n’est pas disponible.');
+        if (quitting) throw new Error('Nod se ferme.');
         applyPreferences(await settings.save({ theme }));
         return publicPreferences();
       });
       ipcMain.handle('nod:settings:save', saveRendererSettings);
       ipcMain.handle('nod:preferences:save', async (event, value) => {
-        if (!isEngine(event)) throw new Error('This action is unavailable.');
+        if (!isEngine(event)) throw new Error('Cette action n’est pas disponible.');
         if (
           !value ||
           typeof value !== 'object' ||
@@ -4037,16 +4053,18 @@ else {
               ].includes(key),
           )
         )
-          throw new Error('These preferences are not supported.');
+          throw new Error('Ces préférences ne sont pas prises en charge.');
         await saveRendererSettings(event, value);
         return publicPreferences();
       });
       ipcMain.handle('nod:setup:get', async (event) => {
-        if (!isEngine(event) || remoteConnection) throw new Error('Local setup is unavailable.');
+        if (!isEngine(event) || remoteConnection)
+          throw new Error('La configuration locale n’est pas disponible.');
         return { preferenceStep: (await settings.get()).onboardingPreferenceStep };
       });
       ipcMain.handle('nod:setup:preferences', async (event) => {
-        if (!isEngine(event) || remoteConnection) throw new Error('Local setup is unavailable.');
+        if (!isEngine(event) || remoteConnection)
+          throw new Error('La configuration locale n’est pas disponible.');
         if ((await settings.get()).onboardingPreferenceStep === 'complete')
           return { preferenceStep: 'complete' };
         const saved = await saveRendererSettings(event, {
@@ -4056,13 +4074,16 @@ else {
         return { preferenceStep: 'complete', launchAtLogin: saved.launchAtLogin };
       });
       ipcMain.handle('nod:setup:reconcile', async (event) => {
-        if (!isEngine(event) || remoteConnection) throw new Error('Local setup is unavailable.');
+        if (!isEngine(event) || remoteConnection)
+          throw new Error('La configuration locale n’est pas disponible.');
         await reconcileLocalSetup(true);
         for (const window of engineWindows) deliverAppLink(window);
       });
       ipcMain.handle('nod:prepare', async (event, options) => {
-        if (!isSetup(event) && !isEngine(event)) throw new Error('This action is unavailable.');
-        if (isEngine(event) && remoteConnection) throw new Error('Local setup is unavailable.');
+        if (!isSetup(event) && !isEngine(event))
+          throw new Error('Cette action n’est pas disponible.');
+        if (isEngine(event) && remoteConnection)
+          throw new Error('La configuration locale n’est pas disponible.');
         if (options?.retry === true && !enginePreferencesReady) welcomeTransferError = undefined;
         if (options?.retry === true) pendingFeedback = false;
         await transferWelcome();
@@ -4091,14 +4112,14 @@ else {
       ipcMain.handle('nod:runtime:install-wsl', async (event) => {
         allowLocalRuntime(event);
         if (process.platform !== 'win32' || lifecycle.busy || quitting || !status.runtime.needsWsl)
-          throw new Error('This setup action is unavailable.');
+          throw new Error('Cette action de configuration n’est pas disponible.');
         const parent = BrowserWindow.fromWebContents(event.sender) ?? setupWindow;
         const { response } = await dialog.showMessageBox(parent, {
           type: 'question',
-          message: 'Install Windows Subsystem for Linux?',
+          message: 'Installer le sous-système Windows pour Linux ?',
           detail:
-            'Windows will ask for administrator approval. Restart your PC after installation, then open Nod again.',
-          buttons: ['Install WSL', 'Cancel'],
+            'Windows demandera une autorisation administrateur. Redémarrez votre PC après l’installation, puis ouvrez Nod à nouveau.',
+          buttons: ['Installer WSL', 'Annuler'],
           defaultId: 0,
           cancelId: 1,
           noLink: true,
@@ -4108,7 +4129,7 @@ else {
           pathToFileURL(join(engineRoot, 'desktop/runtime/windows.mjs')).href
         );
         await lifecycle.install(installWsl, { warmup: false });
-        const restart = 'Restart your PC, then open Nod again.';
+        const restart = 'Redémarrez votre PC, puis ouvrez Nod à nouveau.';
         if (engineReady)
           update({
             runtime: { ...status.runtime, phase: 'error', message: restart, needsWsl: false },
@@ -4121,31 +4142,31 @@ else {
         return chooseComputerDirectory(BrowserWindow.fromWebContents(event.sender) ?? setupWindow);
       });
       ipcMain.handle('nod:chat-read:get', (event, ownerId, threadId) => {
-        if (!isEngine(event)) throw new Error('This action is unavailable.');
+        if (!isEngine(event)) throw new Error('Cette action n’est pas disponible.');
         if (remoteConnection && ownerId !== remoteConnection.owner)
-          throw new Error('This chat does not belong to your server.');
+          throw new Error('Cette discussion n’appartient pas à votre serveur.');
         return chatReadCursors.get(remoteConnection?.cursorOwner || ownerId, threadId);
       });
       ipcMain.handle('nod:chat-read:set', async (event, ownerId, threadId, cursor) => {
-        if (!isEngine(event)) throw new Error('This action is unavailable.');
-        if (quitting) throw new Error('Nod is closing.');
+        if (!isEngine(event)) throw new Error('Cette action n’est pas disponible.');
+        if (quitting) throw new Error('Nod se ferme.');
         if (remoteConnection && ownerId !== remoteConnection.owner)
-          throw new Error('This chat does not belong to your server.');
+          throw new Error('Cette discussion n’appartient pas à votre serveur.');
         await chatReadCursors.set(remoteConnection?.cursorOwner || ownerId, threadId, cursor);
         void unreadBadge?.refresh().catch(() => {});
       });
       ipcMain.handle('nod:external', (event, url) => {
-        if (!isEngine(event)) throw new Error('This action is unavailable.');
+        if (!isEngine(event)) throw new Error('Cette action n’est pas disponible.');
         return openExternal(url);
       });
       ipcMain.handle('nod:data:remove', (event) => {
-        if (!isEngine(event)) throw new Error('This action is unavailable.');
+        if (!isEngine(event)) throw new Error('Cette action n’est pas disponible.');
         return removeAllData();
       });
       ipcMain.handle('nod:settings:open', (event, section = 'general') => {
-        if (!isEngine(event)) throw new Error('This action is unavailable.');
+        if (!isEngine(event)) throw new Error('Cette action n’est pas disponible.');
         if (!['general', 'models', 'preferences'].includes(section))
-          throw new Error('Choose a settings section.');
+          throw new Error('Choisissez une section de réglages.');
         showSettings(section);
       });
       try {

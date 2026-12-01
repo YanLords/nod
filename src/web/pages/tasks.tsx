@@ -89,7 +89,7 @@ function TaskActivity({ id }: { id: string }) {
               {event.type === 'tool_failed' && (
                 <CircleAlert size={14} aria-label="Failed" className="task-activity-failed" />
               )}
-              {event.parentRunId ? 'Helper · ' : ''}
+              {event.parentRunId ? 'Assistant · ' : ''}
               {event.summary}
               {event.site ? ` · ${event.site}` : ''}
               {event.count > 1 ? ` ×${event.count}` : ''}
@@ -109,12 +109,12 @@ function TaskCommands({ id }: { id: string }) {
     <section className="task-commands" aria-label="Workspace commands">
       <p className="task-commands-where">
         <LockKeyhole size={14} aria-hidden="true" />
-        Nod runs these in its isolated workspace. You can view them here.
+        Nod les exécute dans son espace de travail isolé. Vous pouvez les consulter ici.
       </p>
       {data.error ? (
         <Notice>{data.error}</Notice>
       ) : !data.data ? (
-        <Loading label="Loading commands…" />
+        <Loading label="Chargement des commandes…" />
       ) : !commands.length ? (
         <p className="task-preview-meta">No commands yet.</p>
       ) : (
@@ -128,7 +128,7 @@ function TaskCommands({ id }: { id: string }) {
                   : undefined
               }
             >
-              {command.helper && <small>Helper</small>}
+              {command.helper && <small>Assistant</small>}
               <WorkspaceCommandLine command={command} onOpen={() => setSelected(command.id)} />
             </li>
           ))}
@@ -163,7 +163,7 @@ export function TaskCard({ task, live }: { task: Task; live?: Activity }) {
   const startMessage = task.questionMessageId ?? task.messageId;
   const line =
     expanded && task.status === 'needs_you'
-      ? task.now || 'Waiting for your answer'
+      ? task.now || 'En attente de votre réponse'
       : taskHeadline(task);
   const showLive = live && (task.status === 'working' || task.status === 'queued') ? live : null;
   return (
@@ -266,7 +266,7 @@ export function TaskCard({ task, live }: { task: Task; live?: Activity }) {
               <Clock size={16} aria-hidden="true" />
               <span>
                 {task.closedAt
-                  ? `${task.status === 'cancelled' ? 'Stopped' : 'Finished'} ${formatDateTime(task.closedAt, format)}`
+                  ? `${task.status === 'cancelled' ? 'Arrêtée' : 'Terminée'} ${formatDateTime(task.closedAt, format)}`
                   : `Started ${formatDateTime(task.createdAt, format)}`}
               </span>
             </p>
@@ -274,19 +274,19 @@ export function TaskCard({ task, live }: { task: Task; live?: Activity }) {
               <ul className="task-facts">
                 {task.waitingFor.map((wait) => (
                   <li key={`${wait.who}:${wait.via}`}>
-                    <span>Waiting on</span>
+                    <span>En attente de</span>
                     {wait.who} · {wait.via}
                   </li>
                 ))}
                 {task.nextCheck && (
                   <li>
-                    <span>Next check</span>
+                    <span>Prochaine vérification</span>
                     {when(task.nextCheck)}
                   </li>
                 )}
                 {task.doneWhen && (
                   <li>
-                    <span>Done when</span>
+                    <span>Terminée quand</span>
                     {task.doneWhen}
                   </li>
                 )}
@@ -307,7 +307,7 @@ export function TaskCard({ task, live }: { task: Task; live?: Activity }) {
                   }}
                 >
                   <Globe2 size={16} aria-hidden="true" />
-                  Open browser
+                  Ouvrir le navigateur
                 </Button>
               ) : (
                 startMessage && (
@@ -320,7 +320,7 @@ export function TaskCard({ task, live }: { task: Task; live?: Activity }) {
                     }}
                   >
                     <MessageSquare size={16} aria-hidden="true" />
-                    Show in chat
+                    Afficher dans la discussion
                   </Button>
                 )
               )}
@@ -333,7 +333,7 @@ export function TaskCard({ task, live }: { task: Task; live?: Activity }) {
                   setShowActivity(!showActivity);
                 }}
               >
-                {showActivity ? 'Hide activity' : 'Show activity'}
+                {showActivity ? 'Masquer l’activité' : 'Afficher l’activité'}
               </Button>
               <Button
                 variant="ghost"
@@ -344,7 +344,7 @@ export function TaskCard({ task, live }: { task: Task; live?: Activity }) {
                   setShowCommands(!showCommands);
                 }}
               >
-                {showCommands ? 'Hide commands' : 'Show commands'}
+                {showCommands ? 'Masquer les commandes' : 'Afficher les commandes'}
               </Button>
               {!closed(task) && (
                 <Button
@@ -364,7 +364,7 @@ export function TaskCard({ task, live }: { task: Task; live?: Activity }) {
                     }
                   }}
                 >
-                  {stopping ? 'Stopping…' : 'Stop this task'}
+                  {stopping ? 'Arrêt…' : 'Arrêter cette tâche'}
                 </Button>
               )}
             </div>
@@ -394,7 +394,7 @@ function LoadError({
     <Notice>
       Could not load {what}. {error}{' '}
       <Button variant="ghost" size="sm" disabled={refreshing} onClick={() => void retry()}>
-        {refreshing ? 'Retrying…' : 'Try again'}
+        {refreshing ? 'Nouvel essai…' : 'Réessayer'}
       </Button>
     </Notice>
   );
@@ -438,8 +438,8 @@ export function Scheduled({
       <header className="page-heading secondary-heading">
         <PageTitle path="/tasks" />
         <div className="secondary-heading-actions">
-          <Button variant="ghost" size="sm" onClick={() => onAsk('Show my rules')}>
-            Rules
+          <Button variant="ghost" size="sm" onClick={() => onAsk('Montre-moi mes règles')}>
+            Règles
           </Button>
           {!empty && <NewPlan onAsk={onAsk} />}
         </div>
@@ -485,7 +485,7 @@ export function Scheduled({
         </details>
       )}
       {!schedules.data ? (
-        schedules.loading && <Pending label="Loading schedules…" />
+        schedules.loading && <Pending label="Chargement des planifications…" />
       ) : (
         <>
           {upcoming.length ? (
@@ -505,10 +505,10 @@ export function Scheduled({
               <span className="schedule-empty-icon" aria-hidden="true">
                 <CalendarClock size={32} />
               </span>
-              <h2 id="schedule-empty-title">Your first schedule</h2>
+              <h2 id="schedule-empty-title">Votre première planification</h2>
               <p>
-                Set up a reminder, a regular summary or a check-in. Nod will help you work out what
-                to do and when.
+                Configurez un rappel, un récapitulatif régulier ou un point de suivi. Nod vous
+                aidera à définir ce to do and when.
               </p>
               <NewPlan onAsk={onAsk} />
               <span className="schedule-empty-note">Start with a conversation.</span>

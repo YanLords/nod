@@ -78,7 +78,7 @@ export function StartupFeedback({
       await action();
     } catch (cause) {
       if (active.current)
-        setError(cause instanceof Error ? cause.message : 'The report action failed.');
+        setError(cause instanceof Error ? cause.message : 'L’action sur le rapport a échoué.');
     } finally {
       pending.current = false;
       if (active.current) setBusy(false);
@@ -101,15 +101,15 @@ export function StartupFeedback({
       }}
     >
       <DialogContent className="startup-feedback" aria-describedby={undefined} aria-busy={busy}>
-        <DialogTitle>Report a startup bug</DialogTitle>
-        <p>Nod can send this report while its background service is stopped.</p>
+        <DialogTitle>Signaler un bug au démarrage</DialogTitle>
+        <p>Nod peut envoyer ce rapport pendant que son service en arrière-plan est arrêté.</p>
         {context && (
           <p>
             Recipient:{' '}
             <strong>
               {context.recipient === 'n8n'
-                ? 'The Nod team at n8n'
-                : context.recipient || 'Reports are turned off'}
+                ? 'L’équipe Nod chez n8n'
+                : context.recipient || 'Les rapports sont désactivés'}
             </strong>
             .
           </p>
@@ -123,7 +123,7 @@ export function StartupFeedback({
         )}
         {!receipt && (
           <>
-            <label htmlFor="startup-feedback-text">What happened?</label>
+            <label htmlFor="startup-feedback-text">Que s’est-il passé ?</label>
             <textarea
               id="startup-feedback-text"
               rows={4}
@@ -145,7 +145,7 @@ export function StartupFeedback({
                   setReview(undefined);
                 }}
               />
-              Include startup report
+              Inclure le rapport de démarrage
             </label>
             <p>
               The startup report includes technical states, counts and error codes. It omits log
@@ -154,16 +154,17 @@ export function StartupFeedback({
             </p>
             {review?.content && (
               <>
-                <label htmlFor="startup-feedback-report">Exact report attachment</label>
+                <label htmlFor="startup-feedback-report">Pièce jointe du rapport exact</label>
                 <textarea id="startup-feedback-report" rows={12} readOnly value={review.content} />
               </>
             )}
             {review && (
               <p>
                 {review.content
-                  ? 'Check your description and the report.'
-                  : 'Check your description.'}{' '}
-                Only <strong>Send report</strong> sends {review.content ? 'them' : 'it'}.
+                  ? 'Vérifiez votre description et le rapport.'
+                  : 'Vérifiez votre description.'}{' '}
+                Seul <strong>Envoyer le rapport</strong>{' '}
+                {review.content ? 'les envoie' : 'l’envoie'}.
               </p>
             )}
           </>
@@ -171,22 +172,22 @@ export function StartupFeedback({
         {receipt && (
           <p role="status">
             {receipt.status === 'submitted'
-              ? 'Your report was sent.'
+              ? 'Votre rapport a été envoyé.'
               : receipt.status === 'partial'
-                ? 'Sent without the diagnostic report.'
+                ? 'Envoyé sans le rapport de diagnostic.'
                 : receipt.status === 'rejected'
-                  ? `The collector rejected the report${httpStatus}. ${receipt.message || 'You can edit it and try again.'}`
-                  : `The send result is unknown${httpStatus}. Check its status before sending another report.`}
+                  ? `Le collecteur a refusé le rapport${httpStatus}. ${receipt.message || 'Vous pouvez le modifier et réessayer.'}`
+                  : `Le résultat de l’envoi est inconnu${httpStatus}. Vérifiez son état avant d’envoyer un autre rapport.`}
           </p>
         )}
         {error && <p role="alert">{error}</p>}
         <div className="startup-feedback-actions">
           <Button type="button" variant="outline" disabled={busy} onClick={close}>
-            Close
+            Fermer
           </Button>
           {(!context || context.recovery) && !busy && (
             <Button type="button" onClick={() => void run(loadContext)}>
-              {context?.recovery ? 'Retry saved status' : 'Try again'}
+              {context?.recovery ? 'Réessayer l’état enregistré' : 'Réessayer'}
             </Button>
           )}
           {context?.recovery?.canPreserve && (
@@ -200,7 +201,7 @@ export function StartupFeedback({
                 })
               }
             >
-              Start a new report
+              Commencer un nouveau rapport
             </Button>
           )}
           {receipt?.status === 'partial' && receipt.canRetryAttachments && (
@@ -223,7 +224,7 @@ export function StartupFeedback({
                 })
               }
             >
-              Send the report again
+              Envoyer à nouveau le rapport
             </Button>
           )}
           {(receipt?.status === 'unknown' || receipt?.status === 'partial') && (
@@ -238,13 +239,13 @@ export function StartupFeedback({
                     if (active.current) setReceipt(value);
                   } else if (!(await reconcileAttempt(id))) {
                     throw new Error(
-                      'The saved status belongs to a different report. This report is still unknown.',
+                      'L’état enregistré appartient à un autre rapport. Ce rapport reste inconnu.',
                     );
                   }
                 })
               }
             >
-              Check status
+              Vérifier l’état
             </Button>
           )}
           {receipt?.status === 'rejected' && (
@@ -256,7 +257,7 @@ export function StartupFeedback({
                 setReview(undefined);
               }}
             >
-              Edit report
+              Modifier le rapport
             </Button>
           )}
           {(receipt?.status === 'submitted' || receipt?.status === 'partial') && (
@@ -269,7 +270,7 @@ export function StartupFeedback({
                 setFeedback('');
               }}
             >
-              New report
+              Nouveau rapport
             </Button>
           )}
           {!receipt && !review && (
@@ -286,7 +287,7 @@ export function StartupFeedback({
                 })
               }
             >
-              {busy ? 'Preparing…' : 'Review'}
+              {busy ? 'Préparation…' : 'Relire'}
             </Button>
           )}
           {!receipt && review && (
@@ -309,7 +310,7 @@ export function StartupFeedback({
                 })
               }
             >
-              {busy ? 'Sending…' : 'Send report'}
+              {busy ? 'Envoi…' : 'Envoyer le rapport'}
             </Button>
           )}
         </div>

@@ -24,7 +24,7 @@ class AppBoundary extends Component<
       return (
         <main className="empty-state">
           <h1>Let’s try that again.</h1>
-          <p>The workspace could not be displayed.</p>
+          <p>L’espace de travail n’a pas pu être affiché.</p>
           <button
             className="button button-primary button-default"
             onClick={() => window.location.reload()}

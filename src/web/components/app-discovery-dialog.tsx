@@ -471,10 +471,10 @@ export function AppDiscoveryDialog({
             </DialogTitle>
             <DialogDescription>
               {oauth
-                ? 'Sign in to connect your account.'
+                ? 'Connectez-vous pour connecter votre compte.'
                 : paths.some((path) => path.kind === 'cli' && !path.testArgv)
-                  ? 'Save credentials. The command is not checked during setup.'
-                  : 'Nod will check access before connecting.'}
+                  ? 'Enregistrez les identifiants. La commande n’est pas vérifiée pendant la configuration.'
+                  : 'Nod vérifiera l’accès avant de se connecter.'}
             </DialogDescription>
           </div>
         </div>
@@ -537,7 +537,7 @@ export function AppDiscoveryDialog({
             {error || loadError}
             {loadError && (
               <Button variant="ghost" onClick={() => setVersion((value) => value + 1)}>
-                Try again
+                Réessayer
               </Button>
             )}
           </Notice>
@@ -551,8 +551,8 @@ export function AppDiscoveryDialog({
                 hint={
                   discovery.localAddress
                     ? desktopRuntimeAvailable()
-                      ? 'Found on this computer.'
-                      : 'Found on your server.'
+                      ? 'Trouvé sur cet ordinateur.'
+                      : 'Trouvé sur votre serveur.'
                     : discovery.hints?.address
                 }
               >
@@ -612,7 +612,7 @@ export function AppDiscoveryDialog({
             </form>
           ) : (
             <form onSubmit={(event) => void save(event)} autoComplete="off">
-              <Field label="Account name">
+              <Field label="Nom du compte">
                 <Input
                   name="accountName"
                   required
@@ -654,9 +654,9 @@ export function AppDiscoveryDialog({
               >
                 {saving
                   ? paths.length > 0 && paths.every((path) => path.kind === 'cli' && !path.testArgv)
-                    ? 'Saving…'
-                    : 'Checking…'
-                  : 'Connect account'}
+                    ? 'Enregistrement…'
+                    : 'Vérification…'
+                  : 'Connecter le compte'}
               </Button>
             </form>
           ))}

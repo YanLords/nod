@@ -78,7 +78,7 @@
   flex: none;
   width: 48px;
   height: 48px;
-  border-radius: var(--card-radius);
+  border-radius: var(--radius);
   background: var(--control);
 }
 .app-discovery-address {

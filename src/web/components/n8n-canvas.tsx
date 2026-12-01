@@ -722,8 +722,8 @@ function Canvas({ workflow }: { workflow: Workflow }) {
         <Button
           variant="outline"
           size="icon"
-          aria-label="Fit to view"
-          title="Fit to view"
+          aria-label="Adapter à la vue"
+          title="Adapter à la vue"
           shortcut="0"
           onClick={() => fit(true)}
         >
@@ -751,7 +751,7 @@ function Canvas({ workflow }: { workflow: Workflow }) {
             <Button
               variant="ghost"
               size="icon"
-              aria-label="Close details"
+              aria-label="Fermer les détails"
               title="Close"
               shortcut="Esc"
               onClick={close}

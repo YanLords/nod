@@ -14,7 +14,7 @@
   min-height: 44px;
   padding: 0 16px;
   border: 1px solid var(--border);
-  border-radius: var(--radius-full);
+  border-radius: var(--radius);
   background: var(--surface);
   color: var(--foreground);
   font: inherit;
@@ -44,7 +44,7 @@
   width: 18px;
   height: 18px;
   border: 1.5px solid var(--input-hover);
-  border-radius: 5px;
+  border-radius: var(--radius);
   color: var(--background);
 }
 .ob-chip[aria-pressed='true'] .ob-chip-mark {
@@ -59,7 +59,7 @@
   max-width: 100%;
   padding: 0 4px 0 16px;
   border: 1px solid var(--accent-border);
-  border-radius: var(--radius-full);
+  border-radius: var(--radius);
   background: var(--surface);
   box-shadow: var(--focus-halo);
 }
@@ -85,7 +85,7 @@
   width: 36px;
   height: 36px;
   border: 0;
-  border-radius: var(--radius-full);
+  border-radius: var(--radius);
   background: transparent;
   color: var(--muted-foreground);
   cursor: pointer;
@@ -118,7 +118,7 @@
   width: 36px;
   height: 36px;
   border: 0;
-  border-radius: var(--radius-full);
+  border-radius: var(--radius);
   background: transparent;
   color: var(--muted-foreground);
   cursor: pointer;

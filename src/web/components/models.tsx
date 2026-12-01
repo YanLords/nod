@@ -151,9 +151,9 @@ export function ModelKeyHelp({
     <>
       <p className={className}>
         <a href={`https://${info.keyUrl}`} target="_blank" rel="noreferrer">
-          Get API key
+          Obtenir une clé API
         </a>
-        {info.catalog === 'bundled' && ' Access is checked after you select a model.'}
+        {info.catalog === 'bundled' && ' L’accès est vérifié après la sélection d’un modèle.'}
       </p>
       {provider === 'google' && (
         <p className={className}>
@@ -161,7 +161,7 @@ export function ModelKeyHelp({
           <a href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noreferrer">
             limited free access.
           </a>{' '}
-          Google sign-in and AI app plans are separate from API access.
+          La connexion Google et les offres d’applications IA sont distinctes de l’accès API.
         </p>
       )}
       {provider === 'cloudflare-workers-ai' && (
@@ -178,8 +178,8 @@ export function ModelKeyHelp({
       )}
       {provider === 'cloudflare-ai-gateway' && (
         <p className={className}>
-          Use a token with AI Gateway Read and Run permissions. Add Read to tokens created from the
-          gateway.{' '}
+          Utilisez un jeton avec les autorisations Read et Run d’AI Gateway. Ajoutez Read aux jetons
+          créés depuis le gateway.{' '}
           <a
             href="https://developers.cloudflare.com/ai-gateway/configuration/authentication/"
             target="_blank"
@@ -196,33 +196,33 @@ export function ModelKeyHelp({
 function providerDescription(provider: ModelProvider) {
   switch (provider) {
     case 'openai':
-      return 'ChatGPT Plus or Pro plan, or an API key';
+      return 'Offre ChatGPT Plus ou Pro, ou clé API';
     case 'anthropic':
-      return 'API key only. Claude plans can’t be used here.';
+      return 'Clé API uniquement. Les offres Claude ne peuvent pas être utilisées ici.';
     case 'google':
-      return 'Gemini with an AI Studio key · Argon requires paid access';
+      return 'Gemini avec une clé AI Studio · Argon nécessite un accès payant';
     case 'openrouter':
-      return 'Many models with one API key';
+      return 'De nombreux modèles avec une seule clé API';
     case 'amazon-bedrock':
-      return 'Models in your AWS account';
+      return 'Modèles de votre compte AWS';
     case 'google-vertex':
-      return 'Gemini with a Google Cloud API key';
+      return 'Gemini avec une clé API Google Cloud';
     case 'azure':
-      return 'A deployment in your Azure resource';
+      return 'Un déploiement dans votre ressource Azure';
     case 'cloudflare-workers-ai':
-      return 'Models in your Cloudflare account';
+      return 'Modèles de votre compte Cloudflare';
     case 'cloudflare-ai-gateway':
-      return 'Models through your Cloudflare gateway';
+      return 'Modèles via votre passerelle Cloudflare';
     case 'compatible':
-      return 'Ollama, LM Studio, vLLM or any other server';
+      return 'Ollama, LM Studio, vLLM ou tout autre serveur';
     default:
-      return `Models with a ${modelProviderNames[provider]} API key`;
+      return `Modèles avec une clé API ${modelProviderNames[provider]}`;
   }
 }
 
 function connectionName(connection: ModelConnection, short = false) {
   if (!connection.keyEnding) return connection.label;
-  const key = `Key …${connection.keyEnding}`;
+  const key = `Clé …${connection.keyEnding}`;
   return short && connection.label === modelSource(connection)
     ? key
     : `${connection.label} · ${key}`;
@@ -264,7 +264,7 @@ export function CloudKeyFields({
   }, [showWorkspace, provider]);
   if (provider === 'openai')
     return (
-      <Field label="API region" hint="Match the region of your OpenAI API project.">
+      <Field label="Région API" hint="Utilisez la région de votre projet API OpenAI.">
         <select
           className="input"
           value={value.region || 'global'}
@@ -283,7 +283,10 @@ export function CloudKeyFields({
     return showWorkspace || workspaceFallback || workspaces.length > 0 ? (
       <>
         {workspaces.length > 0 && (
-          <Field label="Workspace" hint="Choose the workspace Nod should use.">
+          <Field
+            label="Espace de travail"
+            hint="Choisissez l’espace de travail que Nod doit utiliser."
+          >
             <select
               className="input"
               value={
@@ -293,7 +296,7 @@ export function CloudKeyFields({
               onChange={(event) => onChange({ ...value, workspaceId: event.target.value })}
             >
               <option value="" disabled>
-                Choose a workspace
+                Choisir un espace de travail
               </option>
               {workspaces.map((workspace) => (
                 <option key={workspace.id} value={workspace.id}>
@@ -304,10 +307,10 @@ export function CloudKeyFields({
           </Field>
         )}
         <details className="model-details">
-          <summary>Enter workspace ID manually</summary>
+          <summary>Saisir l’identifiant de l’espace de travail</summary>
           <Field
-            label="Workspace ID (optional)"
-            hint="Leave empty to find the workspace automatically."
+            label="Identifiant de l’espace de travail (facultatif)"
+            hint="Laissez vide pour trouver l’espace de travail automatiquement."
           >
             <Input
               value={value.workspaceId}
@@ -324,7 +327,7 @@ export function CloudKeyFields({
     ) : null;
   if (provider === 'amazon-bedrock')
     return (
-      <Field label="Region">
+      <Field label="Région">
         <Input
           value={value.region}
           required
@@ -342,7 +345,7 @@ export function CloudKeyFields({
   if (provider === 'cloudflare-workers-ai' || provider === 'cloudflare-ai-gateway')
     return (
       <>
-        <Field label="Account ID">
+        <Field label="Identifiant du compte">
           <Input
             value={value.accountId}
             required
@@ -355,7 +358,7 @@ export function CloudKeyFields({
           />
         </Field>
         {provider === 'cloudflare-ai-gateway' && (
-          <Field label="Gateway ID">
+          <Field label="Identifiant de la passerelle">
             <Input
               value={value.gatewayId}
               required
@@ -385,7 +388,7 @@ function AzureKeyFields({
   const models = catalog.data?.models ?? [];
   return (
     <>
-      <Field label="Endpoint">
+      <Field label="Point d’accès">
         <Input
           inputMode="url"
           value={value.url}
@@ -399,7 +402,7 @@ function AzureKeyFields({
           onChange={(event) => onChange({ ...value, url: event.target.value })}
         />
       </Field>
-      <Field label="Deployment name">
+      <Field label="Nom du déploiement">
         <Input
           value={value.deployment}
           required
@@ -414,7 +417,7 @@ function AzureKeyFields({
           }}
         />
       </Field>
-      <Field label="Model">
+      <Field label="Modèle">
         <select
           className="input"
           value={value.model}
@@ -423,7 +426,9 @@ function AzureKeyFields({
           onChange={(event) => onChange({ ...value, model: event.target.value })}
         >
           <option value="" disabled>
-            {catalog.error ? 'Models couldn’t load' : 'Choose the model it runs'}
+            {catalog.error
+              ? 'Les modèles n’ont pas pu être chargés'
+              : 'Choisissez le modèle utilisé'}
           </option>
           {models.map((model) => (
             <option key={model.id} value={model.id}>
@@ -498,7 +503,9 @@ export function ModelSettings({ onDirtyChange }: { onDirtyChange?(dirty: boolean
   async function saveKey() {
     if (!keyProvider || busy) return false;
     if (!canSaveKey) {
-      models.setError(keyFormatError || 'Complete the connection details before saving.');
+      models.setError(
+        keyFormatError || 'Complétez les informations de connexion avant d’enregistrer.',
+      );
       return false;
     }
     const saved = await models.change(
@@ -520,8 +527,8 @@ export function ModelSettings({ onDirtyChange }: { onDirtyChange?(dirty: boolean
         ? [
             {
               label: `${modelProviderNames[keyProvider]} connection`,
-              before: 'Not saved',
-              after: 'Connection details entered',
+              before: 'Non enregistré',
+              after: 'Informations de connexion saisies',
             },
           ]
         : [],
@@ -571,7 +578,7 @@ export function ModelSettings({ onDirtyChange }: { onDirtyChange?(dirty: boolean
     <div className="model-settings">
       {available && <ModelSentences />}
       <div className="model-section-heading">
-        <h3>{connections.length ? 'Connections' : 'Connect a model'}</h3>
+        <h3>{connections.length ? 'Connexions' : 'Connecter un modèle'}</h3>
         {!!connections.length && (
           <Button
             type="button"
@@ -585,7 +592,7 @@ export function ModelSettings({ onDirtyChange }: { onDirtyChange?(dirty: boolean
             }}
           >
             <Plus size={16} />
-            Add
+            Ajouter
           </Button>
         )}
       </div>
@@ -611,14 +618,14 @@ export function ModelSettings({ onDirtyChange }: { onDirtyChange?(dirty: boolean
                 type="button"
                 variant="ghost"
                 size="sm"
-                aria-label={`Manage ${modelProviderNames[provider]}`}
+                aria-label={`Gérer ${modelProviderNames[provider]}`}
                 onClick={(event) => {
                   trigger.current = event.currentTarget;
                   models.setError('');
                   setPanel({ type: 'manage', provider });
                 }}
               >
-                Manage
+                Gérer
               </Button>
             </div>
           );
@@ -626,7 +633,7 @@ export function ModelSettings({ onDirtyChange }: { onDirtyChange?(dirty: boolean
       </div>
       {!connections.length && (
         <div className="model-empty-state">
-          <p>Use your plan, an API key or your own model server.</p>
+          <p>Utilisez votre offre, une clé API ou votre propre serveur de modèles.</p>
           <Button
             type="button"
             variant="secondary"
@@ -637,7 +644,7 @@ export function ModelSettings({ onDirtyChange }: { onDirtyChange?(dirty: boolean
             }}
           >
             <Plus size={16} />
-            Add connection
+            Ajouter une connexion
           </Button>
         </div>
       )}
@@ -662,18 +669,18 @@ export function ModelSettings({ onDirtyChange }: { onDirtyChange?(dirty: boolean
           <DialogTitle tabIndex={-1} className="model-dialog-title">
             {panelProvider && <ModelProviderLogo provider={panelProvider} size={24} />}
             {panel?.type === 'providers'
-              ? 'Add connection'
+              ? 'Ajouter une connexion'
               : panel?.type === 'connect'
-                ? `Connect ${modelProviderNames[panel.provider]}`
+                ? `Connecter ${modelProviderNames[panel.provider]}`
                 : panelProvider
                   ? modelProviderNames[panelProvider]
-                  : 'Connections'}
+                  : 'Connexions'}
           </DialogTitle>
           {panel?.type === 'providers' && (
             <>
               <SearchField
-                placeholder="Search providers"
-                aria-label="Search providers"
+                placeholder="Rechercher des fournisseurs"
+                aria-label="Rechercher des fournisseurs"
                 value={providerSearch}
                 onChange={(event) => setProviderSearch(event.target.value)}
                 onClear={() => setProviderSearch('')}
@@ -696,7 +703,7 @@ export function ModelSettings({ onDirtyChange }: { onDirtyChange?(dirty: boolean
                 ))}
                 {!listedProviders.length && (
                   <p className="model-empty" role="status">
-                    No matching providers.
+                    Aucun fournisseur correspondant.
                   </p>
                 )}
               </div>
@@ -717,20 +724,20 @@ export function ModelSettings({ onDirtyChange }: { onDirtyChange?(dirty: boolean
                             className={`model-connection-meta ${connection.issue ? 'reconnect' : connection.status}`}
                           >
                             {connection.managed
-                              ? 'Server settings'
+                              ? 'Réglages du serveur'
                               : connection.method === 'subscription'
-                                ? 'ChatGPT plan'
+                                ? 'Offre ChatGPT'
                                 : connection.method === 'oauth'
-                                  ? 'Connected with sign-in'
+                                  ? 'Connecté par connexion'
                                   : connection.provider === 'compatible'
-                                    ? 'Model server'
-                                    : 'API key'}
+                                    ? 'Serveur de modèles'
+                                    : 'Clé API'}
                             {connection.status === 'reconnect'
                               ? ' · Needs attention'
                               : connection.issue
                                 ? ' · Last request failed'
                                 : connection.status === 'loading'
-                                  ? ' · Models not loaded'
+                                  ? ' · Modèles non chargés'
                                   : ''}
                           </span>
                           {connection.issue?.reason &&
@@ -760,7 +767,7 @@ export function ModelSettings({ onDirtyChange }: { onDirtyChange?(dirty: boolean
                         {data.selection?.connectionId === connection.id && available && (
                           <ModelPicker
                             appearance="quiet"
-                            label="Change model"
+                            label="Changer de modèle"
                             manageConnections={false}
                           />
                         )}
@@ -778,10 +785,10 @@ export function ModelSettings({ onDirtyChange }: { onDirtyChange?(dirty: boolean
                             }
                           >
                             {connection.method !== 'api_key'
-                              ? 'Reconnect'
+                              ? 'Reconnecter'
                               : connection.provider === 'compatible'
-                                ? 'Add server'
-                                : 'Add key'}
+                                ? 'Ajouter un serveur'
+                                : 'Ajouter une clé'}
                           </Button>
                         )}
                         {(connection.status === 'connected' ||
@@ -800,10 +807,10 @@ export function ModelSettings({ onDirtyChange }: { onDirtyChange?(dirty: boolean
                             }
                           >
                             {connection.status === 'connected'
-                              ? 'Reload models'
+                              ? 'Recharger les modèles'
                               : connection.status === 'loading'
-                                ? 'Load models'
-                                : 'Try again'}
+                                ? 'Charger les modèles'
+                                : 'Réessayer'}
                           </Button>
                         )}
                         {!connection.managed && (
@@ -811,8 +818,8 @@ export function ModelSettings({ onDirtyChange }: { onDirtyChange?(dirty: boolean
                             type="button"
                             variant="ghost"
                             size="icon"
-                            title="Remove connection"
-                            aria-label={`Remove ${connectionName(connection)}`}
+                            title="Supprimer la connexion"
+                            aria-label={`Supprimer ${connectionName(connection)}`}
                             disabled={busy}
                             onClick={() =>
                               void models
@@ -839,7 +846,7 @@ export function ModelSettings({ onDirtyChange }: { onDirtyChange?(dirty: boolean
                   onClick={() => startConnection(panel.provider)}
                 >
                   <Plus size={16} />
-                  Add connection
+                  Ajouter une connexion
                 </Button>
               </div>
             </>
@@ -860,10 +867,10 @@ export function ModelSettings({ onDirtyChange }: { onDirtyChange?(dirty: boolean
                     }
                   >
                     {panel.connectionId
-                      ? 'Reconnect'
+                      ? 'Reconnecter'
                       : panel.provider === 'openai'
-                        ? 'Sign in with ChatGPT'
-                        : 'Sign in with OpenRouter'}
+                        ? 'Se connecter avec ChatGPT'
+                        : 'Se connecter avec OpenRouter'}
                   </Button>
                   <Button
                     type="button"
@@ -872,7 +879,7 @@ export function ModelSettings({ onDirtyChange }: { onDirtyChange?(dirty: boolean
                     onClick={() => setKeyForm(true)}
                   >
                     <KeyRound size={16} />
-                    Use an API key
+                    Utiliser une clé API
                   </Button>
                 </div>
               ) : (
@@ -884,7 +891,7 @@ export function ModelSettings({ onDirtyChange }: { onDirtyChange?(dirty: boolean
                   }}
                 >
                   {panel.provider === 'compatible' && (
-                    <Field label="Server address">
+                    <Field label="Adresse du serveur">
                       <Input
                         inputMode="url"
                         value={url}
@@ -910,7 +917,9 @@ export function ModelSettings({ onDirtyChange }: { onDirtyChange?(dirty: boolean
                     }}
                     disabled={busy}
                   />
-                  <Field label={panel.provider === 'compatible' ? 'API key (optional)' : 'API key'}>
+                  <Field
+                    label={panel.provider === 'compatible' ? 'Clé API (facultative)' : 'Clé API'}
+                  >
                     <Input
                       type="password"
                       value={key}
@@ -938,20 +947,20 @@ export function ModelSettings({ onDirtyChange }: { onDirtyChange?(dirty: boolean
                   {panel.provider !== 'compatible' && <ModelKeyHelp provider={panel.provider} />}
                   {panel.provider === 'compatible' && (
                     <p className="model-key-note">
-                      Nod also uses this model to check actions. Smaller models decide less
-                      reliably.
+                      Nod utilise aussi ce modèle pour vérifier les actions. Les modèles plus petits
+                      décident moins reliably.
                     </p>
                   )}
                   <div className="model-dialog-actions">
                     <Button type="button" variant="ghost" disabled={busy} onClick={closePanel}>
-                      Cancel
+                      Annuler
                     </Button>
                     <Button type="submit" disabled={busy || !canSaveKey}>
                       {models.busy
-                        ? 'Saving…'
+                        ? 'Enregistrement…'
                         : modelProviderInfo[panel.provider].catalog === 'bundled'
-                          ? 'Save key'
-                          : 'Connect'}
+                          ? 'Enregistrer la clé'
+                          : 'Connecter'}
                     </Button>
                   </div>
                 </form>
@@ -960,10 +969,10 @@ export function ModelSettings({ onDirtyChange }: { onDirtyChange?(dirty: boolean
           )}
           {flow.signIn && (
             <div className="model-sign-in">
-              <p>Finish sign-in in your browser.</p>
+              <p>Terminez la connexion dans votre navigateur.</p>
               <div className="model-service-actions">
                 <Button type="button" variant="secondary" size="sm" onClick={flow.reopen}>
-                  Open sign-in
+                  Ouvrir la connexion
                   <ExternalLink size={16} />
                 </Button>
                 <Button
@@ -977,18 +986,18 @@ export function ModelSettings({ onDirtyChange }: { onDirtyChange?(dirty: boolean
                     })
                   }
                 >
-                  Cancel sign-in
+                  Annuler la connexion
                 </Button>
               </div>
               <details className="model-details">
-                <summary>Browser didn’t return to Nod?</summary>
+                <summary>Le navigateur n’est pas revenu dans Nod ?</summary>
                 <form
                   onSubmit={(event) => {
                     event.preventDefault();
                     void flow.complete(callback);
                   }}
                 >
-                  <Field label="Callback URL">
+                  <Field label="URL de rappel">
                     <Input
                       value={callback}
                       autoComplete="off"
@@ -999,7 +1008,7 @@ export function ModelSettings({ onDirtyChange }: { onDirtyChange?(dirty: boolean
                     />
                   </Field>
                   <Button type="submit" size="sm" disabled={models.busy || !callback.trim()}>
-                    Complete sign-in
+                    Terminer la connexion
                   </Button>
                 </form>
               </details>
@@ -1012,16 +1021,16 @@ export function ModelSettings({ onDirtyChange }: { onDirtyChange?(dirty: boolean
       </Dialog>
       <Dialog open={discard} onOpenChange={setDiscard}>
         <DialogContent aria-describedby={`${keyErrorId}-discard`} className="model-discard-dialog">
-          <DialogTitle>Discard connection details?</DialogTitle>
+          <DialogTitle>Abandonner les informations de connexion ?</DialogTitle>
           <p id={`${keyErrorId}-discard`} className="model-intro">
-            These details haven’t been saved.
+            Ces informations n’ont pas été enregistrées.
           </p>
           <div className="model-dialog-actions">
             <Button type="button" variant="secondary" onClick={() => setDiscard(false)}>
-              Keep editing
+              Continuer la modification
             </Button>
             <Button type="button" onClick={closePanel}>
-              Discard
+              Abandonner
             </Button>
           </div>
         </DialogContent>
@@ -1040,11 +1049,11 @@ export interface ModelTarget {
 
 function tokenPrice(pricing: ModelChoice['pricing']) {
   return pricing === 'variable'
-    ? 'Price varies'
+    ? 'Prix variable'
     : !pricing
-      ? 'Price unavailable'
+      ? 'Prix indisponible'
       : pricing.input === 0 && pricing.output === 0
-        ? 'Free tokens'
+        ? 'Jetons gratuits'
         : `${modelPrice.format(pricing.input)} in · ${modelPrice.format(pricing.output)} out / 1M`;
 }
 
@@ -1053,7 +1062,7 @@ export function workPrice(usage: WorkUsage | undefined, model: ModelChoice | und
   if (!usage || spent <= 0 || !model) return null;
   if (canReuseWorkCost(usage, model.id, model.pricing)) return money(spent);
   const value = repriceUsd(usage, model.pricing, model.audio);
-  return value === null ? 'No price' : `≈ ${money(value)}`;
+  return value === null ? 'Pas de prix' : `≈ ${money(value)}`;
 }
 
 export function ModelPicker({
@@ -1284,14 +1293,14 @@ export function ModelPicker({
     canChoose ? setOpen(true) : setManage(true);
   };
   const triggerLabel = target
-    ? `${target.title}: ${model ? `${model.name}, ${sourceDescription}` : 'not available'}`
+    ? `${target.title}: ${model ? `${model.name}, ${sourceDescription}` : 'indisponible'}`
     : model
-      ? `Choose model: ${model.name}, ${sourceDescription}`
+      ? `Choisir un modèle : ${model.name}, ${sourceDescription}`
       : canChoose
-        ? 'Choose a model'
-        : 'Connect a model';
+        ? 'Choisir un modèle'
+        : 'Connecter un modèle';
   const triggerTitle = model
-    ? `${model.name} · ${sourceDescription}${model.audio ? ` · ${model.textModelName ? `Text support: ${model.textModelName}` : 'Text model unavailable'}` : ''}`
+    ? `${model.name} · ${sourceDescription}${model.audio ? ` · ${model.textModelName ? `Prise en charge du texte : ${model.textModelName}` : 'Modèle texte indisponible'}` : ''}`
     : undefined;
   const Wrapper = appearance === 'statement' ? 'span' : 'div';
   return (
@@ -1308,7 +1317,7 @@ export function ModelPicker({
           aria-label={triggerLabel}
           title={triggerTitle}
         >
-          {label ?? model?.name ?? 'Choose a model'}
+          {label ?? model?.name ?? 'Choisir un modèle'}
         </button>
       ) : (
         <Button
@@ -1325,7 +1334,7 @@ export function ModelPicker({
           {label ?? (
             <>
               <span className="model-picker-name">
-                {model?.name ?? (canChoose ? 'Choose a model' : 'Connect a model')}
+                {model?.name ?? (canChoose ? 'Choisir un modèle' : 'Connecter un modèle')}
               </span>
               {model ? <ChevronDown size={12} /> : <Plus size={16} />}
             </>
@@ -1359,15 +1368,17 @@ export function ModelPicker({
             if (!manage) trigger.current?.focus();
           }}
         >
-          <DialogTitle>{target?.title ?? 'Choose a model'}</DialogTitle>
+          <DialogTitle>{target?.title ?? 'Choisir un modèle'}</DialogTitle>
           <p className="field-hint">
-            {target ? 'Applies from the next run.' : 'Applies to your next message.'}
+            {target
+              ? 'Applicable dès la prochaine exécution.'
+              : 'Applicable à votre prochain message.'}
           </p>
           <div className="model-picker-toolbar">
             <SearchField
               inputRef={searchInput}
-              placeholder="Search models or accounts"
-              aria-label="Search models or accounts"
+              placeholder="Rechercher des modèles ou des comptes"
+              aria-label="Rechercher des modèles ou des comptes"
               value={search}
               onChange={(event) => setSearch(event.target.value)}
               onClear={() => {
@@ -1381,18 +1392,18 @@ export function ModelPicker({
               onChange={setProvider}
               disabled={busy}
               options={[
-                { value: 'all', label: 'All providers' },
+                { value: 'all', label: 'Tous les fournisseurs' },
                 ...Array.from(new Set(connections.map((source) => source.provider))).map(
                   (value) => ({ value, label: modelProviderNames[value] }),
                 ),
               ]}
               labels={{
-                choose: 'Filter model providers',
-                search: 'Search model providers',
-                placeholder: 'Search providers',
-                clear: 'Clear provider search',
-                list: 'Model providers',
-                empty: 'No matching providers',
+                choose: 'Filtrer les fournisseurs de modèles',
+                search: 'Rechercher des fournisseurs de modèles',
+                placeholder: 'Rechercher des fournisseurs',
+                clear: 'Effacer la recherche de fournisseur',
+                list: 'Fournisseurs de modèles',
+                empty: 'Aucun fournisseur correspondant',
               }}
             />
           </div>
@@ -1400,7 +1411,7 @@ export function ModelPicker({
             ref={results}
             className="model-options"
             role={choices.length ? 'listbox' : 'region'}
-            aria-label="Available models"
+            aria-label="Modèles disponibles"
             aria-busy={busy}
             style={{ '--model-results-height': `${height}px` } as CSSProperties}
           >
@@ -1432,7 +1443,7 @@ export function ModelPicker({
                         <span className="model-option-detail">
                           {chosen && source
                             ? `${chosen.name} · ${modelProviderNames[source.provider]}`
-                            : 'No model available'}
+                            : 'Aucun modèle disponible'}
                         </span>
                       </span>
                       <span className="model-option-capabilities" />
@@ -1495,35 +1506,35 @@ export function ModelPicker({
                         )}
                         {source.provider === 'google' && item.id === 'gemini-3.8-flash' && (
                           <span className="model-option-detail">
-                            Lower cost · Limited free access
+                            Coût réduit · Accès gratuit limité
                           </span>
                         )}
                         {item.audio && (
                           <span className="model-option-detail">
                             {item.textModelName
-                              ? `Text support: ${item.textModelName}`
-                              : 'Text model unavailable'}
+                              ? `Prise en charge du texte : ${item.textModelName}`
+                              : 'Modèle texte indisponible'}
                           </span>
                         )}
                       </span>
                       <span className="model-option-capabilities">
                         {item.images && (
-                          <Tooltip content="Reads images">
-                            <span role="img" aria-label="Reads images">
+                          <Tooltip content="Lit les images">
+                            <span role="img" aria-label="Lit les images">
                               <FileImage size={14} />
                             </span>
                           </Tooltip>
                         )}
                         {item.audio && (
-                          <Tooltip content="Audio input">
-                            <span role="img" aria-label="Audio input">
+                          <Tooltip content="Entrée audio">
+                            <span role="img" aria-label="Entrée audio">
                               <FileAudio size={14} />
                             </span>
                           </Tooltip>
                         )}
                         {item.efforts.some((effort) => effort !== 'off') && (
-                          <Tooltip content="Extra thinking">
-                            <span role="img" aria-label="Extra thinking">
+                          <Tooltip content="Réflexion approfondie">
+                            <span role="img" aria-label="Réflexion approfondie">
                               <Brain size={14} />
                             </span>
                           </Tooltip>
@@ -1549,7 +1560,7 @@ export function ModelPicker({
             ))}
             {!choices.length && (
               <div className="model-picker-empty" role="status">
-                <span>No matching models.</span>
+                <span>Aucun modèle correspondant.</span>
                 <Button
                   type="button"
                   variant="ghost"
@@ -1560,7 +1571,7 @@ export function ModelPicker({
                     searchInput.current?.focus();
                   }}
                 >
-                  Clear filters
+                  Effacer les filtres
                 </Button>
               </div>
             )}
@@ -1569,11 +1580,11 @@ export function ModelPicker({
             <span role="status">
               {choices.length} {choices.length === 1 ? 'model' : 'models'}
               {pricedUsage
-                ? ' · Prices show the last 30 days of this work on each model.'
+                ? ' · Les prix affichent les 30 derniers jours de ce travail pour chaque modèle.'
                 : target
                   ? ' · Prices in USD per million tokens.'
                   : connections.some((source) => listsPrices(source.provider))
-                    ? ' · Router prices in USD; rates can vary.'
+                    ? ' · Prix du routeur en dollars américains ; les tarifs peuvent varier.'
                     : ''}
             </span>
             {manageConnections && (
@@ -1587,7 +1598,7 @@ export function ModelPicker({
                 }}
               >
                 <SlidersHorizontal size={15} />
-                Manage connections
+                Gérer les connexions
               </Button>
             )}
           </div>
@@ -1603,7 +1614,7 @@ export function ModelPicker({
             trigger.current?.focus();
           }}
         >
-          <DialogTitle>Models</DialogTitle>
+          <DialogTitle>Modèles</DialogTitle>
           <ModelSettings />
         </DialogContent>
       </Dialog>

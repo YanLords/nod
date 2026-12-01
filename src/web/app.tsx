@@ -199,7 +199,7 @@ function Workspace({
       className={`app-shell ${collapsed ? 'sidebar-collapsed' : ''} ${entering ? 'shell-entering' : ''} ${settingsPage(path) ? 'settings-open' : ''}`}
     >
       <a href="#workspace" className="skip-link">
-        Skip to content
+        Aller au contenu
       </a>
       {desktopSettingsAvailable() && <DesktopToolbar actionsRef={setToolbarActions} />}
       {!settingsPage(path) && (
@@ -265,7 +265,7 @@ function Workspace({
                 <div className="initial-loading">
                   <Notice>{error}</Notice>
                   <Button variant="outline" onClick={() => void refresh()}>
-                    Try again
+                    Réessayer
                   </Button>
                 </div>
               ) : (
@@ -294,7 +294,7 @@ function Workspace({
                   <h1>This page isn’t here.</h1>
                   <Button variant="outline" onClick={() => navigate('/')}>
                     <ArrowLeft size={16} />
-                    Back to chat
+                    Retour à la discussion
                   </Button>
                 </div>
               )}
@@ -543,7 +543,7 @@ function AuthenticatedApp({
         <main className="empty-state">
           <h1>This page isn’t here.</h1>
           <Button variant="outline" onClick={() => navigate('/')}>
-            Back to chat
+            Retour à la discussion
           </Button>
         </main>
       ) : path === '/browser' ? (
@@ -715,16 +715,16 @@ function AccountApp({
     else
       return (
         <main className="empty-state">
-          <p>Open Nod in the desktop app.</p>
+          <p>Ouvrez Nod dans l’application de bureau.</p>
         </main>
       );
-  if (sessionState.loading) return <SetupProgress title="Opening Nod…" />;
+  if (sessionState.loading) return <SetupProgress title="Ouverture de Nod…" />;
   if (!session?.user || !session.settings)
     return (
       <main className="initial-loading">
-        <Notice>{sessionState.error || 'Nod could not be opened.'}</Notice>
+        <Notice>{sessionState.error || 'Nod n’a pas pu être ouvert.'}</Notice>
         <Button variant="outline" onClick={() => void sessionState.refresh()}>
-          Try again
+          Réessayer
         </Button>
       </main>
     );
@@ -774,7 +774,7 @@ export function App({ sessionState }: { sessionState: ReturnType<typeof useSessi
     <>
       {desktopSettingsAvailable() && <div className="desktop-titlebar" aria-hidden="true" />}
       {updating ? (
-        <SetupProgress title="Updating Nod…" description="Nod reopens when it’s done." />
+        <SetupProgress title="Mise à jour de Nod…" description="Nod se rouvre une fois terminé." />
       ) : /^\/privacy\/?$/.test(path) ? (
         <Privacy />
       ) : (

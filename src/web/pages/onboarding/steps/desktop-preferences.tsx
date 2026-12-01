@@ -35,7 +35,7 @@ export function DesktopPreferencesSetup({
       .then((value) => {
         if (!current) return;
         if (value.preferenceStep !== 'complete')
-          throw new Error('Nod couldn’t finish setup. Try again.');
+          throw new Error('Nod n’a pas pu terminer la configuration. Réessayez.');
         ready.current();
       })
       .catch((cause) => {
@@ -60,7 +60,7 @@ export function DesktopPreferencesSetup({
                 setRetry((value) => value + 1);
               }}
             >
-              Try again
+              Réessayer
             </Button>
           </Notice>
         )}

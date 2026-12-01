@@ -11,7 +11,7 @@
   gap: 8px;
   min-height: var(--control-height-sm);
   padding: 4px 12px;
-  border-radius: var(--radius-full);
+  border-radius: var(--radius);
   color: var(--muted-foreground);
   font-size: var(--text-control);
   list-style: none;
@@ -20,7 +20,7 @@
 .schedule-inactive > summary > span {
   min-width: 20px;
   padding: 0 4px;
-  border-radius: var(--radius-full);
+  border-radius: var(--radius);
   background: var(--control);
   color: var(--muted-foreground);
   font-size: 10px;
@@ -61,7 +61,7 @@
 }
 .schedule-row {
   border: 1px solid var(--border);
-  border-radius: var(--dialog-radius);
+  border-radius: var(--radius);
   background: var(--surface);
   overflow: hidden;
 }
@@ -274,7 +274,7 @@
   min-height: 40px;
   padding: 6px 12px;
   border: 0;
-  border-radius: var(--radius-full);
+  border-radius: var(--radius);
   background: transparent;
   color: var(--text-secondary);
   font: inherit;
@@ -318,7 +318,7 @@
   min-width: 0;
   max-height: 520px;
   padding: 16px;
-  border-radius: var(--card-radius);
+  border-radius: var(--radius);
   background: var(--surface-subtle);
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -346,7 +346,7 @@
   align-items: center;
   gap: 4px;
   padding: 4px 12px 4px 8px;
-  border-radius: var(--radius-full);
+  border-radius: var(--radius);
   background: var(--control);
   color: var(--text-secondary);
   font-size: var(--text-control);
@@ -406,7 +406,7 @@ button.task-status[data-status='needs_you']:hover,
   display: grid;
   min-width: 0;
   border: 1px solid var(--border);
-  border-radius: var(--card-radius);
+  border-radius: var(--radius);
   background: var(--surface);
   overflow: hidden;
 }
@@ -520,7 +520,7 @@ button.task-status[data-status='needs_you']:hover,
   display: grid;
   gap: 12px;
   padding: 12px 16px;
-  border-radius: var(--control-radius);
+  border-radius: var(--radius);
   background: var(--accent-soft);
 }
 .task-preview-question,
@@ -568,7 +568,7 @@ button.task-status[data-status='needs_you']:hover,
   margin: -4px 0 -4px -16px;
 }
 .tasks-page .task-preview {
-  border-radius: var(--dialog-radius);
+  border-radius: var(--radius);
 }
 .tasks-page .task-preview-head,
 .tasks-page .task-preview-body {
@@ -663,7 +663,7 @@ button.task-status[data-status='needs_you']:hover,
   width: 64px;
   height: 64px;
   margin-bottom: 4px;
-  border-radius: 20px;
+  border-radius: var(--radius);
   background: var(--accent-soft);
   color: var(--accent);
 }
@@ -701,7 +701,7 @@ button.task-status[data-status='needs_you']:hover,
   overflow: auto;
   margin: 0;
   padding: 12px;
-  border-radius: 8px;
+  border-radius: var(--radius);
   background: var(--surface-subtle);
   list-style: none;
 }

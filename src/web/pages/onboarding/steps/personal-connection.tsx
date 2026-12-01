@@ -100,7 +100,7 @@ export function PersonalConnection({
   const unavailable = loading
     ? ''
     : !configuration.data || !apps.data
-      ? 'Couldn’t check your app connections.'
+      ? 'Impossible de vérifier vos connexions aux applications.'
       : !configuration.data.integrationsReady
         ? `${kind === 'email' ? 'Email' : 'Calendar'} connections aren’t available right now.`
         : '';
@@ -235,7 +235,7 @@ export function PersonalConnection({
                     <span data-analytics-private>{(account ?? reconnect)?.accountEmail}</span>
                   ),
                   !account && reconnect && connectionIssue(reconnect),
-                  !loading && !service && !unavailable && 'Unavailable right now',
+                  !loading && !service && !unavailable && 'Indisponible pour le moment',
                 ].filter(Boolean)}
                 error={provider === slug ? signInIssue(signIn) || error : ''}
                 actions={
@@ -264,12 +264,12 @@ export function PersonalConnection({
                     <Button
                       variant="secondary"
                       size="sm"
-                      aria-label={`${reconnect ? 'Reconnect' : 'Connect'} ${name}${reconnect ? '' : ' via Composio'}`}
+                      aria-label={`${reconnect ? 'Reconnecter' : 'Connecter'} ${name}${reconnect ? '' : ' via Composio'}`}
                       disabled={!canConnect(slug) || Boolean(pending)}
                       onClick={() => connect(slug)}
                     >
                       {error && provider === slug ? (
-                        'Try again'
+                        'Réessayer'
                       ) : reconnect ? (
                         'Reconnect'
                       ) : (
@@ -294,7 +294,9 @@ export function PersonalConnection({
                       disabled={Boolean(recovering || pending || !connection.connectionId)}
                       onClick={() => void retryDisconnection(connection)}
                     >
-                      {recovering === connection.connectionId ? 'Checking…' : 'Retry disconnection'}
+                      {recovering === connection.connectionId
+                        ? 'Vérification…'
+                        : 'Réessayer la déconnexion'}
                     </Button>
                   </div>
                 ))}
@@ -307,7 +309,7 @@ export function PersonalConnection({
           <div className="ob-personal-retry">
             <p className="ob-personal-muted">{unavailable}</p>
             <Button variant="ghost" size="sm" disabled={reloading} onClick={() => void reload()}>
-              Try again
+              Réessayer
             </Button>
           </div>
         )}

@@ -47,7 +47,7 @@ export function MicrophonePicker({
   const microphoneAccess = recorder.microphoneAccess;
   const choices = microphoneAccess
     ? [
-        { id: '', label: 'System default' },
+        { id: '', label: 'Par défaut du système' },
         ...recorder.microphones.map((device, index) => ({
           id: device.deviceId,
           label: device.label || `Microphone ${index + 1}`,
@@ -133,7 +133,7 @@ export function MicrophonePicker({
           className={setupOpen ? 'microphone-setup' : 'microphone-picker menu action-menu-surface'}
           data-analytics-private
           role={setupOpen ? 'dialog' : 'menu'}
-          aria-label={setupOpen ? 'Audio messages' : 'Microphone'}
+          aria-label={setupOpen ? 'Messages vocaux' : 'Micro'}
           align="end"
           side="top"
           sideOffset={8}
@@ -158,7 +158,7 @@ export function MicrophonePicker({
               panel.current?.querySelector<HTMLButtonElement>(
                 setupOpen
                   ? 'button'
-                  : '[aria-checked="true"], [aria-label="Allow microphone access"]',
+                  : '[aria-checked="true"], [aria-label="Autoriser l’accès au micro"]',
               ),
             );
             if (setupOpen || (microphoneAccess && (!recorder.microphoneId || selected)))
@@ -215,7 +215,7 @@ export function MicrophonePicker({
               ))}
               {!microphoneAccess && (
                 <ActionMenuItem
-                  aria-label="Allow microphone access"
+                  aria-label="Autoriser l’accès au micro"
                   aria-disabled={recorder.discovering}
                   onClick={() => {
                     awaitSelected.current = true;
@@ -227,7 +227,9 @@ export function MicrophonePicker({
                   ) : (
                     <Mic size={14} />
                   )}
-                  {recorder.discovering ? 'Waiting for permission…' : 'Allow microphone access'}
+                  {recorder.discovering
+                    ? 'En attente de l’autorisation…'
+                    : 'Autoriser l’accès au micro'}
                 </ActionMenuItem>
               )}
               {recorder.microphoneFailure && <p role="alert">{recorder.microphoneFailure}</p>}
@@ -336,7 +338,7 @@ function RecordingPreview({
         ref={playButton}
         type="button"
         className="audio-player-play"
-        aria-label={playing ? 'Pause recording' : 'Play recording'}
+        aria-label={playing ? 'Mettre l’enregistrement en pause' : 'Lire l’enregistrement'}
         disabled={sending}
         onClick={() => {
           const element = audio.current;
@@ -383,7 +385,7 @@ function RecordingPreview({
           step={0.05}
           value={Math.min(current, duration)}
           disabled={sending || !duration || failed}
-          aria-label="Seek recording"
+          aria-label="Se positionner dans l’enregistrement"
           aria-valuetext={`${recordingTime(current * 1000)} of ${recordingTime(Math.ceil(duration) * 1000)}`}
           onChange={(event) => {
             if (!audio.current) return;
@@ -392,7 +394,9 @@ function RecordingPreview({
           }}
         />
       </div>
-      {failed && <p role="alert">Preview unavailable. You can still send this recording.</p>}
+      {failed && (
+        <p role="alert">Aperçu indisponible. Vous pouvez toujours envoyer cet enregistrement.</p>
+      )}
     </div>
   );
 }
@@ -432,7 +436,7 @@ export function VoiceRecorder({
   return (
     <section
       className="voice-recorder voice-recorder-inline"
-      aria-label="Audio message"
+      aria-label="Message vocal"
       data-analytics-private
     >
       <div className="voice-recorder-bar">
@@ -452,7 +456,7 @@ export function VoiceRecorder({
             <div
               className="voice-recorder-level"
               role="meter"
-              aria-label="Microphone input level"
+              aria-label="Niveau d’entrée du micro"
               aria-valuemin={0}
               aria-valuemax={100}
               aria-valuenow={Math.round(level * 100)}
@@ -465,12 +469,12 @@ export function VoiceRecorder({
             <LoaderCircle size={16} className="spin" />
             <span>
               {phase === 'requesting'
-                ? 'Waiting for microphone…'
+                ? 'En attente du micro…'
                 : preparing
                   ? `Preparing audio messages${progress === undefined ? '…' : ` · ${progress}%`}`
                   : sending
-                    ? 'Sending…'
-                    : 'Preparing audio…'}
+                    ? 'Envoi…'
+                    : 'Préparation de l’audio…'}
             </span>
           </div>
         )}
@@ -482,17 +486,17 @@ export function VoiceRecorder({
             size="icon"
             aria-label={
               preparing
-                ? 'Cancel sending'
+                ? 'Annuler l’envoi'
                 : phase === 'requesting'
-                  ? 'Cancel recording'
-                  : 'Discard recording'
+                  ? 'Annuler l’enregistrement'
+                  : 'Supprimer l’enregistrement'
             }
             title={
               preparing
-                ? 'Cancel sending'
+                ? 'Annuler l’envoi'
                 : phase === 'requesting'
-                  ? 'Cancel recording'
-                  : 'Discard recording'
+                  ? 'Annuler l’enregistrement'
+                  : 'Supprimer l’enregistrement'
             }
             onClick={preparing ? onCancel : onDiscard}
             disabled={sending && !preparing}
@@ -511,7 +515,7 @@ export function VoiceSetup({ error, onRetry }: { error: string; onRetry(): void 
     <div className="voice-setup">
       <p role="alert">{error}</p>
       <Button type="button" size="sm" onClick={onRetry}>
-        Try again
+        Réessayer
       </Button>
     </div>
   );

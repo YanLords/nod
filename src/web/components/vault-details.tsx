@@ -211,7 +211,7 @@ export function VaultDetails({
     const data = new FormData(event.currentTarget);
     const expiry = isCard ? parseCardExpiry(data.get('expiry')) : null;
     if (isCard && !expiry) {
-      setError('Enter an expiry date as MM / YYYY.');
+      setError('Saisissez une date d’expiration au format MM / AAAA.');
       editForm.current?.querySelector<HTMLInputElement>('input[name="expiry"]')?.focus();
       return;
     }
@@ -288,8 +288,8 @@ export function VaultDetails({
           error instanceof ApiError
             ? error.message
             : isCard
-              ? 'This card could not be updated. Try again.'
-              : 'This login could not be updated. Try again.',
+              ? 'Cette carte n’a pas pu être mise à jour. Réessayez.'
+              : 'Cet identifiant n’a pas pu être mis à jour. Réessayez.',
         );
     } finally {
       body = '';
@@ -379,7 +379,7 @@ export function VaultDetails({
         setError(
           action === 'show'
             ? `The ${secretLabel} could not be shown. Try again.`
-            : 'Could not copy to the clipboard. Try again.',
+            : 'Impossible de copier dans le presse-papiers. Réessayez.',
         );
       }
     } finally {
@@ -508,7 +508,7 @@ export function VaultDetails({
                 Cancel
               </Button>
               <Button type="submit" size="sm" form={formId} disabled={saving || !dirty}>
-                {saving ? 'Saving…' : 'Save'}
+                {saving ? 'Enregistrement…' : 'Save'}
               </Button>
             </>
           ) : (
@@ -545,12 +545,12 @@ export function VaultDetails({
           <div className="vault-inset-note">
             <Notice>
               {unreadable
-                ? 'The current Vault key can’t open this login. Restore the key or delete it.'
+                ? 'La clé du coffre actuelle ne peut pas ouvrir cet identifiant. Restaurez la clé ou supprimez-le.'
                 : `This ${item} could not be opened. Try again.`}
             </Notice>
             {!unreadable && (
               <Button variant="outline" onClick={() => void loadDetails()}>
-                Try again
+                Réessayer
               </Button>
             )}
           </div>
@@ -664,7 +664,7 @@ export function VaultDetails({
               Cancel
             </Button>
             <Button variant="destructive" disabled={saving} onClick={() => void remove()}>
-              {saving ? 'Deleting…' : `Delete ${item}`}
+              {saving ? 'Suppression…' : `Supprimer ${item}`}
             </Button>
           </div>
         </DialogContent>

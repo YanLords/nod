@@ -19,7 +19,7 @@
   width: 64px;
   height: 64px;
   border: 1px solid var(--border);
-  border-radius: var(--dialog-radius);
+  border-radius: var(--radius);
   background: var(--surface);
 }
 .app-connect-route {
@@ -33,8 +33,8 @@
 .app-connect-route > span {
   width: 16px;
   height: 2px;
-  border-radius: var(--radius-full);
-  background: var(--brand-pink);
+  border-radius: var(--radius);
+  background: var(--signature);
   opacity: 0.35;
 }
 .app-connect-route[data-pending] > span {

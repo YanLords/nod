@@ -63,7 +63,9 @@ export function ApprovalFields({
       </dl>
       {body && <div className="action-card-content">{body}</div>}
       {bodyCut && (
-        <p className="action-card-cut">Only the start is shown. The rest is included too.</p>
+        <p className="action-card-cut">
+          Seul le début est affiché. La suite est également incluse.
+        </p>
       )}
     </>
   );
@@ -103,9 +105,9 @@ function useApproval(approval: MessageApproval, disabled: boolean, onAnswer?: An
       )
         message.focus({ preventScroll: true });
       if (!mounted.current) return;
-      if (sent === 'unavailable') setError('This can no longer be answered here.');
+      if (sent === 'unavailable') setError('Il n’est plus possible de répondre ici.');
       else if (sent) setAnswered(approved ? 'working' : 'declined');
-      else setError('Your answer could not be sent. Try again.');
+      else setError('Votre réponse n’a pas pu être envoyée. Réessayez.');
     } catch (cause) {
       if (mounted.current) setError(errorMessage(cause));
     } finally {
@@ -141,7 +143,7 @@ function ApprovalStatus({
         : state === 'done'
           ? sends
             ? 'Sent'
-            : 'Done'
+            : 'Terminé'
           : state === 'declined'
             ? 'Cancelled'
             : notRun
@@ -159,8 +161,8 @@ function UncertainNote({ app }: { app: string }) {
         May have run
       </p>
       <p>
-        {app || 'The app'} didn’t confirm it, and Nod won’t retry it. Check {app || 'the app'}{' '}
-        before trying again.
+        {app || 'L’application'} n’a pas confirmé, et Nod ne le relancera pas. Vérifiez{' '}
+        {app || 'l’application'} before trying again.
       </p>
     </div>
   );
@@ -176,7 +178,7 @@ interface ApprovalProps {
 }
 
 function declineLabel(approval: MessageApproval) {
-  return approval.decline ?? (/^cancel\b/i.test(approval.title) ? 'No' : 'Cancel');
+  return approval.decline ?? (/^cancel\b/i.test(approval.title) ? 'Non' : 'Annuler');
 }
 
 export function ApprovalChoiceCard({
@@ -194,7 +196,7 @@ export function ApprovalChoiceCard({
   const [stopError, setStopError] = useState('');
   const task = Boolean(onStopTask);
   const rows = task
-    ? [approval.title, 'Skip this step', 'Stop the task']
+    ? [approval.title, 'Ignorer cette étape', 'Arrêter la tâche']
     : [approval.title, declineLabel(approval)];
   const ended =
     task &&
@@ -350,7 +352,7 @@ export function ApprovalCard({ approval, disabled = false, onAnswer, children }:
 
 export function CodeRequestCard() {
   return (
-    <ActionCard label="Waiting for a security code" title="Card security code">
+    <ActionCard label="En attente d’un code de sécurité" title="Code de sécurité de la carte">
       <div className="code-card-slots" aria-hidden="true">
         {Array.from({ length: 3 }, (_, index) => (
           <span key={index} />

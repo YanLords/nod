@@ -11,7 +11,7 @@ export function Privacy() {
   const [attempt, setAttempt] = useState(0);
   useEffect(() => {
     const previousTitle = document.title;
-    document.title = 'Privacy · Nod';
+    document.title = 'Confidentialité · Nod';
     return () => {
       document.title = previousTitle;
     };
@@ -48,18 +48,18 @@ export function Privacy() {
           <span>Nod</span>
         </a>
         <a className="privacy-back" href="/">
-          Back to Nod
+          Retour à Nod
         </a>
       </header>
       <article className="privacy-document">
-        <h1>Privacy</h1>
+        <h1>Confidentialité</h1>
         {loading ? (
-          <Loading label="Loading privacy notice…" />
+          <Loading label="Chargement de la notice de confidentialité…" />
         ) : failed ? (
           <div className="privacy-unavailable">
-            <Notice>The privacy notice could not be loaded.</Notice>
+            <Notice>La notice de confidentialité n’a pas pu être chargée.</Notice>
             <Button variant="outline" onClick={() => setAttempt((value) => value + 1)}>
-              Try again
+              Réessayer
             </Button>
           </div>
         ) : content ? (

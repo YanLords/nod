@@ -149,7 +149,7 @@
   stroke-dasharray: 4 6;
 }
 .usage-chart-limit {
-  stroke: var(--brand-pink);
+  stroke: var(--signature);
   stroke-dasharray: 6 6;
 }
 

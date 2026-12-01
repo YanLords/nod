@@ -51,7 +51,7 @@
   min-height: 42px;
   padding: 10px 12px;
   border: 0;
-  border-radius: var(--radius-full);
+  border-radius: var(--radius);
   color: var(--muted-foreground);
   background: transparent;
   text-align: left;
@@ -265,7 +265,7 @@
   align-items: center;
   padding: 3px;
   gap: 2px;
-  border-radius: var(--radius-full);
+  border-radius: var(--radius);
   background: var(--surface-subtle);
 }
 .settings-segmented .button {
@@ -320,7 +320,7 @@
   min-width: 0;
   padding: 8px;
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: var(--radius);
   background: transparent;
   color: var(--foreground);
   cursor: pointer;
@@ -348,7 +348,7 @@
   width: 18px;
   height: 18px;
   margin-left: auto;
-  border-radius: var(--radius-full);
+  border-radius: var(--radius);
 }
 .account-theme-check:has(svg) {
   background: var(--primary);
@@ -360,7 +360,7 @@
   height: 88px;
   overflow: hidden;
   border: 1px solid var(--gray-25);
-  border-radius: 10px;
+  border-radius: var(--radius);
   background: var(--white);
 }
 .account-theme-scene {
@@ -403,7 +403,7 @@
   display: block;
   height: 5px;
   width: 74%;
-  border-radius: 8px;
+  border-radius: var(--radius);
   background: #e6e6e6;
 }
 .account-theme-scene b:first-child {
@@ -419,7 +419,7 @@
   height: 12px;
   margin-top: auto;
   border: 1px solid #ddd;
-  border-radius: 8px;
+  border-radius: var(--radius);
 }
 .account-theme-scene.dark {
   background: #242424;
@@ -664,14 +664,14 @@
   align-items: center;
   gap: 2px;
   padding: 3px;
-  border-radius: var(--radius-full);
+  border-radius: var(--radius);
   background: var(--surface-subtle);
 }
 .voice-reply-options button {
   min-height: 34px;
   padding: 6px 12px;
   border: 0;
-  border-radius: var(--radius-full);
+  border-radius: var(--radius);
   color: var(--muted-foreground);
   background: transparent;
   font-size: var(--text-control);
@@ -741,7 +741,7 @@
   flex: none;
   width: 40px;
   height: 40px;
-  border-radius: var(--radius-full);
+  border-radius: var(--radius);
   color: var(--muted-foreground);
 }
 .voice-settings-choice > .voice-sample {
@@ -807,7 +807,7 @@
   align-items: center;
   gap: 4px;
   padding: 4px;
-  border-radius: var(--menu-item-radius);
+  border-radius: var(--radius);
 }
 .voice-picker-option[data-selected='true'] {
   background: var(--accent-soft);
@@ -829,7 +829,7 @@
   min-height: 52px;
   padding: 8px 10px;
   border: 0;
-  border-radius: var(--menu-item-radius);
+  border-radius: var(--radius);
   color: var(--foreground);
   background: transparent;
   font-size: var(--text-control);
@@ -947,7 +947,7 @@
   .voice-reply-options {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    border-radius: var(--control-radius);
+    border-radius: var(--radius);
   }
 }
 @media (pointer: coarse) {

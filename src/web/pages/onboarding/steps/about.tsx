@@ -41,11 +41,11 @@ type State = {
 };
 
 const prompts: Record<Question, string> = {
-  scope: 'Where would you like my help?',
-  roles: 'What do you do?',
-  whoFor: 'Who is it for?',
-  size: 'How big is your company?',
-  jobs: 'What would you like to take off your plate?',
+  scope: 'Dans quels domaines voulez-vous mon aide ?',
+  roles: 'Que faites-vous ?',
+  whoFor: 'Pour qui ?',
+  size: 'Quelle est la taille de votre entreprise ?',
+  jobs: 'Que voulez-vous me confier ?',
 };
 
 const fresh: State = {
@@ -175,7 +175,7 @@ function Other({
     return (
       <button type="button" className="ob-chip" onClick={onOpen}>
         <Pencil size={16} aria-hidden="true" />
-        Something else
+        Autre chose
       </button>
     );
   return (
@@ -183,8 +183,8 @@ function Other({
       <Pencil size={16} aria-hidden="true" />
       <input
         type="text"
-        aria-label="Something else"
-        placeholder="Something else"
+        aria-label="Autre chose"
+        placeholder="Autre chose"
         value={value}
         maxLength={profileTextChars}
         autoFocus
@@ -201,7 +201,7 @@ function Other({
       <button
         type="button"
         className="ob-chip-action"
-        aria-label="Clear something else"
+        aria-label="Effacer « autre chose »"
         onClick={onAction}
       >
         <X size={16} aria-hidden="true" />
@@ -216,7 +216,7 @@ function Reply({ text, onEdit, disabled }: { text: string; onEdit(): void; disab
       <button
         type="button"
         className="ob-reply-edit"
-        aria-label="Edit answer"
+        aria-label="Modifier la réponse"
         onClick={onEdit}
         disabled={disabled}
       >
@@ -477,15 +477,18 @@ export function About({ arrived, quiet, onNext, onBack, usageShared }: StepProps
           ...(first
             ? [
                 <Bubble>
-                  <strong>Tell me a bit about yourself so I can help from day one.</strong>
+                  <strong>
+                    Parlez-moi un peu de vous pour que je puisse vous aider dès le premier jour.
+                  </strong>
                   {usageShared &&
-                    ' I also share your answers with the Nod team to improve Nod. You can turn that off in Settings.'}
+                    ' Je partage aussi vos réponses avec l’équipe Nod pour améliorer Nod. Vous pouvez désactiver cela dans les réglages.'}
                 </Bubble>,
               ]
             : []),
           <Bubble>
             <strong>{prompts[question]}</strong>
-            {(question === 'roles' || question === 'jobs') && ' Pick as many as you like.'}
+            {(question === 'roles' || question === 'jobs') &&
+              ' Choisissez autant d’options que vous voulez.'}
           </Bubble>,
         ]}
       />,
@@ -501,7 +504,7 @@ export function About({ arrived, quiet, onNext, onBack, usageShared }: StepProps
     turns.push(
       <Reply
         key={`${question}-answered`}
-        text={answer(question, profile) ?? 'Skipped'}
+        text={answer(question, profile) ?? 'Passé'}
         onEdit={() => edit(question)}
         disabled={saving}
       />,
@@ -542,9 +545,9 @@ export function About({ arrived, quiet, onNext, onBack, usageShared }: StepProps
               : undefined
             : () => skip(current)
         }
-        skipLabel={current === 'done' ? 'Retry sharing' : 'Not now'}
+        skipLabel={current === 'done' ? 'Réessayer le partage' : 'Pas maintenant'}
         onNext={ready}
-        nextLabel={canContinue ? 'Continue without retrying' : 'Continue'}
+        nextLabel={canContinue ? 'Continuer sans réessayer' : 'Continuer'}
         busy={saving}
       />
     </section>

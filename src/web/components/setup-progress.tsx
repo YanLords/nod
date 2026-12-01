@@ -89,7 +89,7 @@ export function SetupProgress({
         {fraction !== undefined && (
           <progress
             className="setup-progress-download"
-            aria-label="Download progress"
+            aria-label="Progression du téléchargement"
             aria-valuetext={line}
             max={1}
             value={fraction}
@@ -99,9 +99,9 @@ export function SetupProgress({
       </div>
       <footer className="setup-progress-footer">
         <p className="setup-progress-note">
-          Your workspace, browser and data stay on {local ? 'this computer' : 'your server'}. Your
-          chosen AI providers process requests; browsing and connected apps contact external
-          services.
+          Votre espace de travail, votre navigateur et vos données restent sur{' '}
+          {local ? 'cet ordinateur' : 'votre serveur'}. Vos chosen AI providers process requests;
+          browsing and connected apps contact external services.
         </p>
         {footer}
       </footer>

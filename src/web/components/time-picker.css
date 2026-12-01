@@ -29,7 +29,7 @@
   padding: 3px 4px 3px 8px;
   gap: 1px;
   border: 1px solid var(--input);
-  border-radius: var(--input-radius);
+  border-radius: var(--radius);
   background: var(--input-background);
   transition:
     border-color 120ms ease,
@@ -59,7 +59,7 @@
   padding: 0 3px;
   margin: 0;
   border: 0;
-  border-radius: 5px;
+  border-radius: var(--radius);
   background: transparent;
   box-shadow: none;
   outline: none;
@@ -101,7 +101,7 @@
   height: 32px;
   min-height: 32px;
   padding: 0 2px;
-  border-radius: 5px;
+  border-radius: var(--radius);
   color: var(--foreground);
   font-size: 12px;
 }
@@ -114,7 +114,7 @@
   height: 32px;
   min-height: 32px;
   padding: 0;
-  border-radius: var(--radius-full);
+  border-radius: var(--radius);
   color: var(--muted-foreground);
   opacity: 1;
 }

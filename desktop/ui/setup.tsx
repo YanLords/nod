@@ -111,7 +111,9 @@ function OnboardingSetup() {
     try {
       await action();
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : 'Setup could not be opened. Try again.');
+      setError(
+        cause instanceof Error ? cause.message : 'La configuration n’a pas pu s’ouvrir. Réessayez.',
+      );
     } finally {
       pending.current = false;
       setBusy(false);
@@ -130,7 +132,7 @@ function OnboardingSetup() {
               disabled={busy || !desktop}
               onClick={() => void run(() => desktop!.closeConnectionSettings())}
             >
-              Back to Nod
+              Retour à Nod
             </button>
             <button
               className="server-entry"
@@ -138,7 +140,9 @@ function OnboardingSetup() {
               disabled={busy || !desktop}
               onClick={() => void run(() => desktop!.openConnectionSettings())}
             >
-              {parameters.get('remote') === 'true' ? 'Change server' : 'Connect to a server'}
+              {parameters.get('remote') === 'true'
+                ? 'Changer de serveur'
+                : 'Se connecter à un serveur'}
             </button>
           </div>
         }
@@ -147,7 +151,7 @@ function OnboardingSetup() {
           <Welcome
             arrived="forward"
             local={parameters.get('remote') !== 'true'}
-            actionLabel="Continue setup"
+            actionLabel="Poursuivre la configuration"
             onNext={() => {
               if (desktop) void run(() => desktop.continueOnboarding());
             }}
@@ -185,7 +189,7 @@ function ConnectionSetup() {
         applyPreferences(preferences);
       })
       .catch(() => {
-        if (active) setError('Your saved connection could not be opened.');
+        if (active) setError('La connexion enregistrée n’a pas pu s’ouvrir.');
       })
       .finally(() => {
         if (active) setLoading(false);
@@ -202,7 +206,9 @@ function ConnectionSetup() {
     try {
       await desktop.saveConnection(local ? null : { url, token });
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : 'Your connection could not be saved.');
+      setError(
+        cause instanceof Error ? cause.message : 'La connexion n’a pas pu être enregistrée.',
+      );
     } finally {
       pending.current = false;
       setBusy(false);
@@ -219,27 +225,27 @@ function ConnectionSetup() {
             void connect();
           }}
         >
-          <h1>Connect to your server</h1>
+          <h1>Connectez-vous à votre serveur</h1>
           <p>
             A Nod server is a computer you host, such as a cloud VM or a Mac mini, that runs your
             assistant.
           </p>
           <ul className="server-modes">
             <li>
-              <strong>On this computer</strong>
+              <strong>Sur cet ordinateur</strong>
               <span>
                 Nod runs in this app. Tasks run only while Nod is on and this computer is awake.
               </span>
             </li>
             <li>
-              <strong>On a server</strong>
+              <strong>Sur un serveur</strong>
               <span>
                 Nod keeps running when this computer is off or asleep. Every device you connect
                 shares the same chats, files and connected apps.
               </span>
             </li>
           </ul>
-          <label htmlFor="server-address">Server address</label>
+          <label htmlFor="server-address">Adresse du serveur</label>
           <input
             id="server-address"
             type="url"
@@ -256,7 +262,7 @@ function ConnectionSetup() {
             Use the server’s HTTPS address. Through an SSH tunnel, use {'http://localhost:<port>'}{' '}
             with the tunnel’s local port, 4310 by default.
           </p>
-          <label htmlFor="server-token">Authentication token</label>
+          <label htmlFor="server-token">Jeton d’authentification</label>
           <PasswordInput
             id="server-token"
             revealLabel="authentication token"
@@ -279,17 +285,17 @@ function ConnectionSetup() {
             </p>
           )}
           <button className="server-connect" type="submit" disabled={busy || loading}>
-            {busy ? 'Connecting…' : 'Connect and restart app'}
+            {busy ? 'Connexion…' : 'Se connecter et redémarrer l’application'}
           </button>
           <p className="server-help">
             {connected
-              ? 'Use this computer switches back to the local assistant on this computer, with its chats and files.'
-              : 'Your local assistant stays on this computer, with its chats and files. Nothing moves to the server. To switch back later, open Replay onboarding… and choose Change server, then Use this computer.'}
+              ? 'Utiliser cet ordinateur rétablit l’assistant local de cet ordinateur, avec ses discussions et fichiers.'
+              : 'Votre assistant local reste sur cet ordinateur, avec ses discussions et fichiers. Rien ne part sur le serveur. Pour revenir plus tard, ouvrez Rejouer l’intégration… and choose Change server, then Use this computer.'}
           </p>
           <p className="server-help">
             Need a server?{' '}
             <a className="ob-link" href={selfHostGuide} target="_blank" rel="noreferrer">
-              Host your own server
+              Héberger votre propre serveur
             </a>{' '}
             or{' '}
             <a className="ob-link" href={cloudGuide} target="_blank" rel="noreferrer">
@@ -303,11 +309,11 @@ function ConnectionSetup() {
               disabled={busy}
               onClick={() => void desktop?.closeConnectionSettings()}
             >
-              Back
+              Retour
             </button>
             {connected && (
               <button type="button" disabled={busy || loading} onClick={() => void connect(true)}>
-                Use this computer
+                Utiliser cet ordinateur
               </button>
             )}
           </div>
@@ -320,7 +326,7 @@ function ConnectionSetup() {
 function Startup() {
   const [status, setStatus] = useState<Status>(() =>
     !desktop
-      ? { phase: 'error', error: 'Open Nod to finish setup.' }
+      ? { phase: 'error', error: 'Ouvrez Nod pour terminer la configuration.' }
       : parameters.has('unlocking')
         ? { phase: 'starting', unlockingKeys: true, platform: parameters.get('unlocking')! }
         : { phase: 'preparing' },
@@ -358,7 +364,7 @@ function Startup() {
       },
       () => {
         if (active && !receivedStatus)
-          setStatus({ phase: 'error', error: 'Nod could not start. Try again.' });
+          setStatus({ phase: 'error', error: 'Nod n’a pas pu démarrer. Réessayez.' });
       },
     );
     void Promise.all([desktop.getPreferences(), desktop.getSettings()])
@@ -372,7 +378,7 @@ function Startup() {
         }
       })
       .catch(() => {
-        if (active) setSettingsError('Your saved settings could not be opened. Try again.');
+        if (active) setSettingsError('Les réglages enregistrés n’ont pas pu s’ouvrir. Réessayez.');
       });
     return () => {
       active = false;
@@ -403,7 +409,7 @@ function Startup() {
         ...previous,
         phase: 'error',
         unlockingKeys: false,
-        error: cause instanceof Error ? cause.message : 'Nod could not start. Try again.',
+        error: cause instanceof Error ? cause.message : 'Nod n’a pas pu démarrer. Réessayez.',
       }));
     } finally {
       recoveryPending.current = false;
@@ -424,7 +430,9 @@ function Startup() {
       if (choice.continued) await desktop.prepare();
     } catch (cause) {
       const message =
-        cause instanceof Error ? cause.message : 'Your choice could not be saved. Try again.';
+        cause instanceof Error
+          ? cause.message
+          : 'Votre choix n’a pas pu être enregistré. Réessayez.';
       setHandingOff(false);
       setWelcomeError(message);
       if (choice.continued) setStatus({ phase: 'error', error: message });
@@ -441,8 +449,8 @@ function Startup() {
         <div className="titlebar" aria-hidden="true" />
         <SetupProgress
           local={!status.remote}
-          title="Updating Nod…"
-          description="Nod reopens when it’s done."
+          title="Mise à jour de Nod…"
+          description="Nod se rouvre une fois terminé."
         />
       </>
     );
@@ -470,7 +478,7 @@ function Startup() {
                 type="button"
                 onClick={() => void desktop?.openConnectionSettings()}
               >
-                Connect to a server
+                Se connecter à un serveur
               </button>
               <WelcomeNote />
             </>
@@ -521,7 +529,7 @@ function Startup() {
   const working = busy || recovering;
   const error =
     !working && failure
-      ? failure.error || failure.message || 'Nod could not start. Try again.'
+      ? failure.error || failure.message || 'Nod n’a pas pu démarrer. Réessayez.'
       : undefined;
   const progress =
     !failure &&
@@ -533,16 +541,18 @@ function Startup() {
       : undefined;
   const description = unlocking
     ? status.platform === 'darwin'
-      ? 'Nod uses your Mac’s Keychain to protect your saved connections. Allow access if macOS asks.'
-      : 'Nod uses your system’s secure storage to protect your saved connections.'
+      ? 'Nod utilise le Trousseau de votre Mac pour protéger vos connexions enregistrées. Autorisez l’accès si macOS le demande.'
+      : 'Nod utilise le stockage sécurisé de votre système pour protéger vos connexions enregistrées.'
     : working
       ? firstSetup
-        ? 'Preparing your workspace and browser.'
-        : 'Opening your saved workspace.'
+        ? 'Préparation de votre espace de travail et du navigateur.'
+        : 'Ouverture de votre espace de travail enregistré.'
       : error
-        ? 'Your progress is saved.'
+        ? 'Votre progression est enregistrée.'
         : active.message ||
-          (firstSetup ? 'Preparing your workspace and browser.' : 'Opening your saved workspace.');
+          (firstSetup
+            ? 'Préparation de votre espace de travail et du navigateur.'
+            : 'Ouverture de votre espace de travail enregistré.');
 
   const retry = () =>
     run(async () => {
@@ -583,9 +593,9 @@ function Startup() {
         }
         title={
           error
-            ? 'Nod needs another try'
+            ? 'Nod doit réessayer'
             : status.remote
-              ? 'Connecting to your server…'
+              ? 'Connexion à votre serveur…'
               : active.message || startupMessage(active.stage)
         }
         description={unlocking || error ? description : undefined}
@@ -598,10 +608,10 @@ function Startup() {
           <div className="recovery-actions">
             <button type="button" disabled={working} onClick={() => void retry()}>
               {working
-                ? 'Trying again…'
+                ? 'Nouvel essai…'
                 : failure.needsServerConnection
-                  ? 'Reconnect to server'
-                  : 'Try again'}
+                  ? 'Reconnecter au serveur'
+                  : 'Réessayer'}
             </button>
             {!failure.needsServerConnection && (
               <button
@@ -613,12 +623,14 @@ function Startup() {
                     .openStartupFeedback()
                     .catch((cause) =>
                       setReportError(
-                        cause instanceof Error ? cause.message : 'The report form could not open.',
+                        cause instanceof Error
+                          ? cause.message
+                          : 'Le formulaire de rapport n’a pas pu s’ouvrir.',
                       ),
                     );
                 }}
               >
-                Report bug
+                Signaler un bug
               </button>
             )}
             <button
@@ -626,7 +638,7 @@ function Startup() {
               disabled={working}
               onClick={() => void run(() => desktop.showStartupLog())}
             >
-              Show startup log
+              Afficher le journal de démarrage
             </button>
             {(failure.needsWsl || runtime?.needsWsl) && (
               <button
@@ -634,7 +646,7 @@ function Startup() {
                 disabled={working}
                 onClick={() => void run(() => desktop.installWsl())}
               >
-                Install WSL
+                Installer WSL
               </button>
             )}
             {(failure.needsStorage || runtime?.needsStorage) && (
@@ -643,7 +655,7 @@ function Startup() {
                 disabled={working}
                 onClick={() => void run(() => desktop.chooseComputerDirectory())}
               >
-                Choose folder
+                Choisir un dossier
               </button>
             )}
             {(failure.needsRuntimeArchive || runtime?.needsRuntimeArchive) && (
@@ -657,7 +669,7 @@ function Startup() {
                   })
                 }
               >
-                Choose runtime file
+                Choisir le fichier d’exécution
               </button>
             )}
           </div>

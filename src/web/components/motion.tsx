@@ -47,7 +47,7 @@ export function NodGlyph({
         mode === 'idle' && phase === 'rest' && 'ob-glyph-pulse',
         orbiting && (waiting ? 'ob-glyph-waiting' : progress < 1 && 'ob-glyph-receiving'),
       )}
-      fill="var(--brand-pink)"
+      fill="var(--signature)"
     />
   );
   const dot = reaction ? (
